@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Hold the Hilltop" map="Autumn" width="72" height="48">
+  <Description>One objective in the middle. Whoever holds it alone when the game ends wins.</Description>
+  <Deployment zones="LongEdges" depth="10"/>
+  <Scenario victory="HoldUntilRelieved" deployment="PreparedPositions" turns="6"/>
+  <Terrain>
+    <Rough name="Trench line" points="30,20 42,20 44,24 42,28 30,28 28,24" cover="Hard"/>
+    <Woods name="West wood" points="8,18 18,16 20,24 16,31 8,30"/>
+    <Woods name="East wood" points="54,18 64,17 65,30 56,32 52,24"/>
+    <Ruin name="Ruined farm" x="22" y="10" width="7" height="6"/>
+    <Ruin name="Ruined mill" x="43" y="32" width="7" height="6"/>
+    <Wall name="Wall" x="40" y="12" width="9" height="0.6"/>
+    <Wall name="Wall" x="23" y="35.4" width="9" height="0.6"/>
+    <AntiTankObstacle name="Dragon's teeth" x="2" y="23.5" width="5" height="1"/>
+    <AntiTankObstacle name="Dragon's teeth" x="66" y="23.5" width="5" height="1"/>
+  </Terrain>
+  <Objectives>
+    <Objective name="Hilltop" x="36" y="24"/>
+  </Objectives>
+</Battlefield>

@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Units of the army books that Warlord Games sells, each with its page in the store. Every address was read from the store's own product list.
+     A unit that is not named here has no link. -->
+<Shop site="https://store.warlordgames.com/products/">
+  <Unit entry="belgium/aa-autocannon" product="belgian-army-bofors-aa-gun" title="Belgian Army Bofors AA gun"/>
+  <Unit entry="belgium/anti-tank-gun" product="belgian-chasseurs-dardennais-frc-47mm-anti-tank-gun" title="Belgian Chasseurs Ardennais FRC 47mm anti-tank gun"/>
+  <Unit entry="belgium/anti-tank-rifle-team" product="belgian-chasseurs-dardennais-anti-tank-rifle-team" title="Belgian Chasseurs Ardennais anti-tank rifle team"/>
+  <Unit entry="belgium/armoured-tractor" product="belgian-vickers-utility-tractor" title="Belgian Vickers Utility Tractor"/>
+  <Unit entry="belgium/berliet-vudb-carrier" product="berliet-vudb-armoured-personnel-carrier" title="Berliet VUDB armoured personnel carrier"/>
+  <Unit entry="belgium/chasseurs-ardennais-section" product="belgian-chasseurs-dardennais-squad" title="Belgian Chasseurs Ardennais squad"/>
+  <Unit entry="belgium/citroen-kegresse-half-track" product="citroen-kegresse-p17-artillery-tractor" title="Citroën Kegresse P17 artillery tractor"/>
+  <Unit entry="belgium/company-commander" product="belgian-army-hq" title="Belgian Army HQ"/>
+  <Unit entry="belgium/howitzer" product="belgian-frc-76mm-infantry-gun" title="Belgian FRC 76mm infantry gun"/>
+  <Unit entry="belgium/infantry-section" product="belgian-infantry-squad" title="Belgian Infantry Squad"/>
+  <Unit entry="belgium/light-tank-ft-17-ft-18-t-15" product="belgian-t15-light-tank" title="Belgian T15 Light Tank"/>
+  <Unit entry="belgium/machine-gun-team" product="belgian-army-mmg-team" title="Belgian Army MMG team"/>
+  <Unit entry="belgium/medic" product="belgian-army-hq" title="Belgian Army HQ"/>
+  <Unit entry="belgium/mortar-team" product="belgian-army-medium-mortar" title="Belgian Army medium mortar"/>
+  <Unit entry="belgium/platoon-commander" product="belgian-army-hq" title="Belgian Army HQ"/>
+  <Unit entry="belgium/sniper-team" product="belgian-army-weapons-teams" title="Belgian Army weapons teams"/>
+  <Unit entry="belgium/truck" product="citroen-civilian-4500kg-dropside-truck" title="Citroën Type 45 3.5 ton civilian dropside truck"/>
+  <Unit entry="bulgaria/cv33-tankette" product="fiat-ansaldo-cv33-tankette" title="Fiat-Ansaldo CV33 tankette"/>
+  <Unit entry="bulgaria/renault-r35" product="renault-r35" title="Renault R35"/>
+  <Unit entry="bulgaria/somua-s35" product="somua-s35" title="Somua S35"/>
+  <Unit entry="commonwealth/15cwt-trucks" product="chevrolet-cmp-15cwt-truck" title="Chevrolet CMP 15cwt truck"/>
+  <Unit entry="commonwealth/20mm-polsten-cannon" product="british-airborne-polsten-gun" title="British Airborne Polsten Gun"/>
+  <Unit entry="commonwealth/3-inch-mortar-carrier" product="3-mortar-carrier" title='3" Mortar Carrier'/>
+  <Unit entry="commonwealth/3-ton-trucks" product="bedford-oy-3-ton-lorry" title="Bedford OY 3-ton Lorry"/>
+  <Unit entry="commonwealth/40mm-bofors-gun" product="australian-40mm-bofors-aa-gun-pacific" title="Australian 40mm Bofors AA gun (Pacific)"/>
+  <Unit entry="commonwealth/a9-cruiser-tank-mk-i-mk-i-cs" product="a9-cruiser-tank-mk-i" title="A9 Cruiser tank Mk I"/>
+  <Unit entry="commonwealth/aec-heavy-armoured-car-mark-iiii" product="british-aec-armoured-car-mk-iii" title="British AEC Armoured Car Mk III"/>
+  <Unit entry="commonwealth/airborne-section" product="british-paratroop-section" title="British Paratroop Section"/>
+  <Unit entry="commonwealth/archer-sp-17-pdr" product="archer-sp-17pdr" title="Archer SP 17 pdr"/>
+  <Unit entry="commonwealth/artillery-forward-observer" product="australian-forward-observer-team-pacific" title="Australian Forward Observer team (Pacific)"/>
+  <Unit entry="commonwealth/bofors-aa-truck" product="morris-c9-b-with-40mm-bofors" title="Morris C9/B with 40mm Bofors"/>
+  <Unit entry="commonwealth/boys-anti-tank-rifle-team" product="australian-piat-and-anti-tank-rifle-teams-pacific" title="Australian PIAT and anti-tank rifle teams (Pacific)"/>
+  <Unit entry="commonwealth/bren-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="commonwealth/british-airborne-recce-jeep" product="british-airborne-jeep-trailer" title="British Airborne Jeep &amp; Trailer"/>
+  <Unit entry="commonwealth/captured-m11-39" product="m11-39-medium-tank" title="M11/39 medium tank"/>
+  <Unit entry="commonwealth/captured-m13-40" product="carro-armato-m13-platoon" title="Carro Armato M13 Platoon"/>
+  <Unit entry="commonwealth/captured-renault-r35" product="renault-r35" title="Renault R35"/>
+  <Unit entry="commonwealth/chindit-section" product="chindit-section-1" title="Chindit Section"/>
+  <Unit entry="commonwealth/commando-motorcycle-detachment" product="british-airborne-welbike-riders" title="British Airborne Welbike Riders"/>
+  <Unit entry="commonwealth/commando-subsection" product="british-inter-allied-commandos" title="British &amp; Inter-Allied Commandos"/>
+  <Unit entry="commonwealth/company-commander" product="british-infantry-command" title="British Army Command"/>
+  <Unit entry="commonwealth/cruiser-tank-mk-vi-crusader-ii-ii-cs" product="crusader-tank" title="Crusader MK I/II tank"/>
+  <Unit entry="commonwealth/cruiser-tank-mk-viii-cromwell" product="cromwell-cruiser-tank-1" title="Cromwell Cruiser Tank"/>
+  <Unit entry="commonwealth/crusader-iii-aa-mk-i-mk-ii" product="crusader-aa-mk-ii-iii" title="Crusader AA Mk II/III"/>
+  <Unit entry="commonwealth/daimler-armoured-car" product="damler-armoured-car-mk-1" title="Daimler Armoured Car Mk 1"/>
+  <Unit entry="commonwealth/daimler-dingo" product="british-daimler-dingo-mkii-scout-car" title="British Daimler Dingo MkII Scout Car"/>
+  <Unit entry="commonwealth/dd-sherman" product="sherman-v-duplex-drive-lowered-screens" title="Sherman V Duplex Drive (lowered screens)"/>
+  <Unit entry="commonwealth/dorchester-command-truck-guy-lizard" product="guy-lizard-command-vehicle" title="Guy Lizard command vehicle"/>
+  <Unit entry="commonwealth/field-ambulance" product="k2-katie-ambulance" title="K2 'Katie' Ambulance"/>
+  <Unit entry="commonwealth/grant-i-lee-i-m3" product="m3-grant-medium-tank" title="M3 Grant Medium Tank"/>
+  <Unit entry="commonwealth/grant-ii-m3a5" product="m3-grant-medium-tank" title="M3 Grant Medium Tank"/>
+  <Unit entry="commonwealth/heavy-mortar-team" product="british-army-4-2-inch-heavy-mortar-late-war" title="British Army 4.2 inch heavy mortar (Late War)"/>
+  <Unit entry="commonwealth/home-guard-section" product="british-ldv-section" title="British LDV section"/>
+  <Unit entry="commonwealth/humber-armoured-car-mark-ii-iv" product="humber-mk-ii-iv-armoured-car" title="Humber MK II/IV armoured car"/>
+  <Unit entry="commonwealth/humber-scout-car" product="humber-scout-car" title="Humber Scout Car"/>
+  <Unit entry="commonwealth/independent-company-commando-subsection" product="australian-independent-commando-squad" title="Australian Independent Commando squad"/>
+  <Unit entry="commonwealth/india-pattern-carrier" product="acv-indian-pattern-mk-ii" title="ACV - Indian Pattern Mk II"/>
+  <Unit entry="commonwealth/infantry-tank-mk-ii-matilda-ii-iic" product="australian-matilda-ii-infantry-tank" title="Australian Matilda II infantry tank"/>
+  <Unit entry="commonwealth/infantry-tank-mk-iii-valentine-iviia" product="valentine-infantry-tank-mk-iii-v" title="Valentine Infantry tank Mk III / V"/>
+  <Unit entry="commonwealth/infantry-tank-mk-iii-valentine-viiix" product="valentine-infantry-tank-mk-ix" title="Valentine Infantry tank Mk IX"/>
+  <Unit entry="commonwealth/infantry-tank-mk-iv-churchill-crocodile" product="churchill-crocodile-flamethrowing-tank" title="Churchill Crocodile Flamethrowing Tank"/>
+  <Unit entry="commonwealth/infantry-tank-mk-iv-churchill-viiviii" product="british-churchill-mkvii" title="British Churchill MkVII"/>
+  <Unit entry="commonwealth/jungle-division-infantry-section" product="australian-jungle-division-infantry-section-pacific" title="Australian Jungle Division infantry section (Pacific)"/>
+  <Unit entry="commonwealth/jungle-division-officer-company-commander" product="australian-officer-team-pacific" title="Australian Officer Team (pacific)"/>
+  <Unit entry="commonwealth/jungle-division-officer-platoon-commander" product="australian-officer-team-pacific" title="Australian Officer Team (pacific)"/>
+  <Unit entry="commonwealth/jungle-light-artillery" product="australian-short-25-pdr-pacific" title="Australian short 25-pdr (Pacific)"/>
+  <Unit entry="commonwealth/lanchester-6x4-armoured-car" product="lanchester-6x4-armoured-car" title="Lanchester 6x4 armoured car"/>
+  <Unit entry="commonwealth/landing-craft-mechanized" product="british-lcm3-landing-craft" title="British LCM3 Landing craft"/>
+  <Unit entry="commonwealth/lee-ii-m3a1" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="commonwealth/lee-iv-m3a3" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="commonwealth/light-artillery" product="british-25-pdr-howitzer-limber" title="British 25 pdr Howitzer &amp; Limber"/>
+  <Unit entry="commonwealth/light-mortar-team" product="british-army-1944-45-weapons-teams" title="British Army (1944-45) Weapons Teams"/>
+  <Unit entry="commonwealth/light-tank-mk-iivib-including-india-pattern" product="vickers-light-tank-mk-vib" title="Vickers Light Tank Mk VIB"/>
+  <Unit entry="commonwealth/light-tank-mk-vic-including-india-pattern" product="vickers-light-tank-mk-vic" title="Vickers Light Tank Mk VIC"/>
+  <Unit entry="commonwealth/light-tank-mk-vii-tetrarch" product="tetrarch-light-tank" title="Tetrarch light tank"/>
+  <Unit entry="commonwealth/lrdg-armed-truck" product="lrdg-chevrolet-truck-a" title="LRDG Chevrolet Truck A"/>
+  <Unit entry="commonwealth/lvt-4-buffalo" product="us-allied-lvt-4-buffalo-amtrac" title='US/Allied LVT-4 "Buffalo" Amtrac'/>
+  <Unit entry="commonwealth/m10-17-pdr-achilles" product="achilles-british-17pdr-spg" title="Achilles: British 17pdr SPG"/>
+  <Unit entry="commonwealth/m10-wolverine" product="m10-tank-destroyer-wolverine-plastic-box" title="M10 Tank Destroyer/Wolverine (Plastic Box)"/>
+  <Unit entry="commonwealth/m3-white-scout-car" product="us-army-m3-white-scout-car" title="US Army M3 White scout car"/>
+  <Unit entry="commonwealth/m5-half-track" product="m5-half-track" title="M5 Halftrack"/>
+  <Unit entry="commonwealth/m7-priest" product="british-m7-priest-spg-nw-europe-italy" title="British M7 Priest SPG (NW Europe/Italy)"/>
+  <Unit entry="commonwealth/m8-greyhound" product="m8-m20-greyhound-scout-car-plastic-box" title="M8/M20 Greyhound Scout Car (Plastic Box)"/>
+  <Unit entry="commonwealth/medic" product="australian-medic-team-pacific" title="Australian medic team (Pacific)"/>
+  <Unit entry="commonwealth/medium-artillery" product="british-army-5-5-inch-howitzer-late-war" title="British Army 5.5 inch Howitzer (Late War)"/>
+  <Unit entry="commonwealth/medium-machine-gun-team" product="australian-mmg-team-pacific" title="Australian MMG team (Pacific)"/>
+  <Unit entry="commonwealth/medium-mortar-team" product="australian-medium-mortar-team-pacific" title="Australian medium mortar team (Pacific)"/>
+  <Unit entry="commonwealth/militia-infantry-section" product="australian-militia-infantry-section-pacific" title="Australian militia infantry section (Pacific)"/>
+  <Unit entry="commonwealth/morris-cs9-armoured-car" product="morris-cs9-armoured-car" title="Morris CS9 armoured car"/>
+  <Unit entry="commonwealth/mule-team" product="chindit-mule-team" title="Chindit Mule Teams"/>
+  <Unit entry="commonwealth/piat-anti-tank-team" product="australian-piat-and-anti-tank-rifle-teams-pacific" title="Australian PIAT and anti-tank rifle teams (Pacific)"/>
+  <Unit entry="commonwealth/platoon-commander" product="british-infantry-command" title="British Army Command"/>
+  <Unit entry="commonwealth/priest-kangaroo" product="kangaroo-apc-priest" title="Kangaroo APC (Priest)"/>
+  <Unit entry="commonwealth/qf-17-pdr" product="british-army-17-pdr-anti-tank-gun" title="British Army 17 pdr anti-tank gun"/>
+  <Unit entry="commonwealth/qf-2-pdr" product="australian-2-pdr-light-anti-tank-gun-pacific" title="Australian 2-pdr light anti-tank gun (Pacific)"/>
+  <Unit entry="commonwealth/qf-6-pdr" product="australian-6-pdr-anti-tank-gun-pacific" title="Australian 6-pdr anti-tank gun (Pacific)"/>
+  <Unit entry="commonwealth/quad-tractors" product="british-morris-quad-c8-tractor" title="British Morris Quad C8 Tractor"/>
+  <Unit entry="commonwealth/recce-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="commonwealth/rifle-section" product="british-canadian-army-infantry-1943-45" title="British &amp; Canadian Army infantry (1943-45)"/>
+  <Unit entry="commonwealth/sas-jeep-europe" product="sas-jeep-nw-europe" title="SAS Jeep (NW Europe)"/>
+  <Unit entry="commonwealth/sas-special-air-service-infantry-section" product="sas-nwe-sections" title="SAS (NWE) sections"/>
+  <Unit entry="commonwealth/sherman-and-ram-kangaroo" product="ram-kangaroo" title="Ram Kangaroo"/>
+  <Unit entry="commonwealth/sherman-firefly" product="sherman-firefly-vc" title="Sherman Firefly Vc (Plastic Box)"/>
+  <Unit entry="commonwealth/sherman-i-m4-75mm" product="plastic-m4-sherman-medium-tank" title="M4 Sherman medium tank (plastic)"/>
+  <Unit entry="commonwealth/sherman-ii-iii-v-75mm" product="sherman-v-plastic-tank" title="Sherman V (M4A4)"/>
+  <Unit entry="commonwealth/sniper-team" product="british-army-1944-45-weapons-teams" title="British Army (1944-45) Weapons Teams"/>
+  <Unit entry="commonwealth/standard-beaverette-light-armoured-car-mark-i" product="beaverette-mkiii-armoured-car" title="Beaverette MKIII armoured car"/>
+  <Unit entry="commonwealth/stuart-i-ii-m3" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="commonwealth/stuart-iii-iv-m3a1" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="commonwealth/stuart-vi-m5a1" product="m5-stuart-1" title="M5 Stuart"/>
+  <Unit entry="commonwealth/utility-cars" product="british-army-ford-woa1-staff-car" title="British Army Ford WOA1 staff car"/>
+  <Unit entry="commonwealth/wasp-flamethrower-carrier" product="british-wasp-flamethrower-carrier" title="British Wasp Flamethrower carrier"/>
+  <Unit entry="finland/anti-tank-gun" product="finnish-37-pstk-36-bofors-anti-tank-gun" title="Finnish 37 PstK/36 Bofors anti-tank gun"/>
+  <Unit entry="finland/anti-tank-team" product="finnish-panzerschreck-and-anti-tank-rifle-teams" title="Finnish Panzerschreck and anti-tank rifle teams"/>
+  <Unit entry="finland/bt-42" product="finnish-bt-42-assault-gun" title="Finnish BT-42 assault gun"/>
+  <Unit entry="finland/captured-kv-1-klimi" product="kv-1-2-heavy-tank" title="KV-1/2 Heavy Tank"/>
+  <Unit entry="finland/captured-soviet-armoured-car" product="ba-6-armoured-car-1" title="BA-6 Armoured Car"/>
+  <Unit entry="finland/captured-t-20-komsomolets" product="soviet-komsomolets-armoured-artillery-tractor" title="Soviet Komsomolets Armoured Artillery Tractor"/>
+  <Unit entry="finland/captured-t-34-sotka" product="t-34-76-medium-tank" title="T-34/76 Medium Tank"/>
+  <Unit entry="finland/company-commander" product="finnish-officer-sniper-team" title="Finnish Officer &amp; Sniper team"/>
+  <Unit entry="finland/flamethrower-team" product="finnish-light-mortar-and-flamethrower-teams" title="Finnish light mortar and flamethrower teams"/>
+  <Unit entry="finland/howitzer" product="finnish-army-105-h33-howitzer" title="Finnish Army 105 H/33 howitzer"/>
+  <Unit entry="finland/machine-gun-team" product="finnish-mmg-team" title="Finnish MMG Team"/>
+  <Unit entry="finland/mortar-team" product="finnish-medium-mortar-team" title="Finnish medium mortar team"/>
+  <Unit entry="finland/platoon-commander" product="finnish-officer-sniper-team" title="Finnish Officer &amp; Sniper team"/>
+  <Unit entry="finland/recon-light-infantry-squad" product="finnish-ski-troops" title="Finnish Ski Troops"/>
+  <Unit entry="finland/rifle-squad" product="finnish-rifle-squad" title="Finnish Rifle Squad"/>
+  <Unit entry="finland/sniper-team" product="finnish-officer-sniper-team" title="Finnish Officer &amp; Sniper team"/>
+  <Unit entry="finland/stug-iii-sturmi" product="stug-iii-ausf-g-plastic-box-set" title="Stug III ausf G or StuH-42 plastic box set"/>
+  <Unit entry="finland/vickers-6-ton-t-26-ot-130" product="finnish-t-26-e-vickers-6-tonner-with-45mm-gun" title="Finnish T-26-E Vickers 6-tonner with 45mm gun"/>
+  <Unit entry="france/25mm-hotchkiss-anti-tank-gun" product="french-army-25mm-light-anti-tank-gun" title="French Army 25mm light anti-tank gun"/>
+  <Unit entry="france/47mm-mle-1937-anti-tank-gun" product="french-army-47mm-medium-anti-tank-gun" title="French Army 47mm medium anti-tank gun"/>
+  <Unit entry="france/amc-schneider-p16-half-track" product="french-amc-schneider-p16-half-track" title="AMC Schneider P16 Half-track"/>
+  <Unit entry="france/amd-panhard-178" product="panhard-178-armoured-car" title="Panhard 178 armoured car"/>
+  <Unit entry="france/armee-de-terre-infantry-section" product="french-army-infantry-section" title="French Army Infantry section"/>
+  <Unit entry="france/berliet-vudb-carrier" product="berliet-vudb-armoured-personnel-carrier" title="Berliet VUDB armoured personnel carrier"/>
+  <Unit entry="france/boys-anti-tank-rifle-team" product="french-army-weapons-teams" title="French Army weapons teams"/>
+  <Unit entry="france/bren-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="france/british-cruiser-mk-i-ii-a9-a10" product="a9-cruiser-tank-mk-i" title="A9 Cruiser tank Mk I"/>
+  <Unit entry="france/british-cruiser-mk-iii-iv-a13" product="a13-cruiser-tank-mk-iii-cs-early-late" title="A13 cruiser tank Mk III/CS (early &amp; late)"/>
+  <Unit entry="france/cavalry-section" product="french-army-cavalry-a" title="French Army Cavalry A"/>
+  <Unit entry="france/char-2c" product="fcm-char-2c-super-heavy-tank" title="FCM Char 2c super-heavy tank"/>
+  <Unit entry="france/char-b1-and-b1-bis" product="char-b1-bis" title="Char B1 bis"/>
+  <Unit entry="france/char-d1" product="char-d-1-infantry-tank" title="Char D-1 Infantry tank"/>
+  <Unit entry="france/company-commander" product="french-army-hq" title="French Army HQ"/>
+  <Unit entry="france/foreign-legion-section" product="french-foreign-legion-platoon" title="French Foreign Legion Platoon"/>
+  <Unit entry="france/general-purpose-truck" product="citroen-civilian-4500kg-dropside-truck" title="Citroën Type 45 3.5 ton civilian dropside truck"/>
+  <Unit entry="france/laffly-s20tl-six-wheeled-truck" product="laffly-s20-tl-personnel-carrier" title="Laffly S20 TL personnel carrier"/>
+  <Unit entry="france/light-artillery" product="french-army-75mm-light-artillery-1" title="French Army 75mm Light Artillery"/>
+  <Unit entry="france/light-mortar-team" product="french-army-weapons-teams" title="French Army weapons teams"/>
+  <Unit entry="france/lorraine-38-carrier" product="lorraine-38l-armoured-carrier" title="Lorraine 38L armoured carrier"/>
+  <Unit entry="france/medic" product="french-army-hq" title="French Army HQ"/>
+  <Unit entry="france/medium-artillery" product="french-army-105mm-medium-howitzer" title="French Army 105mm medium howitzer"/>
+  <Unit entry="france/medium-machine-gun-team" product="french-army-mmg-team" title="French Army MMG team"/>
+  <Unit entry="france/medium-mortar-team" product="french-army-81mm-mortar-team" title="French Army 81mm medium mortar team"/>
+  <Unit entry="france/platoon-commander" product="french-army-hq" title="French Army HQ"/>
+  <Unit entry="france/recce-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="france/renault-ft" product="renault-ft-17-light-tank" title="Renault FT-17 light tank"/>
+  <Unit entry="france/renault-r35-r39-and-r40" product="renault-r35" title="Renault R35"/>
+  <Unit entry="france/renault-ue-chenillette" product="renault-ue-chenilette" title="Renault UE Chenilette"/>
+  <Unit entry="france/renault-ue2-chenillette" product="renault-ue-chenilette" title="Renault UE Chenilette"/>
+  <Unit entry="france/sniper-team" product="french-army-weapons-teams" title="French Army weapons teams"/>
+  <Unit entry="france/somua-s35" product="somua-s35" title="Somua S35"/>
+  <Unit entry="france/unic-citroen-kegresse-half-track" product="citroen-kegresse-p17-artillery-tractor" title="Citroën Kegresse P17 artillery tractor"/>
+  <Unit entry="gb/15cwt-trucks" product="chevrolet-cmp-15cwt-truck" title="Chevrolet CMP 15cwt truck"/>
+  <Unit entry="gb/20mm-oerlikon-polsten-cannon" product="british-oerlikon-light-anti-tank-gun-1939-40" title="British Oerlikon light anti-tank gun (1939-40)"/>
+  <Unit entry="gb/3-inch-mortar-carrier" product="3-mortar-carrier" title='3" Mortar Carrier'/>
+  <Unit entry="gb/3-ton-trucks" product="bedford-oy-3-ton-lorry" title="Bedford OY 3-ton Lorry"/>
+  <Unit entry="gb/40mm-bofors-gun" product="british-qf-40mm-bofors-aa-gun-mk-iii-1942-1945" title="British QF 40mm Bofors AA gun Mk III (1942-1945)"/>
+  <Unit entry="gb/a10-cruiser-tank-mk-ii-iia-iics" product="a10-cruiser-tank-mk-ii" title="A10 Cruiser tank Mk II"/>
+  <Unit entry="gb/a13-cruiser-tank-mk-iii" product="a13-cruiser-tank-mk-iii-upgraded" title="A13 cruiser tank Mk III (upgraded)"/>
+  <Unit entry="gb/a13-mk-ii-cruiser-tank-mk-iv-iva" product="a13-cruiser-tank-mk-iva-early-late-cs" title="A13 cruiser tank Mk IVA (early, late &amp; CS)"/>
+  <Unit entry="gb/a9-cruiser-tank-mk-i-mk-ics" product="a9-cruiser-tank-mk-i" title="A9 Cruiser tank Mk I"/>
+  <Unit entry="gb/aec-heavy-armoured-car-mark-iiii" product="british-aec-armoured-car-mk-iii" title="British AEC Armoured Car Mk III"/>
+  <Unit entry="gb/airborne-section" product="british-paratroop-section" title="British Paratroop Section"/>
+  <Unit entry="gb/archer-sp-17-pdr" product="archer-sp-17pdr" title="Archer SP 17 pdr"/>
+  <Unit entry="gb/armadillo" product="armadillo-improvised-armoured-vehicle" title="Armadillo improvised armoured vehicle"/>
+  <Unit entry="gb/artillery-forward-observer" product="british-army-foo-team" title="British Army FOO team"/>
+  <Unit entry="gb/bishop-sp-25-pdr" product="bishop-spg" title="Bishop SPG"/>
+  <Unit entry="gb/bofors-aa-truck" product="morris-c9-b-with-40mm-bofors" title="Morris C9/B with 40mm Bofors"/>
+  <Unit entry="gb/boys-anti-tank-rifle-team" product="bef-weapons-teams" title="BEF weapons teams"/>
+  <Unit entry="gb/bren-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="gb/british-airborne-recce-jeep" product="british-airborne-jeep-trailer" title="British Airborne Jeep &amp; Trailer"/>
+  <Unit entry="gb/chindit-section" product="chindit-section-1" title="Chindit Section"/>
+  <Unit entry="gb/commando-motorcycle-detachment" product="british-airborne-welbike-riders" title="British Airborne Welbike Riders"/>
+  <Unit entry="gb/commando-subsection" product="british-inter-allied-commandos" title="British &amp; Inter-Allied Commandos"/>
+  <Unit entry="gb/company-commander" product="british-infantry-command" title="British Army Command"/>
+  <Unit entry="gb/cruiser-tank-comet" product="a34-comet-heavy-tank" title="A34 Comet cruiser tank"/>
+  <Unit entry="gb/cruiser-tank-mk-vi-crusader-i-ics" product="crusader-tank" title="Crusader MK I/II tank"/>
+  <Unit entry="gb/cruiser-tank-mk-vi-crusader-ii-iics" product="crusader-tank" title="Crusader MK I/II tank"/>
+  <Unit entry="gb/cruiser-tank-mk-viii-cromwell" product="cromwell-cruiser-tank-1" title="Cromwell Cruiser Tank"/>
+  <Unit entry="gb/crusader-iii-aa-mk-i-mk-ii" product="crusader-aa-mk-ii-iii" title="Crusader AA Mk II/III"/>
+  <Unit entry="gb/daimler-armoured-car" product="damler-armoured-car-mk-1" title="Daimler Armoured Car Mk 1"/>
+  <Unit entry="gb/daimler-dingo" product="british-daimler-dingo-mkii-scout-car" title="British Daimler Dingo MkII Scout Car"/>
+  <Unit entry="gb/dd-sherman" product="sherman-v-duplex-drive-lowered-screens" title="Sherman V Duplex Drive (lowered screens)"/>
+  <Unit entry="gb/dorchester-command-truck-guy-lizard" product="guy-lizard-command-vehicle" title="Guy Lizard command vehicle"/>
+  <Unit entry="gb/field-ambulance" product="k2-katie-ambulance" title="K2 'Katie' Ambulance"/>
+  <Unit entry="gb/grant-i-lee-i-m3" product="m3-grant-medium-tank" title="M3 Grant Medium Tank"/>
+  <Unit entry="gb/grant-ii-m3a5" product="m3-grant-medium-tank" title="M3 Grant Medium Tank"/>
+  <Unit entry="gb/heavy-mortar-team" product="british-army-4-2-inch-heavy-mortar-late-war" title="British Army 4.2 inch heavy mortar (Late War)"/>
+  <Unit entry="gb/home-guard-section" product="british-ldv-section" title="British LDV section"/>
+  <Unit entry="gb/humber-armoured-car-mark-ii-iv" product="humber-mk-ii-iv-armoured-car" title="Humber MK II/IV armoured car"/>
+  <Unit entry="gb/humber-scout-car" product="humber-scout-car" title="Humber Scout Car"/>
+  <Unit entry="gb/infantry-tank-mk-i-matilda-i" product="a11-matilda-i-infantry-tank" title="A11 Matilda I infantry tank"/>
+  <Unit entry="gb/infantry-tank-mk-ii-matilda-ii-iic" product="a12-matilda-ii-infantry-tank" title="A12 Matilda II infantry tank"/>
+  <Unit entry="gb/infantry-tank-mk-iii-valentine-iviia" product="valentine-infantry-tank-mk-iii-v" title="Valentine Infantry tank Mk III / V"/>
+  <Unit entry="gb/infantry-tank-mk-iii-valentine-viiix" product="valentine-infantry-tank-mk-ix" title="Valentine Infantry tank Mk IX"/>
+  <Unit entry="gb/infantry-tank-mk-iv-churchill-crocodile" product="churchill-crocodile-flamethrowing-tank" title="Churchill Crocodile Flamethrowing Tank"/>
+  <Unit entry="gb/infantry-tank-mk-iv-churchill-viiviii" product="british-churchill-mkvii" title="British Churchill MkVII"/>
+  <Unit entry="gb/lanchester-6x4-armoured-car" product="lanchester-6x4-armoured-car" title="Lanchester 6x4 armoured car"/>
+  <Unit entry="gb/landing-craft-mechanized" product="british-lcm3-landing-craft" title="British LCM3 Landing craft"/>
+  <Unit entry="gb/lee-ii-m3a1" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="gb/lee-iv-m3a3" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="gb/light-artillery" product="british-25-pdr-howitzer-limber" title="British 25 pdr Howitzer &amp; Limber"/>
+  <Unit entry="gb/light-mortar-team" product="british-army-1944-45-weapons-teams" title="British Army (1944-45) Weapons Teams"/>
+  <Unit entry="gb/light-tank-mk-iivib-including-india-pattern" product="vickers-light-tank-mk-vib" title="Vickers Light Tank Mk VIB"/>
+  <Unit entry="gb/light-tank-mk-vic-including-india-pattern" product="vickers-light-tank-mk-vic" title="Vickers Light Tank Mk VIC"/>
+  <Unit entry="gb/light-tank-mk-vii-tetrarch" product="tetrarch-light-tank" title="Tetrarch light tank"/>
+  <Unit entry="gb/lrdg-armed-trucks" product="lrdg-chevrolet-truck-a" title="LRDG Chevrolet Truck A"/>
+  <Unit entry="gb/lvt-4-buffalo" product="us-allied-lvt-4-buffalo-amtrac" title='US/Allied LVT-4 "Buffalo" Amtrac'/>
+  <Unit entry="gb/m10-17-pdr-achilles" product="achilles-british-17pdr-spg" title="Achilles: British 17pdr SPG"/>
+  <Unit entry="gb/m10-wolverine" product="m10-tank-destroyer-wolverine-plastic-box" title="M10 Tank Destroyer/Wolverine (Plastic Box)"/>
+  <Unit entry="gb/m3-white-scout-car" product="us-army-m3-white-scout-car" title="US Army M3 White scout car"/>
+  <Unit entry="gb/m5-half-track" product="m5-half-track" title="M5 Halftrack"/>
+  <Unit entry="gb/m7-priest" product="british-m7-priest-spg-nw-europe-italy" title="British M7 Priest SPG (NW Europe/Italy)"/>
+  <Unit entry="gb/m8-greyhound" product="m8-m20-greyhound-scout-car-plastic-box" title="M8/M20 Greyhound Scout Car (Plastic Box)"/>
+  <Unit entry="gb/machine-gun-carrier" product="carden-loyd-mmg-carrier" title="Carden Loyd MMG carrier"/>
+  <Unit entry="gb/medium-artillery" product="british-army-5-5-inch-howitzer-late-war" title="British Army 5.5 inch Howitzer (Late War)"/>
+  <Unit entry="gb/medium-machine-gun-team" product="british-vickers-hmg-team" title="British Army Vickers MMG Team"/>
+  <Unit entry="gb/medium-mortar-team" product="british-army-3-mortar-team" title='British Army 3" Mortar Team'/>
+  <Unit entry="gb/morris-cs9-armoured-car" product="morris-cs9-armoured-car" title="Morris CS9 armoured car"/>
+  <Unit entry="gb/mule-team" product="chindit-mule-team" title="Chindit Mule Teams"/>
+  <Unit entry="gb/piat-anti-tank-team" product="british-army-1944-45-weapons-teams" title="British Army (1944-45) Weapons Teams"/>
+  <Unit entry="gb/platoon-commander" product="british-infantry-command" title="British Army Command"/>
+  <Unit entry="gb/priest-kangaroo" product="kangaroo-apc-priest" title="Kangaroo APC (Priest)"/>
+  <Unit entry="gb/qf-17-pdr" product="british-army-17-pdr-anti-tank-gun" title="British Army 17 pdr anti-tank gun"/>
+  <Unit entry="gb/qf-2-pdr" product="bef-2-pounder-anti-tank-gun" title="BEF 2 pounder anti-tank gun"/>
+  <Unit entry="gb/qf-6-pdr" product="british-6-pounder-anti-tank-gun-plastic" title="British 6-pounder anti-tank gun (plastic)"/>
+  <Unit entry="gb/quad-tractors" product="british-morris-quad-c8-tractor" title="British Morris Quad C8 Tractor"/>
+  <Unit entry="gb/recce-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="gb/rifle-section" product="british-canadian-army-infantry-1943-45" title="British &amp; Canadian Army infantry (1943-45)"/>
+  <Unit entry="gb/sas-jeep-europe" product="sas-jeep-nw-europe" title="SAS Jeep (NW Europe)"/>
+  <Unit entry="gb/sas-jeep-north-africa" product="sas-jeep-western-desert-a" title="SAS Jeep (Western Desert) A"/>
+  <Unit entry="gb/sas-special-air-service-infantry-section" product="sas-nwe-sections" title="SAS (NWE) sections"/>
+  <Unit entry="gb/sherman-and-ram-kangaroo" product="ram-kangaroo" title="Ram Kangaroo"/>
+  <Unit entry="gb/sherman-firefly" product="sherman-firefly-vc" title="Sherman Firefly Vc (Plastic Box)"/>
+  <Unit entry="gb/sherman-i-m4-75mm" product="plastic-m4-sherman-medium-tank" title="M4 Sherman medium tank (plastic)"/>
+  <Unit entry="gb/sherman-ii-iii-v-75mm" product="sherman-v-plastic-tank" title="Sherman V (M4A4)"/>
+  <Unit entry="gb/sniper-team" product="british-army-1944-45-weapons-teams" title="British Army (1944-45) Weapons Teams"/>
+  <Unit entry="gb/standard-beaverette-light-armoured-car-mark-i" product="beaverette-mkiii-armoured-car" title="Beaverette MKIII armoured car"/>
+  <Unit entry="gb/stuart-i-ii-m3" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="gb/stuart-iii-iv-m3a1" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="gb/stuart-vi-m5a1" product="m5-stuart-1" title="M5 Stuart"/>
+  <Unit entry="gb/the-universal-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="gb/utility-cars" product="british-army-ford-woa1-staff-car" title="British Army Ford WOA1 staff car"/>
+  <Unit entry="gb/vickers-6-ton-light-tank" product="polish-vickers-e-6-ton-tank" title="Polish Vickers E 6-ton tank"/>
+  <Unit entry="gb/wasp-flamethrower-carrier" product="british-wasp-flamethrower-carrier" title="British Wasp Flamethrower carrier"/>
+  <Unit entry="germany/105mm-lg40-1" product="fallschirmjager-10-5cm-lg40-1-recoilless-artillery-1943-45" title="Fallschirmjager 10.5cm LG40/1 recoilless artillery (1943-45)"/>
+  <Unit entry="germany/150mm-nebelwerfer-41" product="german-army-nebelwerfer" title="German Heer 150mm Nebelwerfer 41 (1943-45)"/>
+  <Unit entry="germany/20mm-flak-38" product="german-heer-2cm-flak-38-1943-45" title="German Heer 2cm FlaK 38 (1943-45)"/>
+  <Unit entry="germany/20mm-flakvierling-38" product="german-army-2cm-flakvierling-quad-aa" title="German Heer 20mm flakvierling 38 AA-gun (1943-45)"/>
+  <Unit entry="germany/37mm-pak-36" product="blitzkrieg-german-pak-36-anti-tank-gun" title="Blitzkrieg German Pak 36 anti-tank gun"/>
+  <Unit entry="germany/50mm-pak-38" product="blitzkrieg-german-pak-38-5cm-anti-tank-gun-1941-42" title="Blitzkrieg German Pak 38 5cm anti-tank gun (1941-42)"/>
+  <Unit entry="germany/75mm-pak-40" product="german-pak-40-anti-tank-gun" title="German Pak 40 Anti-Tank Gun"/>
+  <Unit entry="germany/88mm-flak-36-dual-purpose-aa-at-gun" product="flak-37-8-8cm" title="Flak 37 8.8cm"/>
+  <Unit entry="germany/88mm-pak-43" product="german-heer-pak-43-anti-tank-gun" title="German Heer Pak 43 anti-tank gun"/>
+  <Unit entry="germany/artillery-forward-observer" product="german-heer-foo-1943-45" title="German Heer FOO team (1943-45)"/>
+  <Unit entry="germany/bedford-e-armoured-carrier" product="gep-m-trsp-wg-bedford-e-armoured-carrier" title="Gep.M.Trsp.WG.Bedford (e) armoured-carrier"/>
+  <Unit entry="germany/begleit-stug-escort-infantry-squad" product="german-heer-begleit-stug-riders-winter" title="German Heer Begleit Stug riders (Winter)"/>
+  <Unit entry="germany/bmw-r75-motorcycle-and-sidecar" product="blitzkrieg-german-kradschutzen-motorcycle-combination-1939-1942" title="Blitzkrieg German Kradschutzen Motorcycle combination (1939-1942)"/>
+  <Unit entry="germany/brummbar" product="brummbar-heavy-assault-gun" title="Brummbar heavy assault gun"/>
+  <Unit entry="germany/company-commander" product="german-army-command" title="German Army HQ (1943-45)"/>
+  <Unit entry="germany/fallschirmjager-squad-early-war" product="fallschirmjager-squad-tropical-uniform" title="Fallschirmjager squad (tropical Uniform)"/>
+  <Unit entry="germany/fallschirmjager-squad-late-war" product="fallschirmjager-plastic-box" title="Fallschirmjager platoon (plastic box)"/>
+  <Unit entry="germany/feldgendarmerie-squad" product="german-feldgendarmes" title="German Feldgendarmes"/>
+  <Unit entry="germany/ferdinand-and-elefant" product="sd-kfz-184-elefant-heavy-tank-destroyer-1" title="Sd.Kfz 184 Elefant heavy tank destroyer"/>
+  <Unit entry="germany/field-ambulance" product="kubelwagen-ambulance" title="Kubelwagen Ambulance"/>
+  <Unit entry="germany/flamethrower-team" product="german-heer-weapons-teams" title="German Heer weapon teams"/>
+  <Unit entry="germany/gebirgsjager-squad-early-war" product="gebirgsjager-squad" title="Gebirgsjager squad"/>
+  <Unit entry="germany/gebirgsjager-squad-late-war" product="gebirgsjager-squad" title="Gebirgsjager squad"/>
+  <Unit entry="germany/heavy-artillery" product="german-heer-sig33-15cm-howitzer-1943-45" title="German Heer sIG 33 15cm howitzer (1943-45)"/>
+  <Unit entry="germany/heavy-mortar-team" product="german-heer-120mm-heavy-mortar-1943-45" title="German Heer 120mm heavy mortar team (1943-45)"/>
+  <Unit entry="germany/heer-grenadier-squad" product="german-grenadiers-plastic-box-set" title="German Grenadiers plastic box set"/>
+  <Unit entry="germany/heer-infantry-squad" product="blitzkrieg-german-infantry-plastic-boxed-set" title="Blitzkrieg German Infantry Platoon plastic boxed set"/>
+  <Unit entry="germany/heer-veteran-grenadier-squad" product="german-veteran-infantry-platoon" title="German Veteran Infantry Platoon"/>
+  <Unit entry="germany/hetzer" product="hetzer" title="Jagdpanzer 38(t) Hetzer"/>
+  <Unit entry="germany/horch-1a-field-car-with-flak-38" product="horch-1a-with-2cm-flak-heer-1943-45" title="Horch 1a with 2cm Flak (Heer 1943-45)"/>
+  <Unit entry="germany/horse-wagon" product="german-army-hf2-horsedrawn-field-wagon" title="German Army Hf2 horsedrawn field wagon"/>
+  <Unit entry="germany/jagdpanther" product="jagdpanther" title="Jagdpanther"/>
+  <Unit entry="germany/jagdpanzer-iv" product="jagdpanzer-iv-l-48" title="Jagdpanzer IV L/48"/>
+  <Unit entry="germany/jagdtiger" product="jagdtiger" title="Jagdtiger"/>
+  <Unit entry="germany/kettenkrad" product="german-army-waffen-ss-kettenkrad" title="German Heer/Waffen-SS Kettenkrad (1943-45)"/>
+  <Unit entry="germany/kfz-13-adler-light-armoured-car" product="kfz-13-adler-german-armoured-car" title="Kfz 13 'Adler' German armoured car"/>
+  <Unit entry="germany/kradschutzen-squad" product="afrika-korps-kradschutzen-motorcycle-and-sidecar" title="Afrika Korps Kradschutzen motorcycle and sidecar"/>
+  <Unit entry="germany/kriegsmarine-squad" product="kriegsmarine-squad" title="Kriegsmarine Squad"/>
+  <Unit entry="germany/krupp-protze-with-pak-36" product="krupp-protze-with-pak-36" title="Krupp Protze with Pak 36"/>
+  <Unit entry="germany/kubelwagen" product="kubelwagen" title="Kubelwagen"/>
+  <Unit entry="germany/light-artillery" product="late-war-german-army-leig-18-infantry-gun" title="German Heer 75mm leIG 18 light artillery (1943-45)"/>
+  <Unit entry="germany/light-mortar-team" product="german-heer-weapons-teams" title="German Heer weapon teams"/>
+  <Unit entry="germany/lorraine-schlepper" product="15-cm-sfh-auf-lorraine-schlepperf" title="15 cm sFH auf Lorraine Schlepper(f)"/>
+  <Unit entry="germany/luftwaffe-field-divisions-squad" product="luftwaffe-field-division-squad" title="Luftwaffe Field Division Squad"/>
+  <Unit entry="germany/marder-i" product="marder-i-tank-destroyer" title="Marder I tank destroyer"/>
+  <Unit entry="germany/marder-iii-ausf-h-m-and-with-76-2mm-pak-36-r" product="marder-iii-ausf-m-tank-destroyer" title="Marder III Ausf. M tank destroyer"/>
+  <Unit entry="germany/medic" product="german-army-command" title="German Army HQ (1943-45)"/>
+  <Unit entry="germany/medium-artillery" product="german-heer-lefh-18-40-10-5cm-howitzer-1943-45" title="German Heer leFH 18/40 10.5cm howitzer (1943-45)"/>
+  <Unit entry="germany/medium-machine-gun-team" product="german-veteran-infantry-mmg-team" title="German Veteran Infantry MMG Team"/>
+  <Unit entry="germany/medium-mortar-team" product="german-81mm-mortar-team" title="German Heer 81mm medium mortar team (1943-45)"/>
+  <Unit entry="germany/nashorn" product="sdkfz-164-nashorn-tank-destroyer" title="Sd.Kfz 164 Nashorn tank destroyer"/>
+  <Unit entry="germany/opel-blitz-with-flak-38" product="opel-blitz-with-2cm-flak" title="Opel Blitz with 2cm FlaK"/>
+  <Unit entry="germany/ostwind" product="flakpanzer-iv-ostwind" title="Flakpanzer IV Ostwind"/>
+  <Unit entry="germany/pantherturm" product="pantherturm-1" title="Pantherturm"/>
+  <Unit entry="germany/panzer-35r-731-f-mit-t-26-turm" product="panzerkampfwagen-35r-731f-mit-t-26-turm" title="Panzerkampfwagen 35R 731(f) mit T-26 Turm"/>
+  <Unit entry="germany/panzer-38-t-and-35-t" product="panzer-38t" title="Panzer 38(t)"/>
+  <Unit entry="germany/panzer-i-ausf-a-b" product="panzer-i-ausf-b" title="Panzer I Ausf. B"/>
+  <Unit entry="germany/panzer-ii-ausf-a-b-c-f" product="panzer-ii-plastic" title="Panzer II (Plastic)"/>
+  <Unit entry="germany/panzer-ii-ausf-l-luchs" product="panzer-ii-ausf-l-luchs" title="Panzer II Ausf. L Luchs"/>
+  <Unit entry="germany/panzer-iii-ausf-h-j" product="panzer-iii-plastic-box" title="Panzer III (plastic)"/>
+  <Unit entry="germany/panzer-iii-ausf-l-m" product="panzer-iii-plastic-box" title="Panzer III (plastic)"/>
+  <Unit entry="germany/panzer-iii-ausf-n" product="panzer-iii-plastic-box" title="Panzer III (plastic)"/>
+  <Unit entry="germany/panzer-iv-ausf-b-c-d-e-f" product="panzer-iv-ausf-b-c-d" title="Panzer IV Ausf. B/C/D"/>
+  <Unit entry="germany/panzer-iv-ausf-g-h-j" product="panzer-iv-plastic-box-set" title="Panzer IV Ausf. F1/G/H medium tank (plastic)"/>
+  <Unit entry="germany/panzer-v-panther" product="panther-ausf-a" title="Panther Ausf A"/>
+  <Unit entry="germany/panzer-viii-maus" product="panzer-viii-maus-super-heavy-tank" title="Panzer VIII Maus super-heavy Tank"/>
+  <Unit entry="germany/panzerbefehlswagen-sd-kfz-265" product="panzer-befehlswagen-i-ausf-b" title="Panzer-Befehlswagen I Ausf. B"/>
+  <Unit entry="germany/panzerbuchse-41" product="fallschirmjager-panzerbuchse-41-anti-tank-gun-1943-45" title="Fallschirmjager Panzerbuchse 41 anti-tank gun (1943-45)"/>
+  <Unit entry="germany/panzergrenadier-squad" product="blitzkrieg-panzergrenadiers" title="Blitzkrieg Panzergrenadiers"/>
+  <Unit entry="germany/panzerjager-35r" product="4-7cm-panzerjager-r35-f-ba" title="4.7cm Panzerjager R35 (f) BA"/>
+  <Unit entry="germany/panzerjager-i" product="panzerjager-i-tank-destroyer" title="Panzerjager I tank destroyer"/>
+  <Unit entry="germany/panzerschreck-anti-tank-team" product="german-heer-weapons-teams" title="German Heer weapon teams"/>
+  <Unit entry="germany/panzerwerfer-42" product="panzerwerfer-42-auf-maultier" title="Panzerwerfer 42 auf Maultier"/>
+  <Unit entry="germany/pioneer-squad-late-war" product="waffen-ss-combat-engineers-goliath" title="Waffen-SS Pioneers"/>
+  <Unit entry="germany/platoon-commander" product="german-heer-platoon-commanders-1943-45" title="German Heer Platoon Commanders (1943-45)"/>
+  <Unit entry="germany/schwimmwagen" product="schwimmwagen-1" title="Schwimmwagen"/>
+  <Unit entry="germany/sd-kfz-10-4-and-sd-kfz-10-5-with-2cm-flak" product="sd-kfz-10-5-spaa" title="Sd.Kfz 10/5 SPAA"/>
+  <Unit entry="germany/sd-kfz-124-wespe" product="wespe-self-propelled-gun" title="Wespe self-propelled gun"/>
+  <Unit entry="germany/sd-kfz-165-hummel" product="sd-kfz-165-hummel-self-propelled-gun" title="Sd.Kfz 165 Hummel self-propelled gun"/>
+  <Unit entry="germany/sd-kfz-221" product="sdkfz-221-armoured-car" title="Sd.Kfz 221 Armoured Car"/>
+  <Unit entry="germany/sd-kfz-222" product="sd-kfz-222-223-armoured-car" title="Sd.Kfz 222/223 armoured car"/>
+  <Unit entry="germany/sd-kfz-223" product="sd-kfz-222-223-armoured-car" title="Sd.Kfz 222/223 armoured car"/>
+  <Unit entry="germany/sd-kfz-231-heavy-armoured-car-6-rad" product="sd-kfz-231-6-rad-armoured-car" title="Sd.Kfz 231 6-rad armoured car"/>
+  <Unit entry="germany/sd-kfz-231-heavy-armoured-car-8-rad" product="sd-kfz-231-8-rad-armoured-car" title="Sd.Kfz 231 (8-Rad) Armoured Car"/>
+  <Unit entry="germany/sd-kfz-234-1-heavy-armoured-car" product="sd-kfz-234-1-2cm-armoured-car" title="Sd.Kfz 234/1 2cm armoured car"/>
+  <Unit entry="germany/sd-kfz-234-2-puma-heavy-armoured-car" product="puma-sd-kfz-234-2-armoured-car" title="Puma Sd.Kfz 234/2 Armoured Car"/>
+  <Unit entry="germany/sd-kfz-234-3-heavy-armoured-car" product="sd-kfz-234-3-7-5cm-armoured-car" title="Sd.Kfz 234/3 7.5cm armoured car"/>
+  <Unit entry="germany/sd-kfz-234-4-heavy-armoured-car" product="sd-kfz-234-4-pak-40-armoured-car" title="Sd.Kfz 234/4 (PaK 40) armoured car"/>
+  <Unit entry="germany/sd-kfz-250-1-half-track" product="sd-kfz-250-1-neu-halftrack" title="Sd.Kfz 250/1 Neu Halftrack"/>
+  <Unit entry="germany/sd-kfz-250-10-and-sd-kfz-250-11" product="sd-kfz-250-alte-half-track-options-to-make-250-1-250-3-or-250-10-variants" title="Sd.Kfz 250 (Alte) half-track (options to make 250/1, 250/3 or 250/10 variants)"/>
+  <Unit entry="germany/sd-kfz-250-3-250-5-and-251-3-command-vehicle" product="sd-kfz-250-alte-half-track-options-to-make-250-1-250-3-or-250-10-variants" title="Sd.Kfz 250 (Alte) half-track (options to make 250/1, 250/3 or 250/10 variants)"/>
+  <Unit entry="germany/sd-kfz-250-7-and-sd-kfz-251-2-mortar-carriers" product="sd-kfz-251-2-ausf-d-8cm-granatwerfer-half-track" title="Sd.Kfz 251/2 Ausf D (8cm Granatwerfer) Half Track"/>
+  <Unit entry="germany/sd-kfz-250-8-stummel" product="sdkfz-250-8-neu-stummel-7-5cm-sp-gun" title="Sd.Kfz 250/8 Neu 'Stummel' 7.5cm SP gun"/>
+  <Unit entry="germany/sd-kfz-250-9" product="sdkfz-250-9-neu-2cm-recce-half-track" title="Sd.Kfz 250/9 Neu 2cm Recce half track"/>
+  <Unit entry="germany/sd-kfz-251-1-half-track-hanomag" product="sd-kfz-251-1-ausf-d-halftrack-plastic-box-set" title="Sd.Kfz 251/1 ausf D halftrack plastic box set"/>
+  <Unit entry="germany/sd-kfz-251-10" product="sd-kfz-251-10-ausf-d-37mm-pak-half-track" title="Sd.Kfz 251/10 ausf D (37mm Pak) Half Track"/>
+  <Unit entry="germany/sd-kfz-251-16-flammpanzerwagen" product="sd-kfz-251-16-flammpanzerwagen-1" title="Sd.Kfz 251/16 Flammpanzerwagen"/>
+  <Unit entry="germany/sd-kfz-251-22-pakwagen" product="sd-kfz-251-22-7-5cm-pakwagen" title="Sd.Kfz 251/22 7.5cm Pakwagen"/>
+  <Unit entry="germany/sd-kfz-251-23" product="sdkfz-251-23-2cm-recce-hanomag" title="Sd.Kfz 251/23 2cm Recce Hanomag"/>
+  <Unit entry="germany/sd-kfz-251-8-ambulance" product="sdkfz-251-8-ambulance" title="Sd.Kfz 251/8 Ambulance"/>
+  <Unit entry="germany/sd-kfz-251-9-stummel" product="sd-kfz-251-9-ausf-d-stummel-half-track-1" title="Sd.Kfz 251/9 Ausf D (Stummel) half-track"/>
+  <Unit entry="germany/sd-kfz-3-6-and-10-half-track" product="sd-kfz-10-demag-halftrack" title="Sd.KFZ 10 Demag Halftrack"/>
+  <Unit entry="germany/sd-kfz-7-1-and-7-2-with-armoured-cab" product="sd-kfz-7-2-3-7cm-spaag-with-armoured-cab" title="Sd.Kfz 7/2 3.7cm SPAAG with armoured cab"/>
+  <Unit entry="germany/sd-kfz-7-1-and-sd-kfz-7-2" product="german-heer-sd-kfz-7-1-quad-flak" title="German Heer Sd.Kfz 7/1 quad FlaK"/>
+  <Unit entry="germany/sd-kfz-7-half-track" product="sdkfz-7-half-track" title="Sd.Kfz 7 Half track"/>
+  <Unit entry="germany/sniper-team" product="german-heer-weapons-teams" title="German Heer weapon teams"/>
+  <Unit entry="germany/stug-iii-ausf-a-b-c-d-e" product="stug-iii-ausf-b-assault-gun" title="StuG III Ausf B assault gun"/>
+  <Unit entry="germany/stug-iii-ausf-f-g-h-and-stug-iv" product="stug-iii-ausf-g-plastic-box-set" title="Stug III ausf G or StuH-42 plastic box set"/>
+  <Unit entry="germany/stuh-42" product="stug-iii-ausf-g-plastic-box-set" title="Stug III ausf G or StuH-42 plastic box set"/>
+  <Unit entry="germany/sturmtiger" product="sturmtiger" title="Sturmtiger"/>
+  <Unit entry="germany/tiger-i" product="tiger-i-ausf-e-tank" title="Tiger I Ausf. E Heavy Tank"/>
+  <Unit entry="germany/tiger-ii" product="king-tiger" title="King Tiger"/>
+  <Unit entry="germany/trippel-sg6-trippelwagen" product="waffen-ss-sg-6-trippelwagen" title="Waffen-SS SG-6 Trippelwagen"/>
+  <Unit entry="germany/trucks" product="german-phanomen-granit-h25-truck" title="German Phanomen Granit H25 Truck"/>
+  <Unit entry="germany/volksgrenadier-squad" product="volksgrenadiers" title="Volksgrenadiers"/>
+  <Unit entry="germany/waffen-ss-cavalry-squad" product="waffen-ss-cavalry-1942-45" title="Waffen SS Cavalry 1942-45"/>
+  <Unit entry="germany/waffen-ss-squad-early-war" product="early-war-waffen-ss-squad-1" title="Early War Waffen-SS squad (1939-1942)"/>
+  <Unit entry="germany/waffen-ss-squad-late-war" product="waffen-ss-1" title="Waffen SS platoon"/>
+  <Unit entry="germany/wirbelwind" product="flakpanzer-iv-wirbelwind-resin" title="Flakpanzer IV Wirbelwind (resin)"/>
+  <Unit entry="greece/bren-carrier" product="universal-carrier-1" title="Universal Carrier"/>
+  <Unit entry="greece/l3-35-tankette" product="fiat-ansaldo-cv33-tankette" title="Fiat-Ansaldo CV33 tankette"/>
+  <Unit entry="greece/renault-ft" product="renault-ft-17-light-tank" title="Renault FT-17 light tank"/>
+  <Unit entry="greece/vickers-light-tank" product="vickers-light-tank-mk-vib-western-desert" title="Vickers Light Tank Mk VIB (Western Desert)"/>
+  <Unit entry="hungary/150mm-nebelwerfer-41" product="hungarian-army-150mm-nebelwerfer-41" title="Hungarian Army 150mm Nebelwerfer 41"/>
+  <Unit entry="hungary/38m-toldi" product="38m-toldi-i-ii-light-tank" title="38M Toldi I/II Light Tank"/>
+  <Unit entry="hungary/39m-40m-csaba-armoured-car" product="39m-csaba-armoured-car" title="39M Csaba armoured car"/>
+  <Unit entry="hungary/40m-nimrod" product="40m-nimrod-spaa-gun" title="40M Nimrod SPAA Gun"/>
+  <Unit entry="hungary/40m-turan" product="41m-turan-ii-medium-tank" title="41M Turán II Medium Tank"/>
+  <Unit entry="hungary/43m-zrinyi-ii" product="43m-zrinyi-ii-assault-gun" title="43M Zrínyi II Assault Gun"/>
+  <Unit entry="hungary/44m-mace-thrower" product="hungarian-army-44m-mace-thrower-rocket-launcher" title="Hungarian Army 44M 'mace thrower' rocket launcher"/>
+  <Unit entry="hungary/anti-tank-gun" product="hungarian-army-pak-36-light-anti-tank-gun" title="Hungarian Army Pak 36 light anti-tank gun"/>
+  <Unit entry="hungary/anti-tank-team" product="hungarian-army-weapons-teams" title="Hungarian Army weapons teams"/>
+  <Unit entry="hungary/artillery-forward-observer" product="hungarian-army-forward-observer-team" title="Hungarian Army Forward Observer team"/>
+  <Unit entry="hungary/company-commander" product="hungarian-army-hq" title="Hungarian Army HQ"/>
+  <Unit entry="hungary/cv33-cv35-tankette" product="fiat-ansaldo-cv33-tankette" title="Fiat-Ansaldo CV33 tankette"/>
+  <Unit entry="hungary/flamethrower-team" product="hungarian-army-weapons-teams" title="Hungarian Army weapons teams"/>
+  <Unit entry="hungary/howitzer" product="hungarian-37m-medium-artillery" title="Hungarian 37M medium artillery"/>
+  <Unit entry="hungary/infantry-section" product="hungarian-army-honved-division-section" title="Hungarian Army Honved Division section"/>
+  <Unit entry="hungary/machine-gun-team" product="hungarian-army-mmg-team" title="Hungarian Army MMG team"/>
+  <Unit entry="hungary/medic" product="hungarian-army-hq" title="Hungarian Army HQ"/>
+  <Unit entry="hungary/mortar-team" product="hungarian-army-medium-mortar-team" title="Hungarian Army medium mortar team"/>
+  <Unit entry="hungary/platoon-commander" product="hungarian-army-platoon-commanders" title="Hungarian Army platoon commanders"/>
+  <Unit entry="hungary/sniper-team" product="hungarian-army-weapons-teams" title="Hungarian Army weapons teams"/>
+  <Unit entry="hungary/truck" product="raba-38m-botond-1-5-ton-truck" title="Rába 38M Botond 1.5 Ton Truck"/>
+  <Unit entry="italy/10-reggimento-arditi-squad" product="italian-x-arditi-section" title="Italian X Arditi Section"/>
+  <Unit entry="italy/47-32-elefantino" product="italian-army-elefantino-47mm-anti-tank-gun" title="Italian Army Elefantino 47mm anti-tank gun"/>
+  <Unit entry="italy/alpini-mountain-infantry-squad" product="italian-alpini-mountain-troops" title="Italian Alpini Mountain Troops"/>
+  <Unit entry="italy/artillery-forward-observer" product="italian-army-forward-observer-team" title="Italian Army Forward Observer Team"/>
+  <Unit entry="italy/as-42-sahariana" product="as42-sahariana" title="AS42 'Sahariana'"/>
+  <Unit entry="italy/autoblinda-40-ab-40" product="autoblinda-ab40-armoured-car" title="Autoblinda AB40 armoured car"/>
+  <Unit entry="italy/autoblinda-41-and-autoblinda-43-ab-41-ab-43" product="autoblinda-ab41-43-armoured-car" title="Autoblinda AB41/43 Armoured Car"/>
+  <Unit entry="italy/autoblinda-izm-iz-lancia" product="italian-izm-armoured-car" title="Italian IZM armoured car"/>
+  <Unit entry="italy/bersaglieri-light-infantry-squad" product="bolt-action-italian-bersaglieri" title="Bolt Action: Italian Bersaglieri"/>
+  <Unit entry="italy/breda-20mm" product="italian-army-breda-2cm-aa-gun" title="Italian Army Breda 2cm AA gun"/>
+  <Unit entry="italy/camicie-nere-blackshirts-militia-squad" product="italian-army-blackshirts" title="Italian Army &amp; Blackshirts"/>
+  <Unit entry="italy/captured-renault-r35" product="renault-r35" title="Renault R35"/>
+  <Unit entry="italy/carabinieri-military-police-squad" product="italian-carabinieri-section" title="Italian Carabinieri section"/>
+  <Unit entry="italy/colonial-troops-squad" product="italian-colonial-troops-infantry-squad" title="Italian Colonial Troops Infantry Squad"/>
+  <Unit entry="italy/company-commander" product="italian-army-hq" title="Italian Army HQ"/>
+  <Unit entry="italy/flamethrower-team" product="italian-army-weapons-teams" title="Italian Army Weapons Teams"/>
+  <Unit entry="italy/folgore-paracadutisti-paratrooper-squad" product="italian-paracadutisti-paratrooper-infantry-section" title="Italian Paracadutisti paratrooper infantry section"/>
+  <Unit entry="italy/guastatori-engineer-squad" product="italian-army-guastatori-destruction-group" title="Italian Army Guastatori Destruction Group"/>
+  <Unit entry="italy/l3-33-and-l3-35-tankette" product="fiat-ansaldo-cv33-tankette" title="Fiat-Ansaldo CV33 tankette"/>
+  <Unit entry="italy/l3-lanciafiamme" product="fiat-ansaldo-cv33-lanciaflamme-flamethrower-tankette" title="Fiat-Ansaldo CV33 Lanciaflamme flamethrower tankette"/>
+  <Unit entry="italy/l6-40-light-tank" product="italian-l6-40-light-tank" title="Italian L6/40 Light Tank"/>
+  <Unit entry="italy/l6-lanciafiamme" product="l6-lanciaflamme-flame-tank" title="L6 Lanciaflamme flame tank"/>
+  <Unit entry="italy/light-artillery" product="italian-alpini-cannone-75-13" title="Italian Alpini Cannone 75/13"/>
+  <Unit entry="italy/light-mortar-team" product="italian-army-weapons-teams" title="Italian Army Weapons Teams"/>
+  <Unit entry="italy/m11-39-medium-tank" product="m11-39-medium-tank" title="M11/39 medium tank"/>
+  <Unit entry="italy/m13-40-medium-tank" product="carro-armato-semovente" title="Carro Armato/Semovente"/>
+  <Unit entry="italy/medic" product="italian-army-hq" title="Italian Army HQ"/>
+  <Unit entry="italy/medium-artillery" product="italian-army-100-17-modello-14-medium-artillery-1" title="Italian Army 100/17 Modello 14 medium artillery"/>
+  <Unit entry="italy/medium-machine-gun-team" product="italian-army-mmg-team" title="Italian Army MMG team"/>
+  <Unit entry="italy/medium-mortar-team" product="italian-army-medium-mortar-team" title="Italian Army medium mortar team"/>
+  <Unit entry="italy/moto-guzzi-alce" product="bersaglieri-moto-guzzi-alce-motorbike-a" title="Bersaglieri Moto-Guzzi Alce Motorbike A"/>
+  <Unit entry="italy/mule-team" product="italian-alpini-mule-teams" title="Italian Alpini Mule Teams"/>
+  <Unit entry="italy/nembo-paracadutisti-paratrooper-squad" product="italian-paracadutisti-paratrooper-infantry-section" title="Italian Paracadutisti paratrooper infantry section"/>
+  <Unit entry="italy/platoon-commander" product="italian-platoon-commanders" title="Italian Platoon Commanders"/>
+  <Unit entry="italy/regio-esercito-infantry-squad" product="italian-army-blackshirts" title="Italian Army &amp; Blackshirts"/>
+  <Unit entry="italy/san-marco-marines-squad" product="san-marco-marines-infantry-section" title="San Marco Marines Infantry Section"/>
+  <Unit entry="italy/semovente-47-32" product="bolt-action-semovente-47-32-self-propelled-gun" title="Bolt Action: Semovente 47/32 Self-Propelled Gun"/>
+  <Unit entry="italy/semovente-75-18" product="carro-armato-semovente" title="Carro Armato/Semovente"/>
+  <Unit entry="italy/semovente-carro-comando" product="m41-carro-comando-command-vehicle" title="M41 Carro Comando command vehicle"/>
+  <Unit entry="italy/sniper-team" product="italian-army-weapons-teams" title="Italian Army Weapons Teams"/>
+  <Unit entry="italy/solothurn-anti-tank-rifle" product="italian-army-weapons-teams" title="Italian Army Weapons Teams"/>
+  <Unit entry="italy/truck" product="bolt-action-fiat-626-medium-truck" title="Bolt Action: Fiat 626 medium truck"/>
+  <Unit entry="japan/anti-tank-rifle-team" product="imperial-japanese-army-anti-tank-rifle-team" title="Imperial Japanese Army anti-tank rifle team"/>
+  <Unit entry="japan/artillery-forward-observer" product="imperial-japanese-foo-team" title="Imperial Japanese FOO team"/>
+  <Unit entry="japan/bamboo-spear-fighters-boeitai-squad" product="japanese-bamboo-spear-fighter-squad" title="Japanese Bamboo Spear Fighter squad"/>
+  <Unit entry="japan/company-commander" product="imperial-japanese-hq" title="Imperial Japanese HQ"/>
+  <Unit entry="japan/daihatsu-landing-craft" product="imperial-japanese-navy-daihatsu-class-landing-craft" title="Imperial Japanese Navy Daihatsu-class landing craft"/>
+  <Unit entry="japan/flamethrower-team" product="japanese-army-weapons-teams" title="Japanese Army Weapons Teams"/>
+  <Unit entry="japan/general-purpose-trucks" product="type-97-isuzu-truck" title="Type 97 Isuzu truck"/>
+  <Unit entry="japan/ija-infantry-squad" product="japanese-army-infantry-platoon" title="Japanese Army Infantry Platoon"/>
+  <Unit entry="japan/ija-paratrooper-squad" product="japanese-teishin-shudan-paratrooper-squad" title="Japanese Teishin Shudan Paratrooper Squad"/>
+  <Unit entry="japan/light-mortar-team" product="japanese-army-weapons-teams" title="Japanese Army Weapons Teams"/>
+  <Unit entry="japan/medic" product="imperial-japanese-hq" title="Imperial Japanese HQ"/>
+  <Unit entry="japan/medium-artillery" product="japanese-type-91-105mm-howitzer" title="Japanese Type 91 105mm Howitzer"/>
+  <Unit entry="japan/medium-machine-gun-team" product="imperial-japanese-mmg-team" title="Imperial Japanese MMG team"/>
+  <Unit entry="japan/medium-mortar-team" product="japanese-81mm-mortar" title="Japanese 81mm mortar"/>
+  <Unit entry="japan/platoon-commander" product="imperial-japanese-platoon-commanders" title="Imperial Japanese Platoon Commanders"/>
+  <Unit entry="japan/sniper-team" product="japanese-army-weapons-teams" title="Japanese Army Weapons Teams"/>
+  <Unit entry="japan/soko-sagyo-ss-ki-armoured-work-vehicle" product="ss-ki-engineering-vehicle" title="SS-Ki engineering vehicle"/>
+  <Unit entry="japan/type-1-47mm-anti-tank-gun" product="japanese-type-1-47mm-anti-tank-gun" title="Japanese Type 1 47mm Anti Tank Gun"/>
+  <Unit entry="japan/type-2-ka-mi-light-amphibious-tank" product="japanese-type-2-ka-mi-amphibious-tank" title="Japanese Type 2 Ka-Mi amphibious tank"/>
+  <Unit entry="japan/type-3-chi-nu-medium-tank" product="chi-nu-medium-tank" title="Chi-Nu Medium Tank"/>
+  <Unit entry="japan/type-3-ho-ni-iii-tank-destroyer" product="type-3-ho-ni-tank-destroyer" title="Type 3 Ho-Ni Tank Destroyer"/>
+  <Unit entry="japan/type-4-ho-ro-assault-gun" product="japanese-type-4-ho-ro-self-propelled-gun" title="Japanese Type 4 Ho-Ro self-propelled gun"/>
+  <Unit entry="japan/type-4-ke-nu-light-tank" product="japanese-type-4-ke-nu-light-tank" title="Japanese Type 4 Ke-Nu light tank"/>
+  <Unit entry="japan/type-91-so-mo" product="type-91-so-mo-armoured-car" title="Type 91 So-Mo armoured car"/>
+  <Unit entry="japan/type-92-70mm-battalion-gun" product="japanese-type-92-70mm-infantry-gun" title="Japanese Type 92 70mm infantry gun"/>
+  <Unit entry="japan/type-94-tankette" product="japanese-type-94-tankette" title="Japanese Type 94 Tankette"/>
+  <Unit entry="japan/type-95-ha-go-light-tank" product="japanese-type-95-ha-go-light-tank-1" title="Japanese Type 95 Ha-Go light tank"/>
+  <Unit entry="japan/type-95-kurogane" product="japanese-type-95-kurogane-scout-car" title="Japanese Type 95 Kurogane scout car"/>
+  <Unit entry="japan/type-97-chi-ha-dug-in" product="dug-in-type-97-chi-ha-medium-tank" title="Dug-in Type 97 Chi-Ha medium tank"/>
+  <Unit entry="japan/type-97-chi-ha-medium-tank" product="chi-ha-japanese-tank" title="Chi-Ha Japanese tank"/>
+  <Unit entry="japan/type-98-20mm-aa-gun" product="japanese-type-98-20mm-gun" title="Japanese Type 98 20mm Gun"/>
+  <Unit entry="japan/type-98-aa-truck" product="isuzu-type-98-aa-machine-cannon-carrier" title="Isuzu Type 98 AA machine cannon carrier"/>
+  <Unit entry="netherlands/carden-loyd-tankette" product="carden-loyd-mmg-carrier" title="Carden Loyd MMG carrier"/>
+  <Unit entry="netherlands/overvalwagen-m3-scout-car" product="us-army-m3-white-scout-car" title="US Army M3 White scout car"/>
+  <Unit entry="partisans/anti-tank-gun" product="french-resistance-light-anti-tank-gun" title="French Resistance light anti-tank gun"/>
+  <Unit entry="partisans/anti-tank-team" product="french-resistance-weapons-teams" title="French Resistance weapons teams"/>
+  <Unit entry="partisans/flamethrower-team" product="french-resistance-weapons-teams" title="French Resistance weapons teams"/>
+  <Unit entry="partisans/howitzer" product="french-resistance-light-artillery" title="French Resistance Light Artillery"/>
+  <Unit entry="partisans/machine-gun-team" product="french-resistance-mmg-team" title="French Resistance MMG team"/>
+  <Unit entry="partisans/mortar-team" product="french-resistance-medium-mortar-team" title="French Resistance Medium Mortar team"/>
+  <Unit entry="partisans/partisan-officer" product="french-resistance-officer-team" title="French Resistance Officer team"/>
+  <Unit entry="partisans/partisan-squad" product="partisan-band" title="Partisan Squad"/>
+  <Unit entry="partisans/sniper-team" product="french-resistance-weapons-teams" title="French Resistance weapons teams"/>
+  <Unit entry="poland/7tp" product="polish-7tp-tank" title="Polish 7TP Tank"/>
+  <Unit entry="poland/aa-autocannon" product="polish-army-bofors-aa-gun" title="Polish Army Bofors AA gun"/>
+  <Unit entry="poland/anti-tank-gun" product="polish-wz-36-37mm-gun" title="Polish Army Bofors 37mm anti-tank gun"/>
+  <Unit entry="poland/anti-tank-rifle-team" product="polish-army-weapons-teams" title="Polish Army weapons teams"/>
+  <Unit entry="poland/armoured-car-wz-28-29-34" product="polish-wz-29-ursus-heavy-armoured-car" title="Polish wz.29 Ursus heavy armoured car"/>
+  <Unit entry="poland/cavalry-section" product="early-war-polish-lancers" title="Polish Army cavalrymen"/>
+  <Unit entry="poland/company-commander" product="polish-hq" title="Polish HQ"/>
+  <Unit entry="poland/howitzer" product="polish-wz-1897-17-75mm-gun" title="Polish Army 75mm light artillery"/>
+  <Unit entry="poland/infantry-section" product="early-war-polish-squad" title="Polish Army infantry section"/>
+  <Unit entry="poland/machine-gun-team" product="early-war-polish-wz30-hmg-team" title="Polish Army wz.30 MMG team"/>
+  <Unit entry="poland/marksman" product="polish-army-weapons-teams" title="Polish Army weapons teams"/>
+  <Unit entry="poland/medic" product="polish-hq" title="Polish HQ"/>
+  <Unit entry="poland/mortar-team" product="early-war-polish-heavy-mortar-team" title="Polish Army medium mortar team"/>
+  <Unit entry="poland/motorcycle-section" product="polish-10th-motorized-brigade-motorcycle-combination" title="Polish 10th Motorized Brigade motorcycle combination"/>
+  <Unit entry="poland/platoon-commander" product="polish-hq" title="Polish HQ"/>
+  <Unit entry="poland/renault-ft" product="renault-ft-17-light-tank" title="Renault FT-17 light tank"/>
+  <Unit entry="poland/renault-r35" product="renault-r35" title="Renault R35"/>
+  <Unit entry="poland/tks-tankette-vickers-type-e" product="polish-tks-tankette" title="Polish TKS Tankette"/>
+  <Unit entry="romania/renault-r35" product="renault-r35" title="Renault R35"/>
+  <Unit entry="usa/212-ton-truck" product="deuce-2-and-a-half-ton-truck-with-50cal-mg" title="Deuce' 2-and-a-half ton truck with 50cal.MG"/>
+  <Unit entry="usa/3-inch-anti-tank-gun-m5" product="us-army-m5-3-anti-tank-gun" title='US Army M5 3" anti-tank gun'/>
+  <Unit entry="usa/37mm-anti-tank-gun-m3" product="us-army-m3a1-37mm-anti-tank-gun" title="US Army M3A1 37mm anti-tank gun"/>
+  <Unit entry="usa/57mm-anti-tank-gun-m1" product="us-57mm-anti-tank-gun-plastic" title="US 57mm anti-tank gun (plastic)"/>
+  <Unit entry="usa/artillery-forward-observer" product="us-army-foo-team" title="US Army FOO team"/>
+  <Unit entry="usa/bazooka-anti-tank-team" product="us-army-weapons-teams" title="US Army weapons teams"/>
+  <Unit entry="usa/company-commander" product="us-army-command" title="US Army command"/>
+  <Unit entry="usa/dd-sherman" product="sherman-v-duplex-drive-lowered-screens" title="Sherman V Duplex Drive (lowered screens)"/>
+  <Unit entry="usa/dodge-34-ton-truck" product="dodge-weapons-carrier" title="Dodge Weapons Carrier"/>
+  <Unit entry="usa/dukw-amphibious-truck" product="dukw-amphibious-truck-1" title="DUKW amphibious truck"/>
+  <Unit entry="usa/flamethrower-team" product="us-army-weapons-teams" title="US Army weapons teams"/>
+  <Unit entry="usa/glider-squad" product="us-airborne-glider-platoon" title="US Airborne Glider Platoon"/>
+  <Unit entry="usa/heavy-machine-gun-team" product="us-50-cal-hmg-team" title="US Army 50 Cal HMG team"/>
+  <Unit entry="usa/heavy-mortar-team" product="us-army-heavy-mortar-team" title="US Army heavy mortar team"/>
+  <Unit entry="usa/jeep" product="us-army-jeep-with-30-cal-mmg" title="US Army Jeep with 30 Cal MMG"/>
+  <Unit entry="usa/landing-craft-mechanised" product="us-lcm3-landing-craft" title="US LCM3 Landing craft"/>
+  <Unit entry="usa/landing-craft-personnel" product="us-lcvp-landing-craft-vehicle-personnel" title="US LCVP Landing Craft Vehicle Personnel"/>
+  <Unit entry="usa/light-artillery-m1a1" product="us-army-75mm-pack-howitzer" title="US Army 75mm pack howitzer"/>
+  <Unit entry="usa/light-mortar-team-m2" product="us-army-weapons-teams" title="US Army weapons teams"/>
+  <Unit entry="usa/lvt-a-1-alligator" product="lvta-1-37mm-amtank" title="LVT(A)-1 37mm AMTANK"/>
+  <Unit entry="usa/lvt-a-4-landing-vehicle" product="lvta-4-75mm-amtank" title="LVT(A)-4 75mm AMTANK"/>
+  <Unit entry="usa/lvt4-water-buffalo-landing-vehicle" product="us-allied-lvt-4-buffalo-amtrac" title='US/Allied LVT-4 "Buffalo" Amtrac'/>
+  <Unit entry="usa/m10-tank-destroyer" product="m10-tank-destroyer-wolverine-plastic-box" title="M10 Tank Destroyer/Wolverine (Plastic Box)"/>
+  <Unit entry="usa/m15-multiple-gun-motor-carriage" product="m15-multiple-gun-motor-carriage" title="M15 Multiple Gun Motor Carriage"/>
+  <Unit entry="usa/m16-multiple-gun-motor-carriage" product="m16-mgmc-aa-halftrack" title="M16 MGMC AA half-track"/>
+  <Unit entry="usa/m18-hellcat" product="hellcat" title="M18 Hellcat"/>
+  <Unit entry="usa/m20-scout-car" product="m8-m20-greyhound-scout-car-plastic-box" title="M8/M20 Greyhound Scout Car (Plastic Box)"/>
+  <Unit entry="usa/m21-mortar-carrier" product="m21-mortar-carrier-half-track" title="M21 Mortar Carrier Half-track"/>
+  <Unit entry="usa/m24-chaffee-light-tank" product="m24-chaffee-light-tank" title="M24 Chaffee Light Tank"/>
+  <Unit entry="usa/m26-pershing-heavy-tank" product="m26-pershing-heavy-tank" title="M26 Pershing heavy tank"/>
+  <Unit entry="usa/m3-half-track" product="m3a1-half-track" title="M3A1 Half-track"/>
+  <Unit entry="usa/m3-lee" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="usa/m3-stuart-light-tank" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="usa/m3-white-scout-car" product="us-army-m3-white-scout-car" title="US Army M3 White scout car"/>
+  <Unit entry="usa/m36-jackson" product="m36-jackson-tank-destroyer" title="M36 Jackson tank destroyer"/>
+  <Unit entry="usa/m36b1-jackson" product="m36-b1-tank-destroyer" title="M36/B1 tank destroyer"/>
+  <Unit entry="usa/m3a1-lee" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="usa/m3a1-stuart" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="usa/m3a3-lee" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="usa/m3a5-lee" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="usa/m4-sherman-75mm" product="plastic-m4-sherman-medium-tank" title="M4 Sherman medium tank (plastic)"/>
+  <Unit entry="usa/m4-sherman-t34-calliope" product="calliope-multiple-rocket-launcher" title="Calliope multiple rocket launcher"/>
+  <Unit entry="usa/m4a1-a2-a3-a4-sherman-75mm" product="sherman-m4a3-75mm-tank" title="Sherman M4A3 75mm Tank"/>
+  <Unit entry="usa/m4a1-a2-a3-sherman-76mm" product="sherman-m4a3-76mm" title="Sherman M4A3 (76mm)"/>
+  <Unit entry="usa/m4a3e2-sherman-jumbo-heavy-assault-tank" product="m4a3e2-sherman-jumbo-heavy-assault-tank" title="M4A3E2 Sherman Jumbo heavy assault tank"/>
+  <Unit entry="usa/m5-m5a1-stuart" product="m5-stuart-1" title="M5 Stuart"/>
+  <Unit entry="usa/m51-multiple-machine-gun-carriage" product="m51-multiple-machine-gun-carriage" title="M51 Multiple Machine Gun Carriage"/>
+  <Unit entry="usa/m6-gun-motor-carriage" product="m6-fargo-37mm-gmc" title="M6 Fargo 37mm GMC"/>
+  <Unit entry="usa/m7-priest" product="m7-priest-self-propelled-gun" title="M7 Priest self-propelled gun"/>
+  <Unit entry="usa/m8-greyhound" product="m8-m20-greyhound-scout-car-plastic-box" title="M8/M20 Greyhound Scout Car (Plastic Box)"/>
+  <Unit entry="usa/m8-scott" product="m8-scott-hmc" title="M8 Scott HMC"/>
+  <Unit entry="usa/medic" product="us-army-command" title="US Army command"/>
+  <Unit entry="usa/medium-artillery-m2a1" product="us-army-m2a1-105mm-howitzer" title="US Army M2A1 105mm howitzer"/>
+  <Unit entry="usa/medium-machine-gun-team" product="us-army-30-cal-mmg-team-firing" title="US Army 30 Cal MMG team firing"/>
+  <Unit entry="usa/medium-mortar-team-m1" product="us-army-81mm-medium-mortar" title="US Army 81mm medium mortar"/>
+  <Unit entry="usa/merrill-s-marauders-squad" product="merrills-marauders-squad-1" title="Merrill's Marauders Squad"/>
+  <Unit entry="usa/pathfinders-squad" product="us-airborne-winter-pathfinder-squad" title="US Airborne (Winter) Pathfinder Squad"/>
+  <Unit entry="usa/platoon-commander" product="us-army-platoon-commanders" title="US Army Platoon Commanders"/>
+  <Unit entry="usa/quad-50-gun-truck" product="quad-50-gun-truck" title="Quad 50 Gun Truck"/>
+  <Unit entry="usa/ranger-squad" product="us-rangers" title="US Rangers"/>
+  <Unit entry="usa/reconnaissance-jeep" product="us-army-jeep-with-50-cal-hmg" title="US Army Jeep with 50 Cal HMG"/>
+  <Unit entry="usa/rocket-launcher" product="t27-xylophone-rocket-launcher" title="T27 Xylophone rocket launcher"/>
+  <Unit entry="usa/sherman-crocodile" product="sherman-crocodile-flamethrower-tank" title="Sherman Crocodile flamethrower tank"/>
+  <Unit entry="usa/sniper-team" product="us-army-weapons-teams" title="US Army weapons teams"/>
+  <Unit entry="usa/us-airborne-armoured-jeep" product="us-armoured-jeep-1" title="US Armoured Jeep"/>
+  <Unit entry="usa/us-army-military-police-corps-squad" product="us-army-mps-winter" title="US Army MPs (Winter)"/>
+  <Unit entry="usa/us-army-rifle-squad" product="us-infantry-wwii-american-gis" title="US Infantry Platoon - WWII American GIs"/>
+  <Unit entry="usa/us-marine-squad" product="us-marines-plastic-box-set" title="US Marines Platoon plastic box set"/>
+  <Unit entry="usa/us-paratrooper-squad" product="us-airborne-parachute-infantry" title="US Airborne plastic boxed set"/>
+  <Unit entry="usa/usmc-raiders-squad" product="usmc-raider-squad" title="USMC Raider Squad"/>
+  <Unit entry="usa/usmc-war-dog-team" product="usmc-war-dog-teams" title="USMC War Dog Teams"/>
+  <Unit entry="ussr/45mm-model-1937-anti-tank-gun" product="soviet-45mm-anti-tank-gun" title="Soviet 45mm Anti-Tank Gun"/>
+  <Unit entry="ussr/aerosan" product="soviet-gaz-98-aerosan" title="Soviet Gaz 98 Aerosan"/>
+  <Unit entry="ussr/airborne-squad" product="soviet-airborne-squad" title="Soviet Airborne Squad"/>
+  <Unit entry="ussr/ampulomet-molotov-launcher-anti-tank-team" product="soviet-ampulomet-team" title="Soviet Ampulomet Team"/>
+  <Unit entry="ussr/anti-tank-rifle-team" product="soviet-anti-tank-teams" title="Soviet Anti-tank Teams"/>
+  <Unit entry="ussr/artillery-forward-observer" product="soviet-army-foo" title="Soviet Army FOO"/>
+  <Unit entry="ussr/assault-engineer-squad" product="soviet-assault-engineers-squad" title="Soviet Assault Engineers squad"/>
+  <Unit entry="ussr/ba-3-6-heavy-armoured-car" product="ba-6-armoured-car-1" title="BA-6 Armoured Car"/>
+  <Unit entry="ussr/ba-64" product="soviet-ba-64-armoured-car" title="Soviet BA-64 Armoured Car"/>
+  <Unit entry="ussr/bt-5-and-bt-7-light-tank" product="soviet-bt-7-fast-tank" title="Soviet BT-7 fast tank"/>
+  <Unit entry="ussr/churchill" product="churchill-tank-plastic" title="Churchill Tank (Plastic)"/>
+  <Unit entry="ussr/commissar" product="soviet-hq" title="Soviet HQ"/>
+  <Unit entry="ussr/company-commander" product="soviet-hq" title="Soviet HQ"/>
+  <Unit entry="ussr/dog-mines-anti-tank-team" product="soviet-army-dog-mine-anti-tank-teams" title="Soviet Army Dog Mine anti-tank teams"/>
+  <Unit entry="ussr/dshk-heavy-machine-gun-team" product="soviet-army-hmg-team" title="Soviet Army HMG team"/>
+  <Unit entry="ussr/fai-light-armoured-car" product="fai-light-armoured-car" title="FAI light armoured car"/>
+  <Unit entry="ussr/flamethrower-team" product="soviet-assault-engineers-flamethrower-team" title="Soviet Assault Engineers flamethrower team"/>
+  <Unit entry="ussr/gaz-jeep" product="soviet-gaz-67b-field-car" title="Soviet Gaz 67b field Car"/>
+  <Unit entry="ussr/heavy-mortar-team" product="soviet-army-120mm-heavy-mortar-team-1" title="Soviet Army 120mm heavy mortar team"/>
+  <Unit entry="ussr/is-2-heavy-tank" product="is-2-heavy-tank" title="IS-2 Heavy Tank"/>
+  <Unit entry="ussr/is-3-heavy-tank" product="is-3-heavy-tank" title="IS-3 Heavy Tank"/>
+  <Unit entry="ussr/isu-122" product="isu-122-tank-destroyer" title="ISU-122 tank destroyer"/>
+  <Unit entry="ussr/katyusha" product="katyusha" title="Katyusha"/>
+  <Unit entry="ussr/kv-1-heavy-tank" product="kv-1-2-heavy-tank" title="KV-1/2 Heavy Tank"/>
+  <Unit entry="ussr/kv-2" product="kv-1-2-heavy-tank" title="KV-1/2 Heavy Tank"/>
+  <Unit entry="ussr/kv-85-and-is-1-heavy-tank" product="kv-85-heavy-tank" title="KV-85 heavy tank"/>
+  <Unit entry="ussr/light-mortar-team" product="soviet-army-weapons-teams" title="Soviet Army weapons teams"/>
+  <Unit entry="ussr/light-tank-mk-vii-tetrarch" product="tetrarch-light-tank" title="Tetrarch light tank"/>
+  <Unit entry="ussr/m10-wolverine" product="m10-tank-destroyer-wolverine-plastic-box" title="M10 Tank Destroyer/Wolverine (Plastic Box)"/>
+  <Unit entry="ussr/m16-m17-multiple-gun-motor-carriage" product="m17-aa-half-track" title="M17 AA half-track"/>
+  <Unit entry="ussr/m3-lee" product="m3-lee" title="M3 Lee Medium Tank"/>
+  <Unit entry="ussr/m3-stuart" product="m3-stuart" title="M3 Stuart"/>
+  <Unit entry="ussr/m3-white-scout-car" product="soviet-white-scout-car" title="Soviet White scout car"/>
+  <Unit entry="ussr/m4-sherman-75mm" product="plastic-m4-sherman-medium-tank" title="M4 Sherman medium tank (plastic)"/>
+  <Unit entry="ussr/m4-sherman-76mm" product="sherman-m4a3-76mm" title="Sherman M4A3 (76mm)"/>
+  <Unit entry="ussr/m5a1-stuart" product="m5-stuart-1" title="M5 Stuart"/>
+  <Unit entry="ussr/matilda-mk-ii" product="a12-matilda-ii-infantry-tank" title="A12 Matilda II infantry tank"/>
+  <Unit entry="ussr/medic" product="soviet-hq" title="Soviet HQ"/>
+  <Unit entry="ussr/medium-machine-gun-team" product="soviet-maxim-hmg-team" title="Soviet Maxim MMG Team"/>
+  <Unit entry="ussr/medium-mortar-team" product="soviet-82mm-mortar-team" title="Soviet 82mm Mortar Team"/>
+  <Unit entry="ussr/naval-squad" product="soviet-naval-platoon" title="Soviet Naval Platoon"/>
+  <Unit entry="ussr/nkvd-squads" product="soviet-nkvd-squad" title="Soviet NKVD squad"/>
+  <Unit entry="ussr/ot-26-and-ot-133-light-flamethrower-tank" product="ot-26-flamethrower-tank-single-turret" title="OT-26 flamethrower tank (single turret)"/>
+  <Unit entry="ussr/partisan-squad" product="soviet-partisan-squad" title="Soviet Partisan squad"/>
+  <Unit entry="ussr/people-s-militia-squad" product="soviet-peoples-militia-squad" title="Soviet Peoples Militia squad"/>
+  <Unit entry="ussr/platoon-commander" product="soviet-platoon-commanders" title="Soviet Platoon Commanders"/>
+  <Unit entry="ussr/rifle-squad" product="soviet-army-infantry-platoon" title="Soviet Army Infantry Platoon"/>
+  <Unit entry="ussr/scout-squad" product="soviet-army-scouts" title="Soviet Army Scouts"/>
+  <Unit entry="ussr/siberian-squad" product="soviet-veteran-squad-in-snowsuits" title="Soviet Veteran Squad in Snowsuits"/>
+  <Unit entry="ussr/sniper-team" product="soviet-army-weapons-teams" title="Soviet Army weapons teams"/>
+  <Unit entry="ussr/su-100" product="soviet-su-100-tank-hunter" title="Soviet SU-100 Tank Hunter"/>
+  <Unit entry="ussr/su-122" product="su-122m-assault-gun" title="SU-122M Assault Gun"/>
+  <Unit entry="ussr/su-152-and-isu-152" product="isu-152-tank-destroyer" title="ISU-152 Self-propelled Gun"/>
+  <Unit entry="ussr/su-76" product="soviet-su-76-self-propelled-gun" title="Soviet SU-76 Self-Propelled Gun"/>
+  <Unit entry="ussr/su-85" product="soviet-su-85-tank-hunter" title="Soviet SU-85 Tank Hunter"/>
+  <Unit entry="ussr/t-20-komsomolets" product="soviet-komsomolets-armoured-artillery-tractor" title="Soviet Komsomolets Armoured Artillery Tractor"/>
+  <Unit entry="ussr/t-26a-light-tank" product="t-26a-m32-twin-turret-light-tank" title="T-26A M32 twin turret light tank"/>
+  <Unit entry="ussr/t-26b-light-tank" product="t-26b-mod-1933-light-tank-cylindrical-turret" title="T-26B Mod 1933 light tank (cylindrical turret)"/>
+  <Unit entry="ussr/t-34-76-medium-tank" product="t-34-76-medium-tank" title="T-34/76 Medium Tank"/>
+  <Unit entry="ussr/t-34-85-medium-tank" product="t-34-85-medium-tank-plastic" title="T-34/85 medium tank (plastic)"/>
+  <Unit entry="ussr/t-70-light-tank" product="soviet-t70-light-tank" title="Soviet T70 Light Tank"/>
+  <Unit entry="ussr/tachanka" product="soviet-tachanka-mmg-wagon" title="Soviet Tachanka MMG wagon"/>
+  <Unit entry="ussr/tank-hunters-anti-tank-team" product="soviet-anti-tank-teams" title="Soviet Anti-tank Teams"/>
+  <Unit entry="ussr/tank-riders-squad" product="soviet-tank-riders" title="Soviet Tank Riders"/>
+  <Unit entry="ussr/the-bronekater-soviet-riverine-craft" product="soviet-bronekater-pr-1125" title="Soviet Bronekater pr.1125"/>
+  <Unit entry="ussr/tokarev-4m-quad-maxim-on-gaz-aa-truck" product="gaz-truck-with-quad-maxim-aa-mmgs" title="GAZ Truck with Quad Maxim AA MMGs"/>
+  <Unit entry="ussr/truck" product="gaz-aa-truck" title="GAZ AA truck"/>
+  <Unit entry="ussr/universal-carrier" product="soviet-universal-carrier-1" title="Soviet Universal Carrier"/>
+  <Unit entry="ussr/valentine-i-viia" product="valentine-ii-cruiser-tank" title="Valentine II infantry tank"/>
+  <Unit entry="ussr/zis-2-anti-tank-gun" product="soviet-army-zis-2-57mm-anti-tank-gun" title="Soviet Army Zis-2 57mm anti-tank gun"/>
+  <Unit entry="ussr/zis-3-divisional-gun" product="zis-3-divisional-gun-with-soviet-naval-brigade-crew" title="ZiS-3 DIvisional Gun with Soviet Naval Brigade Crew"/>
+  <Unit entry="ussr/zis-30" product="soviet-zis-30-tank-destroyer" title="Soviet ZIS-30 Tank Destroyer"/>
+</Shop>

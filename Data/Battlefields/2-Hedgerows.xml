@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Hedgerows" map="Grassland" width="72" height="48">
+  <Description>Bocage fields. Destroy the enemy: one point per unit, two points ahead to win. Both sides march on.</Description>
+  <Deployment zones="LongEdges" depth="6"/>
+  <Scenario victory="SeekAndDestroy" deployment="MeetingEngagement" turns="6" winMargin="2"/>
+  <Terrain>
+    <Hedge name="Bocage" x="8" y="17" width="18" height="1" antiTank="true"/>
+    <Hedge name="Bocage" x="46" y="17" width="18" height="1" antiTank="true"/>
+    <Hedge name="Bocage" x="8" y="30" width="18" height="1" antiTank="true"/>
+    <Hedge name="Bocage" x="46" y="30" width="18" height="1" antiTank="true"/>
+    <Hedge name="Hedge" x="30" y="23.7" width="12" height="0.6"/>
+    <Building name="Barn" x="33" y="13" width="6" height="7"/>
+    <Building name="Cottage" x="33" y="29" width="6" height="6"/>
+    <Woods name="Copse" x="14" y="24" radius="4"/>
+    <Woods name="Copse" x="58" y="24" radius="4"/>
+    <Rough name="Ploughed field" x="20" y="36" width="10" height="5" cover="None"/>
+    <Rough name="Ploughed field" x="42" y="7" width="10" height="5" cover="None"/>
+  </Terrain>
+</Battlefield>

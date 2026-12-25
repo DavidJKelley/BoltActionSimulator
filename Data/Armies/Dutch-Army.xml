@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="Dutch Army" nation="Netherlands" book="netherlands" force="Dutch" rules="LeFeuTue, ForTheMotherland" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="netherlands/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Infantry Section 1" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u3" name="Infantry Section 2" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u4" name="Infantry Section 3" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u5" name="Infantry Section 4" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u6" name="Medic" type="Infantry" quality="Regular" points="23" slot="Medic" entry="netherlands/medic" rules="Medic">
+      <Model name="Medic" weapon="None" />
+    </Unit>
+    <Unit id="u7" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="netherlands/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u8" name="Anti-Tank Rifle Team" type="Infantry" quality="Veteran" points="33" slot="AntiTank" entry="netherlands/anti-tank-rifle-team">
+      <Model name="Gunner" weapon="AntiTankRifle" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Rifle" name="Second Rifle Platoon">
+    <Unit id="u9" name="Platoon Commander 2" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="netherlands/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u10" name="Infantry Section 5" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u11" name="Infantry Section 6" type="Infantry" quality="Regular" points="115" slot="Squad" entry="netherlands/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u12" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="netherlands/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u13" name="Machine Gun Team" type="Infantry" quality="Veteran" points="65" slot="MachineGun" entry="netherlands/machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u14" name="Mortar Team" type="Infantry" quality="Veteran" points="69" slot="Mortar" entry="netherlands/mortar-team" options="spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u15" name="Platoon Commander 4" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="netherlands/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u16" name="Anti-Tank Gun" type="Artillery" quality="Regular" points="45" slot="Artillery" entry="netherlands/anti-tank-gun">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+    <Unit id="u17" name="Howitzer" type="Artillery" quality="Regular" points="50" slot="Artillery" entry="netherlands/howitzer" options="gun-shield" rules="GunShield">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightHowitzer" mount="Hull" />
+    </Unit>
+  </Platoon>
+</Army>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Crossroads" map="Farmland" width="72" height="48">
+  <Description>A village crossroads. Five positions to take and hold; each is worth one point.</Description>
+  <Deployment zones="LongEdges" depth="12"/>
+  <Scenario victory="KeyPositions" deployment="PreparedPositions" turns="6"/>
+  <Terrain>
+    <Road name="Main road" x="0" y="22.5" width="72" height="3"/>
+    <Road name="Lane" x="34.5" y="0" width="3" height="48"/>
+    <Building name="Inn" x="27" y="15" width="6" height="6"/>
+    <Building name="Farmhouse" x="39" y="27" width="7" height="6"/>
+    <Ruin name="Ruined church" x="40" y="13" width="8" height="8"/>
+    <Ruin name="Ruined shop" x="24" y="27" width="7" height="8"/>
+    <Woods name="North-west wood" points="6,13 14,11 18,16 14,20 7,19"/>
+    <Woods name="South-east wood" points="54,28 60,27 66,31 64,36 56,35"/>
+    <Hedge name="Hedge" x="50" y="18" width="12" height="0.6"/>
+    <Hedge name="Hedge" x="10" y="30" width="12" height="0.6"/>
+    <Wall name="Orchard wall" x="4" y="36" width="10" height="0.6"/>
+    <Wall name="Churchyard wall" x="58" y="11" width="10" height="0.6"/>
+  </Terrain>
+  <Objectives>
+    <Objective name="Crossroads" x="36" y="24"/>
+    <Objective name="West road" x="12" y="24"/>
+    <Objective name="East road" x="60" y="24"/>
+    <Objective name="Church gate" x="50" y="14"/>
+    <Objective name="Shop yard" x="21" y="34"/>
+  </Objectives>
+</Battlefield>

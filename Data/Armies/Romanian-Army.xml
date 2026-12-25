@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="Romanian Army" nation="Romania" book="romania" force="Romanian" rules="LeFeuTue" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="romania/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Infantry Section 1" type="Infantry" quality="Veteran" points="134" slot="Squad" entry="romania/infantry-section" options="extra-men:5">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="Rifle" count="9" />
+    </Unit>
+    <Unit id="u3" name="Infantry Section 2" type="Infantry" quality="Veteran" points="134" slot="Squad" entry="romania/infantry-section" options="extra-men:5">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="Rifle" count="9" />
+    </Unit>
+    <Unit id="u4" name="Infantry Section 3" type="Infantry" quality="Veteran" points="108" slot="Squad" entry="romania/infantry-section" options="extra-men:3">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="Rifle" count="7" />
+    </Unit>
+    <Unit id="u5" name="Infantry Section 4" type="Infantry" quality="Veteran" points="134" slot="Squad" entry="romania/infantry-section" options="extra-men:5">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="Rifle" count="9" />
+    </Unit>
+    <Unit id="u6" name="Medic" type="Infantry" quality="Veteran" points="30" slot="Medic" entry="romania/medic" rules="Medic">
+      <Model name="Medic" weapon="None" />
+    </Unit>
+    <Unit id="u7" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="romania/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u8" name="Panzerschreck Team" type="Infantry" quality="Veteran" points="104" slot="AntiTank" entry="romania/panzerschreck-team">
+      <Model name="Gunner" weapon="Panzerschreck" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u9" name="Platoon Commander 2" type="Infantry" quality="Regular" points="40" slot="Commander" entry="romania/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u10" name="Machine Gun Team" type="Infantry" quality="Regular" points="50" slot="MachineGun" entry="romania/machine-gun-team" rules="HitlersBuzzSaw">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u11" name="Mortar Team" type="Infantry" quality="Regular" points="80" slot="Mortar" entry="romania/mortar-team" options="medium-mortar, heavy-mortar, spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" count="2" />
+      <Model name="Man" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u12" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="romania/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u13" name="Anti-Tank Gun" type="Artillery" quality="Regular" points="45" slot="Artillery" entry="romania/anti-tank-gun">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u14" name="Renault R35" type="Vehicle" quality="Regular" points="115" slot="Vehicle" entry="romania/renault-r35" options="platoon-command-vehicle" rules="OneManTurret, Slow, ArmouredAllRound, CommandVehicle" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+      <Weapon type="LowVelocityAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+    <Unit id="u15" name="TACAM Tank Destroyer" type="Vehicle" quality="Regular" points="105" slot="Vehicle" entry="romania/tacam-tank-destroyer" rules="OpenTopped" damageValue="7" drive="Tracked" length="4.2" width="2.1">
+      <Weapon type="MediumAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+</Army>

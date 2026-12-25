@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Steppe Envelopment" map="Steppe" width="72" height="48">
+  <Description>The attacker has to get past the defender on the open steppe and break out over his edge.</Description>
+  <Deployment zones="LongEdges" depth="12"/>
+  <Scenario victory="Envelopment" attacker="player" turns="6"/>
+  <Terrain>
+    <Hill name="Burial mound" points="30,20 37,18 43,21 42,27 34,29 29,25"/>
+    <Hill name="Long rise" points="5,24 15,22 21,26 14,30 6,29"/>
+    <Road name="Steppe track" x="51" y="0" width="3" height="48"/>
+    <Rough name="Gully" points="21,10 31,9 33,12 27,14 20,13"/>
+    <Rough name="Tall grass" x="57" y="26" width="10" height="7"/>
+    <Rough name="Tall grass" x="8" y="10" width="9" height="6"/>
+    <Woods name="Copse" points="60,11 66,10 69,15 64,18 59,16"/>
+    <Woods name="Orchard" x="20" y="34" width="9" height="7"/>
+    <Building name="Farmhouse" x="44" y="33" width="6" height="4.5"/>
+    <Building name="Barn" x="56" y="5" width="6" height="4"/>
+    <Hedge name="Fence" x="38" y="38.5" width="12" height="0.5"/>
+  </Terrain>
+  <Objectives/>
+</Battlefield>

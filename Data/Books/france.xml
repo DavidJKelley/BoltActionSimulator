@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Book nation="france" title="France">
+  <Force name="Third Republic" rules="BatailleConduite, Colmater, LeFeuTue, LackOfRadios"/>
+  <Force name="Vichy France" rules="Colmater, LackOfRadios, VichyLoyalty"/>
+  <Force name="Free French" rules="FreeFrench, ModernCommunications"/>
+  <Entry id="platoon-commander" name="Platoon Commander" slot="Commander" type="Infantry" inexperienced="21" regular="30" veteran="39" period="E" rules="PlatoonCommander">
+    <Model name="Officer" weapon="Rifle" leader="true"/>
+    <Option id="extra-men" text="Extra men" inexperienced="7" regular="10" veteran="13" max="4"><Men weapon="Rifle"/></Option>
+    <Option id="any-submachine-gun" text="Any: submachine gun" cost="4" max="all"><Swap who="any" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="intelligence-training-one-officer-in-the" text="Intelligence training (one officer in the army)" cost="50"><Rule add="Intelligence"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+  </Entry>
+  <Entry id="company-commander" name="Company Commander" slot="CompanyCommander" type="Infantry" inexperienced="42" regular="60" veteran="78" period="E" rules="CompanyCommander">
+    <Model name="Officer" weapon="Rifle" leader="true"/>
+    <Option id="extra-men" text="Extra men" inexperienced="7" regular="10" veteran="13" max="4"><Men weapon="Rifle"/></Option>
+    <Option id="any-submachine-gun" text="Any: submachine gun" cost="4" max="all"><Swap who="any" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="intelligence-training-one-officer-in-the" text="Intelligence training (one officer in the army)" cost="50"><Rule add="Intelligence"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+  </Entry>
+  <Entry id="medic" name="Medic" slot="Medic" type="Infantry" regular="23" veteran="30" period="E" rules="Medic">
+    <Model name="Medic" weapon="None"/>
+    <Option id="extra-men" text="Extra men" regular="8" veteran="13" max="2"><Men weapon="None"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="artillery-forward-observer" name="Artillery Forward Observer" slot="Observer" type="Infantry" regular="75" veteran="90" period="E" rules="ArtilleryObserver, Infiltrator">
+    <Model name="Observer" weapon="Rifle" leader="true"/>
+    <Option id="extra-men" text="Extra men" regular="11" veteran="14" max="2"><Men weapon="Rifle"/></Option>
+    <Option id="any-submachine-gun" text="Any: submachine gun" cost="4" max="all"><Swap who="any" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="air-force-forward-observer" name="Air Force Forward Observer" slot="Observer" type="Infantry" regular="75" veteran="90" period="E" rules="AirObserver, Infiltrator">
+    <Model name="Observer" weapon="Rifle" leader="true"/>
+    <Option id="extra-men" text="Extra men" regular="11" veteran="14" max="2"><Men weapon="Rifle"/></Option>
+    <Option id="any-submachine-gun" text="Any: submachine gun" cost="4" max="all"><Swap who="any" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="chaplain" name="Chaplain" slot="Support" type="Infantry" inexperienced="17" regular="25" veteran="33" period="E" rules="Chaplain, InspiringPresence">
+    <Note>Taken once per force, like a company commander.</Note>
+    <Model name="Man" weapon="None"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="armee-de-terre-infantry-section" name="Armée de Terre Infantry Section" slot="Squad" type="Infantry" inexperienced="35" regular="50" veteran="65" period="E">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" inexperienced="7" regular="10" veteran="13" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="anti-tank-grenades" text="Anti-tank grenades" cost="2" per="model"><Rule add="TankHunters"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+  </Entry>
+  <Entry id="dragons-portes-chasseurs-portes-section" name="Dragons Portés/Chasseurs Portés Section" slot="Squad" type="Infantry" regular="55" veteran="70" period="E" rules="Motorised">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" regular="11" veteran="14" max="5"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-2-light-machine-gun-and-loader" text="Up to 2: light machine gun and loader" cost="15" max="2"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+    <Option id="anti-tank-grenades" text="Anti-tank grenades" cost="2" per="model"><Rule add="TankHunters"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="5" per="model"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="chasseurs-alpins-section" name="Chasseurs Alpins Section" slot="Squad" type="Infantry" veteran="70" period="E" rules="Fieldcraft">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" cost="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+    <Option id="anti-tank-grenades" text="Anti-tank grenades" cost="2" per="model"><Rule add="TankHunters"/></Option>
+  </Entry>
+  <Entry id="foreign-legion-section" name="Foreign Legion Section" slot="Squad" type="Infantry" veteran="70" period="E" rules="Stubborn, HoldsPositions">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" cost="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-2-submachine-gun" text="NCO and up to 2: submachine gun" cost="4" max="3"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-2-pistol" text="NCO and up to 2: pistol" cost="-1" max="3"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+  </Entry>
+  <Entry id="corps-franc-section" name="Corps Franc Section" slot="Squad" type="Infantry" veteran="70" period="E" rules="ToughFighters">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" cost="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="any-submachine-gun" text="Any: submachine gun" cost="3" max="all"><Swap who="any" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="up-to-2-light-machine-gun-and-loader" text="Up to 2: light machine gun and loader" cost="15" max="2"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="anti-tank-grenades" text="Anti-tank grenades" cost="2" per="model"><Rule add="TankHunters"/></Option>
+    <Option id="demolition-charge" text="Demolition charge" cost="20"><Give weapon="DemolitionCharge" who="men"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="5" per="model"><Rule add="Motorcycles"/></Option>
+    <Option id="infiltrator" text="Infiltrator" cost="1" per="model" startSizeOnly="true"><Rule add="Infiltrator"/></Option>
+    <Option id="winter-equipment" text="Winter equipment" cost="0" per="model"><Rule add="Skis"/></Option>
+  </Entry>
+  <Entry id="senegalese-tirailleurs-section" name="Senegalese Tirailleurs Section" slot="Squad" type="Infantry" regular="55" veteran="70" period="E" rules="ToughFighters">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" regular="11" veteran="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="leader-pistol" text="Leader: pistol" cost="-1"><Swap who="leader" to="Pistol" from="Rifle"/></Option>
+    <Option id="leader-submachine-gun" text="Leader: submachine gun" cost="3"><Swap who="leader" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+  </Entry>
+  <Entry id="moroccan-goumier-section" name="Moroccan Goumier Section" slot="Squad" type="Infantry" regular="60" veteran="75" period="E" rules="ToughFighters, Fieldcraft">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" regular="12" veteran="15" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+  </Entry>
+  <Entry id="cavalry-section" name="Cavalry Section" slot="Squad" type="Infantry" regular="65" veteran="80" period="E" rules="Cavalry">
+    <Model name="NCO" weapon="CavalryCarbine" leader="true"/>
+    <Model name="Man" weapon="CavalryCarbine" count="4"/>
+    <Option id="extra-men" text="Extra men" regular="13" veteran="16" max="8"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+  </Entry>
+  <Entry id="motorbike-section" name="Motorbike Section" slot="Squad" type="Infantry" regular="75" veteran="90" period="E" rules="Motorcycles">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" regular="15" veteran="18" max="5"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+  </Entry>
+  <Entry id="dragons-portes-vb-group" name="Dragons Portés Vb Group" slot="Squad" type="Infantry" regular="73" veteran="83" period="E" rules="Motorised">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Grenadier" weapon="VBLauncher" count="2"/>
+    <Option id="extra-men" text="Extra men" regular="31" veteran="34" max="2"><Men weapon="VBLauncher"/></Option>
+    <Option id="leader-pistol" text="Leader: pistol" cost="-1"><Swap who="leader" to="Pistol" from="Rifle"/></Option>
+    <Option id="leader-submachine-gun" text="Leader: submachine gun" cost="4"><Swap who="leader" to="SMG" from="Rifle"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="5" per="model"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="engineer-section" name="Engineer Section" slot="Engineer" type="Infantry" inexperienced="40" regular="55" veteran="70" period="E" rules="Engineers">
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" inexperienced="8" regular="11" veteran="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-pistol" text="NCO and up to 1: pistol" cost="-1" max="2"><Swap who="leader+" to="Pistol" from="Rifle"/></Option>
+    <Option id="nco-and-up-to-1-submachine-gun" text="NCO and up to 1: submachine gun" cost="4" max="2"><Swap who="leader+" to="SMG" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="up-to-1-vb-launcher" text="Up to 1: VB launcher" cost="20"><Swap who="men" to="VBLauncher"/></Option>
+    <Option id="anti-tank-grenades" text="Anti-tank grenades" cost="2" per="model"><Rule add="TankHunters"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="5" per="model"><Rule add="Motorcycles"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="gendarmerie-section" name="Gendarmerie Section" slot="Squad" type="Infantry" inexperienced="40" regular="55" veteran="70" period="E" rules="MilitaryPolice12">
+    <Note>While in reserve, friendly vehicles arrive without the -1.</Note>
+    <Model name="NCO" weapon="Rifle" leader="true"/>
+    <Model name="Man" weapon="Rifle" count="4"/>
+    <Option id="extra-men" text="Extra men" inexperienced="8" regular="11" veteran="14" max="7"><Men weapon="Rifle"/></Option>
+    <Option id="leader-pistol" text="Leader: pistol" cost="-1"><Swap who="leader" to="Pistol" from="Rifle"/></Option>
+    <Option id="leader-submachine-gun" text="Leader: submachine gun" cost="4"><Swap who="leader" to="SMG" from="Rifle"/></Option>
+    <Option id="any-pistol" text="Any: pistol" cost="-1" max="all"><Swap who="any" to="Pistol" from="Rifle"/></Option>
+    <Option id="up-to-1-light-machine-gun-and-loader" text="Up to 1: light machine gun and loader" cost="15"><Swap who="men" to="LMG" from="Rifle" loader="true"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="5" per="model"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="medium-machine-gun-team" name="Medium Machine Gun Team" slot="MachineGun" type="Infantry" inexperienced="35" regular="50" veteran="65" period="E">
+    <Model name="Gunner" weapon="MMG"/>
+    <Model name="Loader" weapon="None" count="2"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="6" needs="Dragons Portés"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="boys-anti-tank-rifle-team" name="Boys Anti-Tank Rifle Team" slot="AntiTank" type="Infantry" inexperienced="18" regular="25" veteran="33" period="E">
+    <Model name="Gunner" weapon="AntiTankRifle"/>
+    <Model name="Loader" weapon="None"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="4" needs="Dragons Portés"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="sniper-team" name="Sniper Team" slot="Sniper" type="Infantry" regular="52" veteran="67" period="E" rules="Infiltrator, Sniper">
+    <Model name="Sniper" weapon="SniperRifle"/>
+    <Model name="Spotter" weapon="Pistol"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="4" needs="Dragons Portés"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="flamethrower-team" name="Flamethrower Team" slot="Flamethrower" type="Infantry" regular="50" veteran="65" period="E">
+    <Model name="Gunner" weapon="Flamethrower"/>
+    <Model name="Loader" weapon="None"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="light-mortar-team" name="Light Mortar Team" slot="Mortar" type="Infantry" inexperienced="25" regular="35" veteran="46" period="E">
+    <Model name="Gunner" weapon="LightMortar"/>
+    <Model name="Loader" weapon="None" count="2"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="motorcycles" text="Motorcycles" cost="6" needs="Dragons Portés"><Rule add="Motorcycles"/></Option>
+  </Entry>
+  <Entry id="medium-mortar-team" name="Medium Mortar Team" slot="Mortar" type="Infantry" inexperienced="32" regular="45" veteran="59" period="E">
+    <Model name="Gunner" weapon="MediumMortar"/>
+    <Model name="Loader" weapon="None" count="2"/>
+    <Option id="spotter" text="Spotter" cost="10"><Spotter/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="heavy-mortar-team" name="Heavy Mortar Team" slot="Mortar" type="Infantry" inexperienced="42" regular="60" veteran="78" period="E">
+    <Model name="Gunner" weapon="HeavyMortar"/>
+    <Model name="Loader" weapon="None" count="3"/>
+    <Option id="spotter" text="Spotter" cost="10"><Spotter/></Option>
+  </Entry>
+  <Entry id="light-artillery" name="Light Artillery" slot="Artillery" type="Artillery" inexperienced="35" regular="50" veteran="65" period="E" rules="GunShield">
+    <Model name="Crew" weapon="None" count="3"/>
+    <Weapon type="LightHowitzer" mount="Hull"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="remove-gun-shield" text="Remove gun shield" cost="-5" needs="Chasseurs Alpins"><Rule remove="GunShield"/></Option>
+  </Entry>
+  <Entry id="medium-artillery" name="Medium Artillery" slot="Artillery" type="Artillery" inexperienced="63" regular="90" veteran="117" period="E" rules="GunShield">
+    <Model name="Crew" weapon="None" count="4"/>
+    <Weapon type="MediumHowitzer" mount="Hull"/>
+    <Option id="spotter" text="Spotter" cost="10"><Spotter/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+    <Option id="remove-gun-shield" text="Remove gun shield" cost="-5" needs="Chasseurs Alpins"><Rule remove="GunShield"/></Option>
+  </Entry>
+  <Entry id="heavy-artillery" name="Heavy Artillery" slot="Artillery" type="Artillery" inexperienced="98" regular="140" veteran="182" period="E" rules="GunShield">
+    <Model name="Crew" weapon="None" count="5"/>
+    <Weapon type="HeavyHowitzer" mount="Hull"/>
+    <Option id="spotter" text="Spotter" cost="10"><Spotter/></Option>
+  </Entry>
+  <Entry id="13-2mm-hotchkiss-aa-machine-gun-team" name="13.2mm Hotchkiss AA Machine Gun Team" slot="Artillery" type="Artillery" inexperienced="49" regular="70" veteran="91" period="E" rules="Flak">
+    <Model name="Crew" weapon="None" count="3"/>
+    <Weapon type="HMG" mount="Pintle"/>
+    <Option id="add-heavy-machine-gun" text="Add heavy machine gun" cost="20"><Add weapon="HMG" mount="Same"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="25mm-hotchkiss-aa-gun" name="25mm Hotchkiss AA Gun" slot="Artillery" type="Artillery" inexperienced="25" regular="35" veteran="46" period="E" rules="Flak">
+    <Model name="Crew" weapon="None" count="3"/>
+    <Weapon type="LightAutocannon" mount="Pintle"/>
+    <Option id="add-light-autocannon" text="Add light autocannon" cost="30"><Add weapon="LightAutocannon" mount="Same"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="75mm-dual-purpose-aa-gun" name="75mm Dual-Purpose AA Gun" slot="Artillery" type="Artillery" inexperienced="70" regular="100" veteran="130" period="E" rules="Flak, ImprovisedRole">
+    <Model name="Crew" weapon="None" count="6"/>
+    <Weapon type="HeavyAntiTankGun" mount="Pintle"/>
+  </Entry>
+  <Entry id="25mm-hotchkiss-anti-tank-gun" name="25mm Hotchkiss Anti-Tank Gun" slot="Artillery" type="Artillery" inexperienced="35" regular="50" veteran="65" period="E" rules="GunShield">
+    <Model name="Crew" weapon="None" count="3"/>
+    <Weapon type="LightAntiTankGun" mount="Hull"/>
+    <Option id="37mm-mle-1916-low-velocity-gun" text="37mm Mle 1916: low-velocity gun" cost="-10"><Remove weapon="main"/><Add weapon="LowVelocityAntiTankGun" mount="Same"/></Option>
+    <Option id="remove-gun-shield" text="Remove gun shield" cost="-5" needs="Chasseurs Alpins"><Rule remove="GunShield"/></Option>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+    <Option id="chasseurs-alpins" text="Chasseurs Alpins" cost="1" per="model" quality="v" group="kind"><Rule add="Fieldcraft"/></Option>
+  </Entry>
+  <Entry id="47mm-mle-1937-anti-tank-gun" name="47mm Mle 1937 Anti-Tank Gun" slot="Artillery" type="Artillery" inexperienced="49" regular="70" veteran="91" period="E" rules="GunShield">
+    <Model name="Crew" weapon="None" count="3"/>
+    <Weapon type="MediumAntiTankGun" mount="Hull"/>
+    <Option id="dragons-portes" text="Dragons Portés" cost="1" per="model" quality="rv" group="kind"><Rule add="Motorised"/></Option>
+    <Option id="foreign-legion" text="Foreign Legion" cost="1" per="model" quality="v" group="kind"><Rule add="Stubborn,HoldsPositions"/></Option>
+  </Entry>
+  <Entry id="renault-ft" name="Renault FT" slot="Vehicle" type="Vehicle" inexperienced="28" regular="35" veteran="42" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" rules="Slow, PitifullySlow">
+    <Weapon type="MMG" mount="Turret"/>
+    <Option id="replace-with-low-velocity-light-anti-tan" text="Replace with low-velocity light anti-tank gun" cost="30"><Remove weapon="MMG"/><Add weapon="LowVelocityAntiTankGun" mount="Same"/></Option>
+    <Option id="ft-bs-modele-1923-replace-with-light-how" text="Ft bs modele 1923: replace with light howitzer" cost="40"><Remove weapon="MMG"/><Add weapon="LightHowitzer" mount="Same"/></Option>
+  </Entry>
+  <Entry id="amr33-and-amr35" name="AMR33 and AMR35" slot="Vehicle" type="Vehicle" inexperienced="48" regular="60" veteran="72" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1">
+    <Weapon type="MMG" mount="Turret"/>
+    <Option id="zt1-heavy-machine-gun" text="ZT1: heavy machine gun" cost="10"><Remove weapon="MMG"/><Add weapon="HMG" mount="Same"/></Option>
+    <Option id="zt2-light-anti-tank-gun-and-co-axial-mac" text="ZT2: light anti-tank gun and co-axial machine gun" cost="45"><Remove weapon="MMG"/><Add weapon="LightAntiTankGun" mount="Turret"/><Add weapon="MMG" mount="Coaxial"/></Option>
+    <Option id="zt3-hull-mounted-light-anti-tank-gun-and" text="ZT3: hull-mounted light anti-tank gun and machine gun" cost="40"><Remove weapon="MMG"/><Add weapon="LightAntiTankGun" mount="Hull"/><Add weapon="MMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="char-d1" name="Char D1" slot="Vehicle" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="OneManTurret, Slow">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="add-medium-machine-gun-front" text="Add medium machine gun (front)" cost="10"><Add weapon="MMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="char-d2" name="Char D2" slot="Vehicle" type="Vehicle" inexperienced="78" regular="98" veteran="118" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="OneManTurret, Slow, Unreliable">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="add-medium-machine-gun-front" text="Add medium machine gun (front)" cost="10"><Add weapon="MMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="renault-r35-r39-and-r40" name="Renault R35, R39, and R40" slot="Vehicle" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="ArmouredAllRound, OneManTurret, Slow">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="replace-with-light-anti-tank-gun" text="Replace with light anti-tank gun" cost="10"><Remove weapon="LowVelocityAntiTankGun"/><Add weapon="LightAntiTankGun" mount="Same"/></Option>
+  </Entry>
+  <Entry id="hotchkiss-h35-h38-and-h39" name="Hotchkiss H35, H38, and H39" slot="Vehicle" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="OneManTurret">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="replace-with-light-anti-tank-gun" text="Replace with light anti-tank gun" cost="10"><Remove weapon="LowVelocityAntiTankGun"/><Add weapon="LightAntiTankGun" mount="Same"/></Option>
+  </Entry>
+  <Entry id="fcm-36" name="FCM 36" slot="Vehicle" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="OneManTurret">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+  </Entry>
+  <Entry id="amc-35" name="AMC 35" slot="Vehicle" type="Vehicle" inexperienced="100" regular="125" veteran="150" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+  </Entry>
+  <Entry id="somua-s35" name="Somua S35" slot="Vehicle" type="Vehicle" inexperienced="108" regular="135" veteran="162" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3" rules="OneManTurret, ReinforcedFrontArmour">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="replace-with-medium-anti-tank-gun" text="Replace with medium anti-tank gun" cost="20"><Remove weapon="LightAntiTankGun"/><Add weapon="MediumAntiTankGun" mount="Same"/></Option>
+  </Entry>
+  <Entry id="char-b1-and-b1-bis" name="Char B1 and B1 Bis" slot="Vehicle" type="Vehicle" inexperienced="172" regular="215" veteran="258" period="E" damageValue="9" drive="Tracked" length="5.8" width="2.6" rules="ArmouredAllRound, OneManTurret, Slow">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Weapon type="LightHowitzer" mount="Hull"/>
+    <Weapon type="MMG" mount="Hull"/>
+  </Entry>
+  <Entry id="char-2c" name="Char 2C" slot="Vehicle" type="Vehicle" inexperienced="138" regular="172" veteran="206" period="E" damageValue="9" drive="Tracked" length="5.8" width="2.6" rules="Slow, Unreliable">
+    <Weapon type="LightHowitzer" mount="NotRear"/>
+    <Weapon type="MMG" mount="NotFront"/>
+    <Weapon type="MMG" mount="Hull"/>
+    <Weapon type="MMG" mount="FrontLeft"/>
+    <Weapon type="MMG" mount="FrontRight"/>
+    <Option id="representing-a-company-commander-s-vehic" text="Representing a company commander's vehicle: command vehicle, slow,pitifully slow; Armour 10+" cost="70"><Rule add="CommandVehicle,Slow,PitifullySlow"/><Set damageValue="10"/></Option>
+  </Entry>
+  <Entry id="british-cruiser-mk-i-ii-a9-a10" name="British Cruiser Mk I/II (A9/A10)" slot="Vehicle" type="Vehicle" inexperienced="93" regular="116" period="E" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="mk-iia-add-medium-machine-gun-front" text="Mk iia: add medium machine gun (front)" cost="10"><Add weapon="MMG" mount="Hull"/></Option>
+    <Option id="replace-with-light-howitzer-and-medium-m" text="Replace with light howitzer and medium machine gun" cost="10"><Remove weapon="main"/><Add weapon="LightHowitzer" mount="Same"/><Add weapon="MMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="british-cruiser-mk-iii-iv-a13" name="British Cruiser Mk III/IV (A13)" slot="Vehicle" type="Vehicle" inexperienced="78" regular="98" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" rules="Unreliable">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="mk-iii-cs-replace-with-light-howitzer" text="Mk iii cs: replace with light howitzer" cost="0"><Remove weapon="main"/><Add weapon="LightHowitzer" mount="Same"/></Option>
+  </Entry>
+  <Entry id="canon-de-194-saint-chamond" name='Canon de 194 "Saint-Chamond"' slot="Vehicle" type="Vehicle" inexperienced="120" regular="150" period="E" damageValue="6" drive="Tracked" length="5" width="2.2" rules="StationaryFiringPlatform">
+    <Weapon type="SuperHeavyHowitzer" mount="Hull"/>
+  </Entry>
+  <Entry id="laffly-w15-tcc-tank-hunter" name="Laffly W15 TCC Tank Hunter" slot="Vehicle" type="Vehicle" inexperienced="68" regular="85" veteran="102" period="E" damageValue="6" drive="Wheeled" length="4.8" width="2.2">
+    <Weapon type="MediumAntiTankGun" mount="Rear"/>
+  </Entry>
+  <Entry id="laffly-s20tl-portee" name="Laffly S20TL Portee" slot="Vehicle" type="Vehicle" inexperienced="52" regular="65" veteran="78" period="E" damageValue="6" drive="Wheeled" length="4.8" width="2.2">
+    <Weapon type="LightAntiTankGun" mount="Hull"/>
+  </Entry>
+  <Entry id="citroen-kegresse-portee" name="Citroën-Kegresse Portee" slot="Vehicle" type="Vehicle" inexperienced="52" regular="65" veteran="78" period="E" damageValue="6" drive="HalfTracked" length="5" width="2.2">
+    <Weapon type="LightAntiTankGun" mount="Hull"/>
+  </Entry>
+  <Entry id="anti-aircraft-truck-or-halftrack" name="Anti-Aircraft Truck or Halftrack" slot="Vehicle" type="Vehicle" regular="55" veteran="66" period="E" damageValue="6" drive="HalfTracked" length="5" width="2.2" rules="Flak, StationaryFiringPlatform">
+    <Weapon type="HMG" mount="Turret" count="2"/>
+    <Option id="add-2-x-heavy-machine-gun" text="Add 2 x heavy machine gun" cost="40"><Add weapon="HMG" mount="Same" count="2"/></Option>
+  </Entry>
+  <Entry id="amc-schneider-p16-half-track" name="AMC Schneider P16 Half-Track" slot="ArmouredCar" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="7" drive="HalfTracked" length="4.2" width="2.1" rules="Recce">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+  </Entry>
+  <Entry id="amd-panhard-178" name="AMD Panhard 178" slot="ArmouredCar" type="Vehicle" inexperienced="92" regular="115" veteran="138" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="Recce">
+    <Weapon type="LightAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+    <Option id="replace-with-medium-anti-tank-gun" text="Replace with medium anti-tank gun" cost="15"><Remove weapon="LightAntiTankGun"/><Remove weapon="MMG"/><Add weapon="MediumAntiTankGun" mount="Same"/></Option>
+  </Entry>
+  <Entry id="laffly-s15toe" name="Laffly S15TOE" slot="ArmouredCar" type="Vehicle" inexperienced="56" regular="70" veteran="84" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="Recce">
+    <Weapon type="MMG" mount="Turret"/>
+  </Entry>
+  <Entry id="amd-laffly-80am" name="AMD Laffly 80AM" slot="ArmouredCar" type="Vehicle" inexperienced="70" regular="88" veteran="106" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="Recce">
+    <Weapon type="HMG" mount="Turret"/>
+    <Weapon type="MMG" mount="Hull"/>
+  </Entry>
+  <Entry id="amd-laffly-50am" name="AMD Laffly 50AM" slot="ArmouredCar" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="Recce">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+  </Entry>
+  <Entry id="amd-panhard-165-175" name="AMD Panhard 165/175" slot="ArmouredCar" type="Vehicle" inexperienced="84" regular="105" veteran="126" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="Recce">
+    <Weapon type="LowVelocityAntiTankGun" mount="Turret"/>
+    <Weapon type="MMG" mount="Coaxial"/>
+  </Entry>
+  <Entry id="motorcycle-and-sidecar" name="Motorcycle and Sidecar" slot="ArmouredCar" type="Vehicle" inexperienced="28" regular="35" veteran="42" period="E" damageValue="6" drive="Wheeled" length="2.4" width="1.6" rules="Recce, TurnOnTheSpot, StationaryFiringPlatform">
+    <Weapon type="LMG" mount="Hull"/>
+    <Option id="rifle" text="Rifle" cost="-4"><Remove weapon="LMG"/><Add weapon="Rifle" mount="Same"/></Option>
+    <Option id="submachine-gun" text="Submachine gun" cost="-1"><Remove weapon="LMG"/><Add weapon="SMG" mount="Same"/></Option>
+    <Option id="medium-machine-gun" text="Medium machine gun" cost="5"><Remove weapon="LMG"/><Add weapon="MMG" mount="Same"/></Option>
+    <Option id="anti-tank-rifle" text="Anti-tank rifle" cost="10"><Remove weapon="LMG"/><Add weapon="AntiTankRifle" mount="Same"/></Option>
+    <Option id="light-mortar" text="Light mortar" cost="10"><Remove weapon="LMG"/><Add weapon="LightMortar" mount="Same"/></Option>
+    <Option id="vb-launcher" text="VB launcher" cost="10"><Remove weapon="LMG"/><Add weapon="VBLauncher" mount="Same"/></Option>
+  </Entry>
+  <Entry id="dodge-tanake" name="Dodge Tanake" slot="ArmouredCar" type="Vehicle" inexperienced="72" regular="90" veteran="108" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" rules="OpenTopped, Recce">
+    <Weapon type="LowVelocityAntiTankGun" mount="NotRear"/>
+    <Weapon type="MMG" mount="NotRear"/>
+    <Option id="add-light-machine-gun-front-and-left" text="Add light machine gun (front and left)" cost="10"><Add weapon="LMG" mount="FrontLeft"/></Option>
+    <Option id="add-light-machine-gun-front-and-right" text="Add light machine gun (front and right)" cost="10"><Add weapon="LMG" mount="FrontRight"/></Option>
+  </Entry>
+  <Entry id="recce-carrier" name="Recce Carrier" slot="ArmouredCar" type="Vehicle" regular="55" veteran="66" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" rules="OpenTopped, Recce, TurnOnTheSpot">
+    <Weapon type="LMG" mount="Hull"/>
+    <Option id="replace-with-anti-tank-rifle" text="Replace with anti-tank rifle" cost="10"><Remove weapon="LMG" mount="Hull"/><Add weapon="AntiTankRifle" mount="Same"/></Option>
+    <Option id="replace-with-light-anti-tank-gun" text="Replace with light anti-tank gun" cost="45"><Remove weapon="LMG" mount="Hull"/><Add weapon="LightAntiTankGun" mount="Same"/></Option>
+    <Option id="add-light-machine-gun-front" text="Add light machine gun (front)" cost="10"><Add weapon="LMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="renault-ue2-chenillette" name="Renault UE2 Chenillette" slot="ArmouredCar" type="Vehicle" inexperienced="52" regular="65" veteran="78" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" rules="Recce">
+    <Weapon type="MMG" mount="Hull"/>
+  </Entry>
+  <Entry id="general-purpose-truck" name="General Purpose Truck" slot="Transport" type="Vehicle" inexperienced="22" regular="27" veteran="32" period="E" damageValue="6" drive="Wheeled" length="6.2" width="2.3" transport="12" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon">
+  </Entry>
+  <Entry id="civilian-car" name="Civilian Car" slot="Transport" type="Vehicle" inexperienced="14" regular="18" veteran="22" period="E" damageValue="6" drive="Wheeled" length="3.4" width="1.7" transport="3">
+  </Entry>
+  <Entry id="light-utility-truck" name="Light Utility Truck" slot="Transport" type="Vehicle" inexperienced="18" regular="23" veteran="28" period="E" damageValue="6" drive="Wheeled" length="6.2" width="2.3" transport="8" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon">
+  </Entry>
+  <Entry id="berliet-vudb-carrier" name="Berliet Vudb Carrier" slot="Transport" type="Vehicle" inexperienced="45" regular="56" veteran="67" period="E" damageValue="7" drive="Wheeled" length="4.8" width="2.2" transport="6">
+    <Weapon type="LMG" mount="Hull"/>
+  </Entry>
+  <Entry id="laffly-s20tl-six-wheeled-truck" name="Laffly S20TL Six-Wheeled Truck" slot="Transport" type="Vehicle" inexperienced="20" regular="25" veteran="30" period="E" damageValue="6" drive="Wheeled" length="6.2" width="2.3" transport="10" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+    <Option id="add-light-machine-gun-front-and-left" text="Add light machine gun (front and left)" cost="10"><Add weapon="LMG" mount="FrontLeft"/></Option>
+    <Option id="add-light-machine-gun-front-and-right" text="Add light machine gun (front and right)" cost="10"><Add weapon="LMG" mount="FrontRight"/></Option>
+  </Entry>
+  <Entry id="lorraine-38-carrier" name="Lorraine 38 Carrier" slot="Transport" type="Vehicle" inexperienced="36" regular="45" veteran="54" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" transport="10" rules="OpenTopped">
+    <Option id="add-light-machine-gun-front" text="Add light machine gun (front)" cost="10"><Add weapon="LMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="unic-citroen-kegresse-half-track" name="Unic/Citroën-Kegresse Half-Track" slot="Transport" type="Vehicle" inexperienced="16" regular="20" veteran="24" period="E" damageValue="6" drive="HalfTracked" length="5" width="2.2" transport="5" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+    <Option id="add-light-machine-gun-front" text="Add light machine gun (front)" cost="10"><Add weapon="LMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="laffly-s15-and-v15-tractor" name="Laffly S15 and V15 Tractor" slot="Transport" type="Vehicle" inexperienced="16" regular="20" veteran="24" period="E" damageValue="6" drive="Wheeled" length="4.8" width="2.2" transport="5" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+    <Option id="add-light-machine-gun-front" text="Add light machine gun (front)" cost="10"><Add weapon="LMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="renault-ue-chenillette" name="Renault Ue Chenillette" slot="Transport" type="Vehicle" inexperienced="36" regular="45" veteran="54" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+  </Entry>
+  <Entry id="lorraine-37" name="Lorraine 37" slot="Transport" type="Vehicle" inexperienced="36" regular="45" veteran="54" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" tow="LightHowitzer LightAntiTankGun MediumAntiTankGun LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+    <Option id="add-light-machine-gun-front" text="Add light machine gun (front)" cost="10"><Add weapon="LMG" mount="Hull"/></Option>
+  </Entry>
+  <Entry id="laffly-heavy-tractors" name="Laffly Heavy Tractors" slot="Transport" type="Vehicle" inexperienced="12" regular="15" veteran="18" period="E" damageValue="6" drive="Wheeled" length="4.8" width="2.2" tow="LightHowitzer MediumHowitzer HeavyHowitzer LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+  </Entry>
+  <Entry id="somua-mcg-mcl-tractor" name="Somua Mcg/Mcl Tractor" slot="Transport" type="Vehicle" inexperienced="12" regular="15" veteran="18" period="E" damageValue="6" drive="HalfTracked" length="5" width="2.2" tow="LightHowitzer MediumHowitzer HeavyHowitzer LightAutocannon HeavyAutocannon HeavyAntiTankGun SuperHeavyAntiTankGun">
+  </Entry>
+  <Entry id="bren-carrier" name="Bren Carrier" slot="Transport" type="Vehicle" regular="50" veteran="60" period="E" damageValue="7" drive="Tracked" length="4.2" width="2.1" transport="5" tow="LightAntiTankGun MediumAntiTankGun" rules="OpenTopped, TurnOnTheSpot">
+    <Weapon type="LMG" mount="Hull"/>
+    <Option id="add-light-machine-gun-all-round" text="Add light machine gun (all round)" cost="15"><Add weapon="LMG" mount="Pintle"/></Option>
+    <Option id="replace-with-anti-tank-rifle" text="Replace with anti-tank rifle" cost="10"><Remove weapon="LMG" mount="Hull"/><Add weapon="AntiTankRifle" mount="Same"/></Option>
+  </Entry>
+  <Entry id="horse-drawn-limber" name="Horse-Drawn Limber" slot="Transport" type="Vehicle" inexperienced="8" regular="10" veteran="12" period="E" damageValue="3" drive="Wheeled" length="5" width="1.8" tow="LightHowitzer MediumHowitzer HeavyHowitzer LightAntiTankGun MediumAntiTankGun HeavyAntiTankGun SuperHeavyAntiTankGun LightAutocannon HeavyAutocannon">
+  </Entry>
+  <Entry id="mule-team" name="Mule Team" slot="Transport" type="Vehicle" inexperienced="6" regular="8" veteran="10" period="E" damageValue="3" drive="Wheeled" length="5" width="1.8" tow="LightHowitzer LightAntiTankGun LightAutocannon" rules="StubbornMules">
+    <Note>The gun takes a pin when it is unlimbered or limbered.</Note>
+  </Entry>
+  <Entry id="field-ambulance" name="Field Ambulance" slot="Ambulance" type="Vehicle" regular="38" veteran="46" period="E" damageValue="6" drive="Wheeled" length="4.8" width="2.2" rules="Medic">
+  </Entry>
+  <Entry id="wheeled-artillery-tractor" name="Wheeled Artillery Tractor" slot="Transport" type="Vehicle" inexperienced="12" regular="15" veteran="18" damageValue="6" drive="Tracked" length="5" width="2.2" tow="LightHowitzer MediumHowitzer HeavyHowitzer LightAntiTankGun MediumAntiTankGun HeavyAntiTankGun SuperHeavyAntiTankGun LightAutocannon HeavyAutocannon">
+    <Option id="tracked-and-armoured-armour-7-open-toppe" text="Tracked and armoured: armour 7+, open-topped" cost="20"><Rule add="OpenTopped"/><Set damageValue="7"/></Option>
+  </Entry>
+  <Entry id="light-truck" name="Light Truck" slot="Transport" type="Vehicle" inexperienced="18" regular="23" veteran="28" damageValue="6" drive="Wheeled" length="6.2" width="2.3" transport="8" tow="LightHowitzer LightAntiTankGun LightAutocannon">
+    <Option id="add-medium-machine-gun-front" text="Add medium machine gun (front)" cost="15"><Add weapon="MMG" mount="Hull"/></Option>
+  </Entry>
+</Book>

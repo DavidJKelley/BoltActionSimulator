@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="City Ruins" map="City" width="72" height="48">
+  <Description>Street fighting for the blocks that nobody holds yet.</Description>
+  <Deployment zones="Quarters"/>
+  <Scenario victory="LandGrab" deployment="PreparedPositions" turns="6"/>
+  <Terrain>
+    <Road name="Main street" x="0" y="22" width="72" height="4"/>
+    <Road name="Station street" x="34" y="0" width="4" height="48"/>
+    <Building name="Town hall" x="40" y="12" width="9" height="7"/>
+    <Building name="Tenement" x="22" y="29" width="9" height="7"/>
+    <Building name="Bank" x="22" y="12" width="7" height="7"/>
+    <Building name="Warehouse" x="43" y="29" width="10" height="7"/>
+    <Ruin name="Bombed block" x="8" y="10" width="9" height="8"/>
+    <Ruin name="Bombed block" x="55" y="30" width="9" height="8"/>
+    <Ruin name="Collapsed shops" x="55" y="11" width="8" height="6"/>
+    <Ruin name="Collapsed shops" x="9" y="30" width="8" height="6"/>
+    <Rough name="Rubble" x="23" y="3" width="8" height="5"/>
+    <Rough name="Rubble" x="41" y="40" width="8" height="5"/>
+    <Wall name="Yard wall" x="18.5" y="11" width="0.6" height="8"/>
+    <Wall name="Yard wall" x="53.2" y="29" width="0.6" height="8"/>
+    <AntiTankObstacle name="Barricade" x="33" y="10" width="6" height="1"/>
+    <AntiTankObstacle name="Barricade" x="33" y="37" width="6" height="1"/>
+  </Terrain>
+  <Objectives/>
+</Battlefield>

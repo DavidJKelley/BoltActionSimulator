@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Winter Encirclement" map="Snow" width="72" height="48">
+  <Description>The defender is cut off in a snowbound village, with the attacker on every side.</Description>
+  <Deployment zones="Centre"/>
+  <Scenario victory="Surrounded" attacker="player" turns="6"/>
+  <Terrain>
+    <Building name="Church" x="33" y="20" width="6" height="8"/>
+    <Building name="Cottage" x="26" y="26" width="5" height="4"/>
+    <Building name="Barn" x="41" y="16" width="6" height="4"/>
+    <Ruin name="Burnt house" x="41" y="28" width="5" height="4"/>
+    <Road name="Village road" x="0" y="31.5" width="72" height="2.5"/>
+    <Woods name="Fir wood" points="4,4 14,3 17,8 12,14 5,12"/>
+    <Woods name="Fir wood" points="56,5 66,4 68,11 60,14 55,10"/>
+    <Woods name="Birch wood" points="6,37 15,36 18,42 10,45 5,43"/>
+    <Woods name="Birch wood" points="54,37 64,36 67,43 58,45"/>
+    <Wall name="Church wall" x="31" y="17.5" width="8" height="0.6"/>
+    <Hedge name="Hedge" x="20" y="18" width="0.6" height="9"/>
+    <Hedge name="Hedge" x="51" y="20" width="0.6" height="9"/>
+    <Water name="Frozen pond" points="24,38 30,36.5 34,39 31,43 25,42"/>
+    <Hill name="Low rise" points="26,4 38,3 43,7 36,11 27,9"/>
+  </Terrain>
+  <Objectives/>
+</Battlefield>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rule values you can change, for a house rule or a later erratum. The defaults are those of the third edition
+     rulebook with its errata; the game reads this file at every start. -->
+<RuleSettings>
+  <!-- A passed order test removes one pin before the order is carried out -->
+  <PassedOrderTestRemovesPin>true</PassedOrderTestRemovesPin>
+  <!-- An order test of two ones removes every pin -->
+  <DoubleOneClearsPins>true</DoubleOneClearsPins>
+  <!-- A target may only fire at an assaulting unit that starts further away than this, in inches -->
+  <ReactionFireMinDistance>6</ReactionFireMinDistance>
+  <!-- Losing at least this share of its models to one attack forces a morale check -->
+  <MoraleCheckCasualtyShare>0.5</MoraleCheckCasualtyShare>
+  <!-- Added to the D6 hits of a flamethrower on a vehicle -->
+  <VehicleFlamethrowerBonusHits>1</VehicleFlamethrowerBonusHits>
+  <!-- D6 needed to fire from Ambush at the end of the turn -->
+  <AmbushEndOfTurnRoll>4</AmbushEndOfTurnRoll>
+  <!-- Medic within 6": D6 needed to ignore a small-arms casualty -->
+  <MedicRoll>6</MedicRoll>
+  <!-- Cover a gun shield gives from the front: None, Soft or Hard -->
+  <GunShieldCover>Soft</GunShieldCover>
+  <!-- Men assaulting a vehicle: D6 to hit when it stood still, advanced or ran -->
+  <AssaultHitStationaryVehicle>4</AssaultHitStationaryVehicle>
+  <AssaultHitAdvancedVehicle>6</AssaultHitAdvancedVehicle>
+  <AssaultHitRunningVehicle>6</AssaultHitRunningVehicle>
+  <!-- One HE shell with this many hits brings a building down -->
+  <BuildingCollapseHits>10</BuildingCollapseHits>
+  <!-- Passengers take D6 hits when their transport is destroyed -->
+  <PassengersHitWhenTransportDestroyed>true</PassengersHitWhenTransportDestroyed>
+  <!-- Infiltrators deploy more than this far from the enemy, in inches -->
+  <InfiltratorDistance>12</InfiltratorDistance>
+</RuleSettings>
