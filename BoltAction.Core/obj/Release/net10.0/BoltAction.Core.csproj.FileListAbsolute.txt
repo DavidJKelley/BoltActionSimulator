@@ -1,0 +1,12 @@
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\bin\Release\net10.0\BoltAction.Core.deps.json
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\bin\Release\net10.0\BoltAction.Core.dll
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\bin\Release\net10.0\BoltAction.Core.pdb
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.AssemblyInfoInputs.cache
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.AssemblyInfo.cs
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.csproj.CoreCompileInputs.cache
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.dll
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\refint\BoltAction.Core.dll
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltAction.Core.pdb
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\ref\BoltAction.Core.dll
+C:\Users\piese\OneDrive\Desktop\BoltActionGame\BoltAction.Core\obj\Release\net10.0\BoltActi.4A10E50B.Up2Date
