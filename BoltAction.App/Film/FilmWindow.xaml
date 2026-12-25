@@ -1,0 +1,52 @@
+<Window x:Class="BoltAction.App.Film.FilmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="The battle in 3D" Width="1320" Height="880" MinWidth="820" MinHeight="560" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}" Closed="Window_Closed" PreviewKeyDown="Window_KeyDown">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,10,16,12">
+            <StackPanel>
+                <DockPanel>
+                    <Button x:Name="PlayButton" Content="Pause" Width="84" Style="{StaticResource CyanButton}" Click="Play_Click" ToolTip="Space"/>
+                    <TextBlock x:Name="TimeText" DockPanel.Dock="Right" Width="96" TextAlignment="Right" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DimBrush}"/>
+                    <Slider x:Name="Line" Margin="14,0,0,0" VerticalAlignment="Center" IsMoveToPointEnabled="True" ValueChanged="Line_ValueChanged" AutomationProperties.Name="Place in the film"/>
+                </DockPanel>
+                <DockPanel Margin="0,10,0,0">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="SaveButton" Content="Save as video…" Click="Save_Click" ToolTip="Writes what is chosen under Show into an MP4 file"/>
+                        <Button Content="Help" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)" Margin="8,0,0,0"/>
+                        <Button x:Name="CloseButton" Content="Close" IsCancel="True" Margin="8,0,0,0" Click="Close_Click"/>
+                    </StackPanel>
+                    <WrapPanel>
+                        <TextBlock Text="Show" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource DimBrush}"/>
+                        <ComboBox x:Name="PartBox" Width="150" SelectionChanged="Part_Changed" AutomationProperties.Name="Which turns to show"/>
+                        <TextBlock Text="Camera" VerticalAlignment="Center" Margin="18,0,8,0" Foreground="{StaticResource DimBrush}"/>
+                        <ComboBox x:Name="CameraBox" Width="150" SelectedIndex="0" SelectionChanged="Camera_Changed" AutomationProperties.Name="Camera">
+                            <ComboBoxItem Content="Follows the action"/>
+                            <ComboBoxItem Content="The whole table"/>
+                        </ComboBox>
+                        <TextBlock Text="Speed" VerticalAlignment="Center" Margin="18,0,8,0" Foreground="{StaticResource DimBrush}"/>
+                        <ComboBox x:Name="SpeedBox" Width="80" SelectedIndex="1" AutomationProperties.Name="Speed">
+                            <ComboBoxItem Content="0.5x" Tag="0.5"/>
+                            <ComboBoxItem Content="1x" Tag="1"/>
+                            <ComboBoxItem Content="2x" Tag="2"/>
+                            <ComboBoxItem Content="4x" Tag="4"/>
+                        </ComboBox>
+                        <CheckBox x:Name="NamesBox" Content="All symbols" Margin="18,0,0,0" VerticalAlignment="Center" ToolTip="Show the symbol of every unit, not only of those that act" Click="Names_Click"/>
+                        <Button x:Name="ResetButton" Style="{StaticResource LinkButton}" Content="Camera back" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Hidden" Click="Reset_Click"/>
+                    </WrapPanel>
+                </DockPanel>
+                <DockPanel x:Name="SavePanel" Visibility="Collapsed" Margin="0,10,0,0">
+                    <Button DockPanel.Dock="Right" Content="Stop" Margin="12,0,0,0" Click="Stop_Click"/>
+                    <TextBlock x:Name="SaveText" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12"/>
+                    <ProgressBar x:Name="SaveBar" Height="6" Maximum="1" BorderThickness="0" VerticalAlignment="Center" Background="{StaticResource Hull3Brush}" Foreground="{StaticResource AmberBrush}"/>
+                </DockPanel>
+                <TextBlock x:Name="NoteText" Margin="0,8,0,0" FontSize="12" Foreground="{StaticResource DimBrush}" TextWrapping="Wrap"
+                           Text="Drag to look around, drag with the right button to move, and turn the wheel to come nearer."/>
+            </StackPanel>
+        </Border>
+        <Grid x:Name="Screen" Background="Black" ClipToBounds="True" MouseDown="Screen_MouseDown" MouseMove="Screen_MouseMove" MouseUp="Screen_MouseUp" MouseWheel="Screen_MouseWheel" Cursor="SizeAll">
+            <Image x:Name="Picture" Stretch="Fill"/>
+        </Grid>
+    </DockPanel>
+</Window>

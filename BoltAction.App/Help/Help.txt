@@ -1,0 +1,286 @@
+=== start | Start here | FIRST STEPS
+Bolt Action is a game of two small Second World War forces on a table. You command one, the computer or another person the other. This help is in pages: choose one on the left, or type a word above the list to find it.
+# Your first game
+1. Press NEW GAME.
+2. Choose your army, the computer's army and a battlefield. Sample armies of 1250 points are ready.
+3. Press Start the battle.
+4. Follow the question in amber above the table. It always says what the game needs from you, and the buttons under it are the possible answers.
+# If you are not sure
+- *Choose for me*, *Move it for me* and *Place it for me* let the computer answer one question.
+- AUTO-PLAY lets the computer play your side until you press TAKE OVER.
+- Press F1 in any window for the help on what you are doing there. During a game it opens at the page for the question on the screen.
+# What else there is
+- [[army|Army builder]] and [[scenario|Scenario builder]]: make your own lists, tables and game types
+- [[simulation|Simulate]]: let two armies fight many times and see which is stronger, and why
+- [[online|Play a person]]: a game against somebody on another computer
+- [[film|3D replay]]: watch the battle as a film, and save it
+- [[settings|Settings]]: sound, and how well the computer plays
+
+=== screen | The main window | FIRST STEPS
+- **In the middle** is the table. Point at a unit to see who it is; click it to select it.
+- **Above the table** is the question the game asks you, with its answers.
+- **At the sides** are the lists of both armies. A unit that waits for an order is marked in amber.
+- **The UNIT box** describes the unit you point at or have selected: its men, weapons, pins and special rules. It has links to the history of the real thing on Wikipedia, and to the models in Warlord Games' store, for the units where such a page was found.
+- **The log** tells everything that happened, with the dice.
+- **The score** shows victory points, kill points and what the destroyed units cost. See [[scores|Scores and game types]].
+# The tiles
+- NEW GAME and REMATCH start a game. REMATCH takes the same armies and battlefield again.
+- AUTO-PLAY lets the computer play your side. NORMAL, FAST and SLOW set the pace.
+- 3D REPLAY shows the battle so far as a [[film|film]].
+- XML FILES opens the folder with the armies, battlefields and rule settings.
+
+=== setup | Setting up | PLAYING
+# New game
+Pick a file in each of the three lists. *Edit* and *New* open the designers, and *Upload* takes in a file from elsewhere: an XML file, or for an army a PDF from Warlord's army builder or Easy Army. The game type under the battlefield decides [[scores|how the game is won]]. *The computer plays* sets how strong your opponent is: see [[computer|The computer opponent]].
+# Reserves
+Some battlefields let you, or make you, hold units back. Double-click units in your list to hold them back, then press Start deployment. From turn 2 on they need a morale test to arrive. A unit that outflanks comes on over a side edge from turn 3.
+Fast units do well in reserve. Guns belong on the table from the start.
+# Placing your units
+The dice decide who places the next unit. Click a spot in your zone, or a building in it. Press, drag and release to choose which way the unit faces. *Place all for me* sets up the rest.
+- Guns, mortars and machine guns want a wide view. A gun only fires to its front.
+- Men want cover: woods, hedges, walls, ruins or a building.
+- Do not put units close together. A shell hits everybody under it.
+- Keep an officer within 6" of the units that need him.
+
+=== turn | How a turn goes | PLAYING
+1. Both sides put one order die for every unit into a bag.
+2. One die is drawn. Its side gives an order to one of its units that has none yet.
+3. The unit carries the order out, and the next die is drawn, until the bag is empty.
+4. At the end of the turn the dice go back. Units on Ambush or Down may keep that order.
+So nobody knows who acts next. Use your most urgent unit first: one with a good shot, or one that is about to be shot at.
+# How long a game takes
+Most battlefields play six turns, sometimes with a die roll for one more. The bar under the turn number shows how far the game is.
+# Between two turns
+The game waits after every turn, so that you can watch it again in [[film|3D]]. *Do not stop after turns* switches that off, and [[settings|Settings]] switches it on again.
+Next: [[orders|Giving orders]]
+
+=== orders | Giving orders | PLAYING
+Click a unit marked in amber, in your list or on the table, then one of the orders. The percentage is its chance to obey.
+- **FIRE**: stay, and shoot at full effect.
+- **ADVANCE**: move, then shoot with -1 to hit. Fixed weapons such as machine gun teams can only turn and fire; to move they need a Run.
+- **RUN**: move at double pace, or assault. No shooting.
+- **AMBUSH**: wait, and shoot at an enemy that moves in front of you.
+- **RALLY**: do nothing, and lose all pins. The test ignores the pins you have.
+- **DOWN**: take cover. The unit is much harder to kill, and no test is needed.
+# The order test
+A unit with [[pins|pins]] has to pass a test first: two dice, no higher than its morale. Every pin takes one off its morale, and an officer nearby adds to it. A unit that fails goes Down and does nothing this turn. Two sixes are worse: the unit panics, and may run away or shoot at its own side.
+# Officers
+An officer who gets an order may at once give orders to other units near him. The game asks you for each of them. Use this to move a whole group before the enemy can answer.
+# Good habits
+- Shoot first with units the enemy could shoot at.
+- Rally at three pins or more, before the unit stops obeying.
+- Down is not a waste: a unit without a target, under fire, should take it.
+
+=== moving | Moving | PLAYING
+The spots a unit can reach are shaded. Click one to go there.
+- **Facing**: press, drag and release to choose which way the unit faces. This matters for vehicles and guns.
+- **Turning on the spot**: drag from the vehicle or gun itself.
+- **Buildings** with a bright outline can be entered.
+- **Transports** with a ring can be boarded. Men aboard get off with an Advance or Run order of their own.
+- **Enemies** with a ring can be [[assault|assaulted]].
+# Distances
+Infantry advances 6" and runs 12". Tracked vehicles do 9" and 18", wheeled ones 12" and 24". Heavy or slow machines and guns do less. The shaded area takes all of that into account.
+# Terrain
+- Rough ground, such as woods: men may go in, but not run. Wheeled vehicles stay out.
+- Hedges and walls: men climb over them with an Advance, and never with a Run.
+- Roads: vehicles go faster along them.
+- Buildings, deep water and cliffs stop everybody who cannot enter them.
+Snow, mud and sand on the map are only for looks.
+
+=== firing | Firing | PLAYING
+Click a target on the table, or one of the buttons. Each target shows its distance and the average result: hits, pins and the chance to destroy it.
+# To hit
+A man or weapon hits on 4 or more. These change it by one, except where it says otherwise:
+- Harder: the shooter has pins, is inexperienced, or has just moved; a weapon team lacks its second man
+- Easier: within 6" (by two); a sniper; an anti-tank gun that did not move, against a vehicle
+# To kill
+- **Men**: 3 or more kills an inexperienced man, 4 a regular and 5 a veteran. Then he may be saved: on 5 or more in soft cover, 4 in hard cover. A unit that is Down saves better still.
+- **Vehicles**: only heavy weapons harm armour. The die plus the weapon's penetration must reach the vehicle's damage value. Hits on the side count one more, and on the rear two more.
+# Every hit counts
+A unit that is hit gets a [[pins|pin]], even if nobody falls. That is why it pays to shoot at several units a little, or at one unit until it breaks, but rarely at one that is already helpless.
+# Special weapons
+- **Guns with shells (HE)** put a round template on the target. Spread-out men suffer less.
+- **Mortars and howitzers** fire over things. The first shot hits on a 6, and each later one at the same target is a point better, until they are zeroed in. The target only has to move to spoil it.
+- **Observers**: give one a Fire order and choose a barrage, smoke or an air strike. Then click where it lands.
+- **Flamethrowers** ignore cover, but reach only a few inches.
+- **One-shot weapons** such as the Panzerfaust are used against vehicles and buildings, once.
+# When you are shot at
+You may send the unit Down before the dice are rolled, if it has no order yet. It is harder to hit, but its turn is over.
+
+=== assault | Assaults | PLAYING
+Give a Run order (vehicles too) and click a ringed enemy. The attackers charge in, and fight until one side is gone. There are no draws, and the loser is destroyed, however many men it has left.
+- Units may fire at you as you come in, if they have no order yet and you start more than 6" away, or if they are on Ambush. Start closer than that, or wait until they have acted.
+- Men in a building or behind an obstacle strike first, unless they are Down.
+- Tough fighters, and men with submachine guns or assault rifles, get a second chance to kill with every attack that fails.
+- Men only do real harm to a closed tank with anti-tank grenades or something like it. Trucks and open vehicles are easier.
+- Tanks can run over men and guns. Men who pass a morale check get out of the way.
+# When to do it
+Assault units that are Down, have few men left, or are guns and weapon teams. Never charge a full unit of veterans with a weaker one: nothing brings a lost unit back.
+
+=== pins | Pins and morale | PLAYING
+Pins are fear and confusion. The amber circle on a unit counts them.
+- Every pin takes one from the unit's morale, so orders fail more often.
+- A unit with any pin at all shoots with -1 to hit.
+- A unit with as many pins as its morale is destroyed: it runs.
+# Getting rid of them
+- A passed order test takes one pin away.
+- A Rally order takes away all of them, and its test ignores the pins.
+# Morale
+Inexperienced troops have 8, regulars 9 and veterans 10. A platoon commander within 6" adds 2, a company commander within 12" adds 4. A unit that loses half its men or more to one attack has to pass a check at once, or it is lost.
+Some armies and units bend these rules. The UNIT box says how.
+
+=== vehicles | Vehicles and guns | PLAYING
+# Vehicles
+- Trucks and other soft-skins can be hurt by anything. Armour takes a heavy weapon.
+- A tank shows its strong front to the enemy, if you let it. Drag to set the facing when it moves.
+- Turret weapons fire all round. Weapons in the hull only fire to the side they are on.
+- Small arms cannot harm or pin a closed tank. Heavy weapons that hit without penetrating still pin it.
+- A damaged vehicle may be stunned, immobilised, on fire or knocked out.
+# Transports
+Men can start the game aboard, if the army list says so. A transport that nobody defends and that has the enemy closest is lost.
+# Guns and weapon teams
+They fire to the front, a quarter circle. Turn them with an Advance order. Move them with a Run order, 6" at most, or a tow; the heaviest cannot be moved at all. A gun without a crew is destroyed.
+
+=== scores | Scores and game types | PLAYING
+Three numbers are always on the screen, and they can point different ways.
+- **Victory points** come from the game type, and decide who wins.
+- **Kill points** are the number of enemy units you destroyed.
+- **Points**, small under them, are what those units cost.
+Medics and spotters do not count.
+# Game types
+{gametypes}
+# Playing for objectives
+Take them late rather than early: a unit that sits on one from turn 1 gets all the fire. Keep a fast unit for the last two turns, and move enemies away from yours.
+
+=== computer | The computer opponent | PLAYING
+Choose how well it plays in New game, or in [[settings|Settings]].
+- **Easy**: makes mistakes. Good for learning the game.
+- **Normal**: gives every unit a sensible order, one at a time.
+- **Hard**: also plays for the victory points of the game type. It weighs how far an objective is against the turns that are left, sends units where they are missing, goes for the units that hold your points, and guards its own.
+It plays by the same rules as you. It sees the whole table, as you do, but it does not know the dice before they are rolled, and gets no bonus.
+AUTO-PLAY and the *for me* buttons always use the best player, and so does [[simulation|Simulate]].
+# Beating it
+- Give it no easy first shot: start behind cover and outside its guns' view.
+- Make it choose. Two threats at once are worth more than one big one.
+- Count its dice. When its last die is gone, your remaining units are safe until the next turn.
+
+=== symbols | Symbols | PLAYING
+Every unit has a symbol that says what it is. The SYMBOLS tile shows them all.
+- Yours are blue and rounded, the enemy's are red and pointed.
+- The rim has the colour of the unit's order.
+- An amber circle counts [[pins|pins]].
+- The leader of a unit has an amber ring, and men with special weapons carry them in their hands.
+With more than 34 units on the table only the symbols are drawn. Point at one to see its name.
+
+=== film | The battle in 3D | MORE
+Your battle as a film. It can be opened between two turns, at the end of a game, and at any time with 3D REPLAY.
+- **Show** chooses one turn, or all of them.
+- **Camera**: it follows the action, or stays over the whole table.
+- **Speed**: from half to four times.
+- **All symbols** shows the symbol of every unit, and not only of those that act.
+# With the mouse
+Drag to look around, drag with the right button to move, and turn the wheel to come nearer. *Camera back* undoes it.
+# With the keyboard
+Space stops and starts the film. The left and right arrows jump three seconds.
+# Saving
+*Save as video* writes what Show says as an MP4 file in full HD, with the camera and speed you chose. It has sound if sound is on in [[settings|Settings]]. A turn of a minute and a half takes about 40 seconds to save, and about 100 MB.
+
+=== army | Army builder | MORE
+Make an army list, or change one.
+1. Press NEW and choose an army book, or OPEN a list you have.
+2. *Add platoon*. Every platoon says which units it must and may have.
+3. On the right, choose what kind of unit, pick one, and press *Add to the platoon*.
+4. Select the unit in the list. In the middle you choose its quality, its size and its options. The points count themselves.
+5. SAVE. The army is then in the lists of New game.
+# Points and dice
+Type any limit at the top. A new army starts at 1250 points, and an empty field means no limit. Order dice work the same way.
+# Checks
+CHECKS names everything that breaks the rules of the book. You can play an army with such faults, except where it says that the file cannot be used.
+# Units the book does not have
+*Change it by hand* opens every man, weapon and rule of a unit.
+# Keys
+Ctrl+S saves, Ctrl+Z takes back the last change.
+See also: [[import|Lists from a PDF]]
+
+=== import | Lists from a PDF | MORE
+IMPORT in the army builder, and Upload in New game, read lists printed as PDF by Warlord's own army builder or by Easy Army.
+EXPORT does the reverse: it makes a PDF laid out like Warlord's, to print or to send, or a copy of the army file. In a game, *Export…* above each army list does the same for either side. Such a PDF can be imported again, and gives exactly the same army.
+- The units, their quality and their options are looked up in the army books, and checked against the points in the list.
+- A message names everything that did not fit. Look at those units, and correct them by hand.
+- Some of Warlord's PDFs hold pictures of the pages instead of text. Windows' own text recognition reads those on your computer. It makes mistakes now and then, so check the points.
+The PDF never leaves your computer, and is not changed.
+
+=== scenario | Scenario builder | MORE
+Draw a table and choose the game that is played on it.
+1. Choose the **game type** at the top. The objectives and zones that it needs are put on the table.
+2. Choose a piece under DRAW, such as woods, a building or a road, and draw it on the table.
+3. Drag pieces to move them. The amber grips change their shape.
+4. With nothing selected, the panel on the right sets the size of the table, the map, the turns, deployment, reserves and scoring.
+5. SAVE. The battlefield is then in the lists of New game.
+# Handy
+- MIRROR gives the other side the same piece, so that the table is fair.
+- GRID is what pieces jump to. SHAPE is the outline of the next area you draw.
+- CHECKS says what would keep the scenario from being played.
+- Any game type can count the cost of units instead of units.
+# Your own map picture
+Put a .jpg or .png in Data\Maps. Its file name is then in the list of maps. Three to two fits the usual table.
+# Keys
+Ctrl+S saves, Ctrl+Z takes back the last change, Delete removes the piece.
+
+=== simulation | Simulate armies | MORE
+The computer plays two armies against each other, up to 200 times, and shows which is stronger and why.
+1. Choose the two armies and the number of games. Twenty show a big difference, fifty or more a small one.
+2. Tick the battlefields. The games are shared out over them, and the armies swap table edges after every game.
+3. Press *Run the simulation*. You can watch the games while they are played.
+# Reading the result
+- When the wins are no more uneven than luck would make them, it says that the result is too close to call.
+- The reasons come from the games themselves: something counts as a reason when it shows again and again, and goes with winning.
+- Point at a chart to read its figures. All figures are in tables at the end.
+# Keeping it
+*Save the analysis* writes a report for the browser, or figures for a spreadsheet. The report names the seed, a number that repeats the run exactly.
+Both armies are played by the same player, the best one there is. A list that needs a clever plan can do better in your hands.
+
+=== tournament | Tournament | MORE
+Several armies all play each other, and the game ranks them. Ten armies make 45 pairings; with ten games each that is 450 games.
+1. Tick the armies, or press *All*.
+2. Choose the games for each pairing, the game type and the battlefields.
+3. Press *Start the tournament*. Below the button you see how long it will take. You can stop at any time: the games so far count, and every pairing has had about as many as the others.
+# Reading the result
+- **Score**: one point for a win and half for a draw. 50% is an average army of this field.
+- The thin line in the ranking shows how sure the score is. Where the lines of two armies overlap a lot, their order may be luck.
+- **Army against army**: read along a row. Blue is a good opponent for that army, red a bad one. An army can be strong and still have one it cannot beat.
+- *Look closer* shows the full analysis of one pairing, with the reasons.
+# Keeping it
+*Save the result* writes a page for the browser, or every game as a line for a spreadsheet.
+
+=== online | Play a person | MORE
+Two people play each other over the internet, through a server that at least one of them has set up. Both enter the same server address. How to set one up is in README.md in the game's folder.
+# Somebody you know
+1. One of you chooses the battlefield, the game type and the time, and presses *Get a code*.
+2. Send the code to the other, who types it in and presses *Join with this code*. A code works once, for a day.
+# Whoever is there
+*I can play now* pairs you with the person who has waited longest, or lets you wait. Army points are shown, but not matched.
+# Time
+Every decision has a time limit. When a player takes longer, the other can claim the win. A game you closed is under YOUR OPEN GAMES, and its clock runs on.
+# Fair play
+The server makes new dice after every decision, so nobody can know them beforehand. Both computers follow the whole game, and stop it when they do not agree. Both players need the same version of the game.
+
+=== settings | Settings | MORE
+SETTINGS keeps your choices for your Windows account.
+- **Sound effects**: on or off, and how loud. They play in the game and in the 3D film, and go into a film you save. *Try it* plays a few.
+- **The computer opponent**: easy, normal or hard. See [[computer|The computer opponent]].
+- **Stop after every turn**: the game waits, so that you can watch the turn in 3D.
+# Rules
+House rules are in Data\RuleSettings.xml. XML FILES opens the folder, and every value has a line that explains it. A change counts from the next game.
+# Movement on the screen
+The movement on the table and behind the windows stops when animation effects are switched off in Windows, under Accessibility, Visual effects.
+
+=== rules | What is left out | MORE
+The third edition rules are in the game, with the army books of 18 nations and forces. A few things are simpler than on a real table:
+- A unit stands in a loose formation and moves as one.
+- A vehicle's move is one straight line, with a turn before and after it.
+- Buildings hold one unit, and have no floors.
+- Casualties are taken automatically, riflemen first and leaders last.
+Not in the game: smoke shells from guns and mortars, taking over an abandoned gun, minefields, hidden deployment and the winter rules.
+RULES.md in the game's folder has the whole list.
+Bolt Action is a game by Warlord Games. This is a private tool for trying out armies, and does not replace the rulebook.
