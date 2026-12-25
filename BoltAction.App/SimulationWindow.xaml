@@ -1,0 +1,87 @@
+<Window x:Class="BoltAction.App.SimulationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BoltAction.App"
+        Title="Simulation" Height="880" Width="1440" MinWidth="1080" MinHeight="620" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="20,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="WatchButton" Content="Watch the battles" Click="Watch_Click" IsEnabled="False" Margin="0,0,8,0" ToolTip="See the games of this run being played, one after the other"/>
+                    <Button x:Name="OpenButton" Content="Open the saved file" Click="Open_Click" IsEnabled="False"/>
+                    <Button x:Name="SaveButton" Content="Save the analysis…" Click="Save_Click" IsEnabled="False" Margin="8,0,0,0" Style="{StaticResource CyanButton}"
+                            ToolTip="As a report for the browser, or as figures for a spreadsheet"/>
+                </StackPanel>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+        <Grid Margin="16,14,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                    <ProgressBar x:Name="Progress" Height="6" BorderThickness="0" Background="{StaticResource Hull3Brush}" Foreground="{StaticResource AmberBrush}"/>
+                    <TextBlock x:Name="ProgressText" FontSize="12" Margin="0,6,0,10" TextWrapping="Wrap" MinHeight="34" Foreground="{StaticResource DimBrush}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Help" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)" Margin="8,0,0,0"/>
+                        <Button x:Name="RunButton" Content="Run the simulation" Click="Run_Click" IsDefault="True"/>
+                    </DockPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" x:Name="Choices">
+                    <ContentControl Style="{StaticResource SectionHeader}" Content="ARMIES" Background="{StaticResource CyanBrush}"/>
+                    <TextBlock Style="{StaticResource Label}" Text="FIRST ARMY" Margin="0,2,0,4"/>
+                    <ComboBox x:Name="FirstBox" SelectionChanged="Changed"/>
+                    <TextBlock Style="{StaticResource Label}" Text="SECOND ARMY"/>
+                    <ComboBox x:Name="SecondBox" SelectionChanged="Changed"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Label}" Text="GAMES"/>
+                            <ComboBox x:Name="GamesBox" ToolTip="With 20 games only a big difference shows; 50 or more tell close armies apart"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource Label}" Text="SEED"/>
+                            <TextBox x:Name="SeedBox" Tag="Random" MinHeight="30" ToolTip="A whole number repeats an earlier run exactly; its report names the seed"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource Label}" Text="GAME TYPE"/>
+                    <ComboBox x:Name="TypeBox" ToolTip="How the games are won. One type can be played on all the battlefields, to compare the armies at it"/>
+                    <ContentControl Style="{StaticResource SectionHeader}" Content="BATTLEFIELDS" Background="{StaticResource AmberBrush}" Margin="0,20,0,6"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="The games are shared out over the ones you tick. The armies swap table edges after every game." Margin="0,0,0,6"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Fields"/></ScrollViewer>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <ContentControl x:Name="ResultHeader" DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="ANALYSIS" Background="{StaticResource MintBrush}"/>
+                <Grid>
+                    <ScrollViewer x:Name="ReportScroll" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="ReportPanel" Margin="0,0,16,20"/>
+                    </ScrollViewer>
+                    <!-- While the games are played: the score so far, and one of the games to watch -->
+                    <DockPanel x:Name="LivePanel" Visibility="Collapsed">
+                        <StackPanel DockPanel.Dock="Top">
+                            <Grid x:Name="Tally" Height="22" Margin="0,8,0,6"/>
+                            <DockPanel>
+                                <TextBlock x:Name="SecondTally" DockPanel.Dock="Right" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="FirstTally" FontWeight="SemiBold"/>
+                            </DockPanel>
+                            <WrapPanel x:Name="Finished" Margin="0,8,0,0"/>
+                            <DockPanel Margin="0,12,0,8">
+                                <TextBlock x:Name="LiveScore" DockPanel.Dock="Right" Foreground="{StaticResource DimBrush}"/>
+                                <TextBlock x:Name="LiveTitle" FontWeight="SemiBold"/>
+                            </DockPanel>
+                        </StackPanel>
+                        <TextBlock x:Name="LiveText" DockPanel.Dock="Bottom" Margin="0,8,0,0" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                            <local:TableView x:Name="LiveTable" IsHitTestVisible="False"/>
+                        </Border>
+                    </DockPanel>
+                </Grid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

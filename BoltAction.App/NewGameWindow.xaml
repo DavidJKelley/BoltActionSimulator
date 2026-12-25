@@ -1,0 +1,81 @@
+<Window x:Class="BoltAction.App.NewGameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BoltAction.App"
+        Title="New game" Height="780" Width="1240" MinWidth="980" MinHeight="640" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}">
+    <Window.Resources>
+        <DataTemplate x:Key="FileTemplate">
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Detail}" ToolTip="{Binding Detail}" FontSize="10" Foreground="{Binding DetailBrush}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="24,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Help" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)" Margin="0,0,8,0"/>
+                    <Button x:Name="StartButton" Content="Start the battle" MinWidth="130" IsDefault="True" Click="Start_Click"/>
+                    <Button Content="Cancel" MinWidth="92" Margin="8,0,0,0" IsCancel="True"/>
+                </StackPanel>
+                <TextBlock x:Name="Message" VerticalAlignment="Center" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+        <Grid Margin="20,14,20,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="1.35*"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="YOUR ARMY" Background="{StaticResource CyanBrush}"/>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Button Content="Upload…" Click="AddMine_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Add an army file, or a list printed as PDF by Warlord's army builder or Easy Army"/>
+                    <Button Content="Edit…" Click="EditMine_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Open the selected file in the designer"/>
+                    <Button Content="New…" Click="NewMine_Click" Padding="12,5" ToolTip="Design a new one"/>
+                </WrapPanel>
+                <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Height="330" Margin="0,10,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="MineText" Style="{StaticResource Body}" FontSize="12"/></ScrollViewer>
+                </Border>
+                <ListBox x:Name="MineList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource FileTemplate}" SelectionChanged="Changed"/>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="COMPUTER'S ARMY" Background="{StaticResource RoseBrush}"/>
+                <DockPanel x:Name="SkillPanel" DockPanel.Dock="Top" Margin="0,8,0,8" ToolTip="Counts for this game and the next ones. SETTINGS has it too">
+                    <TextBlock Style="{StaticResource Label}" Text="THE COMPUTER PLAYS" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                </DockPanel>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Button Content="Upload…" Click="AddEnemy_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Add an army file, or a list printed as PDF by Warlord's army builder or Easy Army"/>
+                    <Button Content="Edit…" Click="EditEnemy_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Open the selected file in the designer"/>
+                    <Button Content="New…" Click="NewEnemy_Click" Padding="12,5" ToolTip="Design a new one"/>
+                </WrapPanel>
+                <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Height="330" Margin="0,10,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="EnemyText" Style="{StaticResource Body}" FontSize="12"/></ScrollViewer>
+                </Border>
+                <ListBox x:Name="EnemyList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource FileTemplate}" SelectionChanged="Changed"/>
+            </DockPanel>
+            <DockPanel Grid.Column="4">
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="BATTLEFIELD AND GAME TYPE" Background="{StaticResource AmberBrush}"/>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Button Content="Upload…" Click="AddField_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Check an XML file and add it to the list"/>
+                    <Button Content="Edit…" Click="EditField_Click" Padding="12,5" Margin="0,0,6,0" ToolTip="Open the selected file in the designer"/>
+                    <Button Content="New…" Click="NewField_Click" Padding="12,5" ToolTip="Design a new one"/>
+                </WrapPanel>
+                <TextBlock x:Name="FieldText" DockPanel.Dock="Bottom" Style="{StaticResource Body}" FontSize="12" Margin="0,8,0,0" Height="70"/>
+                <TextBlock x:Name="GoalText" DockPanel.Dock="Bottom" Style="{StaticResource Body}" FontSize="12.5" Margin="0,8,0,0" Height="52" Foreground="{StaticResource AmberBrush}"/>
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource Label}" Text="GAME TYPE" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <ComboBox x:Name="TypeBox" SelectionChanged="Changed" ToolTip="How the game is won. Any type can be played on any battlefield; the objectives it needs are put on the map"/>
+                </DockPanel>
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="270" Margin="0,10,0,0">
+                    <local:TableView x:Name="Map" IsHitTestVisible="False"/>
+                </Border>
+                <ListBox x:Name="FieldList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource FileTemplate}" SelectionChanged="Changed"/>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

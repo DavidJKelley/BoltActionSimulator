@@ -1,0 +1,66 @@
+<Window x:Class="BoltAction.App.OnlineWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Play a person" Height="720" Width="960" MinWidth="820" MinHeight="620" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="20,10">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Close" MinWidth="92" IsCancel="True"/>
+                <Button DockPanel.Dock="Right" Content="Help" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)" Margin="0,0,8,0"/>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0,0,16,0"/>
+            </DockPanel>
+        </Border>
+        <Grid Margin="20,14,20,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel x:Name="Choices">
+                <ContentControl Style="{StaticResource SectionHeader}" Content="YOU" Background="{StaticResource CyanBrush}"/>
+                <TextBlock Style="{StaticResource Label}" Text="YOUR NAME" Margin="0,2,0,4"/>
+                <TextBox x:Name="NameBox" MaxLength="40" Tag="What the other player sees" MinHeight="30"/>
+                <TextBlock Style="{StaticResource Label}" Text="SERVER"/>
+                <TextBox x:Name="ServerBox" MinHeight="30" ToolTip="The address of the Bolt Action API. Both players need the same one"/>
+                <TextBlock x:Name="IdText" Style="{StaticResource Hint}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                <TextBlock Style="{StaticResource Label}" Text="YOUR ARMY"/>
+                <ComboBox x:Name="ArmyBox"/>
+                <ContentControl Style="{StaticResource SectionHeader}" Content="THE GAME YOU OFFER" Background="{StaticResource AmberBrush}" Margin="0,22,0,6"/>
+                <TextBlock Style="{StaticResource Label}" Text="BATTLEFIELD" Margin="0,2,0,4"/>
+                <ComboBox x:Name="FieldBox"/>
+                <TextBlock Style="{StaticResource Label}" Text="GAME TYPE"/>
+                <ComboBox x:Name="TypeBox" ToolTip="How the game is won. Any type can be played on any battlefield"/>
+                <TextBlock Style="{StaticResource Label}" Text="TIME FOR EACH DECISION"/>
+                <ComboBox x:Name="TimeBox"/>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" TextWrapping="Wrap"
+                           Text="When a player takes longer, the other one can claim the win. The battlefield, time and rule settings are those of the player who offers the game."/>
+            </StackPanel>
+            <Grid Grid.Column="2">
+                <StackPanel x:Name="Ways">
+                    <StackPanel x:Name="ResumePanel" Visibility="Collapsed" Margin="0,0,0,18">
+                        <ContentControl Style="{StaticResource SectionHeader}" Content="YOUR OPEN GAMES" Background="{StaticResource MintBrush}"/>
+                        <StackPanel x:Name="Resumes"/>
+                    </StackPanel>
+                    <ContentControl Style="{StaticResource SectionHeader}" Content="PLAY SOMEBODY YOU KNOW" Background="{StaticResource VioletBrush}"/>
+                    <TextBlock Style="{StaticResource Body}" TextWrapping="Wrap" Text="Get a code and send it to the other player, or enter the code you were sent."/>
+                    <Button x:Name="InviteButton" Content="Get a code" Click="Invite_Click" HorizontalAlignment="Left" MinWidth="150" Margin="0,10,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBox x:Name="CodeBox" Width="150" MinHeight="32" Tag="ABCD-EFGH" CharacterCasing="Upper" FontSize="16" MaxLength="12"/>
+                        <Button x:Name="JoinButton" Content="Join with this code" Click="Join_Click" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <ContentControl Style="{StaticResource SectionHeader}" Content="PLAY WHOEVER IS THERE" Background="{StaticResource VioletBrush}" Margin="0,28,0,6"/>
+                    <TextBlock Style="{StaticResource Body}" TextWrapping="Wrap"
+                               Text="You play the person who has waited longest. If nobody is waiting, you wait for the next one. Army points are shown but not matched."/>
+                    <Button x:Name="AvailableButton" Content="I can play now" Click="Available_Click" HorizontalAlignment="Left" MinWidth="150" Margin="0,10,0,0" Style="{StaticResource CyanButton}"/>
+                </StackPanel>
+                <StackPanel x:Name="Waiting" Visibility="Collapsed" VerticalAlignment="Center">
+                    <TextBlock x:Name="WaitTitle" Style="{StaticResource Hero}" TextWrapping="Wrap"/>
+                    <TextBox x:Name="CodeText" IsReadOnly="True" FontSize="38" BorderThickness="0" Background="Transparent" Foreground="{StaticResource AmberBrush}" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="WaitHint" Style="{StaticResource Body}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <ProgressBar IsIndeterminate="True" Height="4" BorderThickness="0" Margin="0,18,0,18" Background="{StaticResource Hull3Brush}" Foreground="{StaticResource AmberBrush}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CopyButton" Content="Copy the code" Click="Copy_Click" Margin="0,0,8,0"/>
+                        <Button Content="Withdraw" Click="Withdraw_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,17 @@
+<Application x:Class="BoltAction.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             Startup="App_Startup">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- ICOM's Helm theme and its dashboard additions, copied unchanged from the ICOM project -->
+                <ResourceDictionary Source="Theming/Helm.xaml"/>
+                <ResourceDictionary Source="Theming/ExplorerTheme.xaml"/>
+                <ResourceDictionary Source="Theming/DashboardTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <sys:String x:Key="HelmBadge">BOLT</sys:String>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

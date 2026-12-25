@@ -1,0 +1,230 @@
+<Window x:Class="BoltAction.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BoltAction.App"
+        Title="Bolt Action battle simulator" Height="940" Width="1600" MinWidth="1180" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource HelmWindow}" Closed="Window_Closed">
+
+    <Window.Resources>
+        <DataTemplate x:Key="UnitTemplate">
+            <DockPanel Opacity="{Binding Opacity}">
+                <Border DockPanel.Dock="Left" Width="3" Margin="0,1,8,1" Background="{Binding MarkBrush}"/>
+                <Image DockPanel.Dock="Left" Source="{Binding Symbol}" Width="32" Height="21" Margin="0,0,8,0" VerticalAlignment="Center" ToolTip="{Binding Kind}"/>
+                <Border DockPanel.Dock="Right" MinWidth="20" Height="20" CornerRadius="10" Margin="6,0,0,0" Background="{StaticResource AmberBrush}"
+                        Visibility="{Binding PinsShown}" ToolTip="Pin markers">
+                    <TextBlock Text="{Binding Pins}" Foreground="{StaticResource VoidBrush}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Foreground="{Binding StatusBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"
+                           MaxWidth="110" TextTrimming="CharacterEllipsis"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource DimBrush}"/>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- ============ Command deck ============ -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,1" Padding="16,10,16,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <StackPanel Width="136" Margin="0,0,12,0">
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="TURN" Background="{StaticResource AmberBrush}"/>
+                        <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,7,10,8">
+                            <DockPanel>
+                                <ProgressBar x:Name="TurnBar" DockPanel.Dock="Bottom" Height="6" Maximum="1" BorderThickness="0"
+                                             Background="{StaticResource Hull3Brush}" Foreground="{StaticResource AmberBrush}"/>
+                                <TextBlock x:Name="DiceText" DockPanel.Dock="Bottom" FontSize="11" Margin="0,0,0,3" Foreground="{StaticResource DimBrush}"/>
+                                <TextBlock x:Name="TurnText" VerticalAlignment="Center" FontFamily="{StaticResource DisplayFont}" FontSize="18"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Width="168" Margin="0,0,12,0" ToolTip="What the game type scores. These decide who wins">
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="VICTORY POINTS" Background="{StaticResource MintBrush}"/>
+                        <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,7,10,8">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="ScoreText" FontFamily="{StaticResource DisplayFont}" FontSize="18"/>
+                                <TextBlock x:Name="GameTypeText" FontSize="11" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Width="168" ToolTip="Kill points: enemy units destroyed. Points: what those units cost. Medics and spotters do not count, as nobody scores for them">
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="KILL POINTS" Background="{StaticResource RoseBrush}"/>
+                        <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,7,10,8">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="KillText" FontFamily="{StaticResource DisplayFont}" FontSize="18"/>
+                                <TextBlock x:Name="KillUnitsText" FontSize="11" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- The tiles shrink a little in a narrow window -->
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,16,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="GAME" Background="{StaticResource AmberBrush}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE768;" Content="NEW GAME" Click="New_Click"
+                                    ToolTip="Choose your army, the computer's army and a battlefield"/>
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE716;" Content="PLAY A PERSON" Width="108" Click="Online_Click"
+                                    ToolTip="Play somebody on another computer: with a code, or whoever is available"/>
+                            <Button x:Name="AgainTile" Style="{StaticResource Tile}" Background="{StaticResource SandBrush}" Tag="&#xE72C;" Content="REMATCH" Click="Again_Click"
+                                    ToolTip="Play the same armies on the same battlefield again. The files are read again, so changes to them count"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                    <StackPanel>
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="PLAY" Background="{StaticResource CyanBrush}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="AutoTile" Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE99A;" Content="AUTO-PLAY" Click="Auto_Click"
+                                    ToolTip="Let the computer play your side too, until you switch it off"/>
+                            <Button x:Name="SpeedTile" Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xEC4A;" Content="NORMAL" Click="Speed_Click"
+                                    ToolTip="How long each event stays on screen: slow, normal or fast"/>
+                            <Button x:Name="FilmTile" Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE714;" Content="3D REPLAY" Click="Film_Click"
+                                    ToolTip="Watch the last turn, or the whole game so far, as a 3D film. You can save it as a video"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                    <StackPanel>
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="TEST" Background="{StaticResource RoseBrush}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource RoseBrush}" Tag="&#xE9D9;" Content="SIMULATE" Click="Simulate_Click"
+                                    ToolTip="Let the computer play two armies against each other many times, and see which is stronger and why"/>
+                            <Button Style="{StaticResource Tile}" Width="96" Background="{StaticResource RoseBrush}" Tag="&#xE80A;" Content="TOURNAMENT" Click="Tournament_Click"
+                                    ToolTip="Let several armies all play each other, and rank them"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                    <StackPanel>
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="DESIGN" Background="{StaticResource MintBrush}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tile}" Width="108" Background="{StaticResource MintBrush}" Tag="&#xE902;" Content="ARMY BUILDER" Click="Armies_Click"
+                                    ToolTip="Design an army, or change the one you are playing. Changes count from the next game"/>
+                            <Button Style="{StaticResource Tile}" Width="108" Background="{StaticResource MintBrush}" Tag="&#xE707;" Content="SCENARIOS" Click="Fields_Click"
+                                    ToolTip="Scenario builder: the battlefield and the game type played on it. Design one, or change the one you are playing. Changes count from the next game"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                    <StackPanel>
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="REFERENCE" Background="{StaticResource VioletBrush}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE897;" Content="HELP" Command="ApplicationCommands.Help" ToolTip="Help for what you are doing now (F1)"/>
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE8FD;" Content="SYMBOLS" Click="Symbols_Click" ToolTip="What the symbols of the units on the table mean"/>
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE713;" Content="SETTINGS" Click="Settings_Click" ToolTip="Sound, the computer opponent and the stop after every turn"/>
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE8B7;" Content="XML FILES" Click="Files_Click"
+                                    ToolTip="Open the folder with the army, battlefield and rule setting files"/>
+                            <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE946;" Content="ABOUT" Click="About_Click" ToolTip="About this game"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                </Viewbox>
+            </DockPanel>
+        </Border>
+
+        <!-- ============ Status strip ============ -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Height="30">
+            <DockPanel>
+                <Border Background="{StaticResource CyanBrush}" CornerRadius="0,10,10,0" Height="20" Padding="14,0,14,0" VerticalAlignment="Center">
+                    <TextBlock Text="STATUS" Foreground="{StaticResource VoidBrush}" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock x:Name="FieldText" DockPanel.Dock="Right" Margin="12,0,16,0" VerticalAlignment="Center" Foreground="{StaticResource DimBrush}" FontSize="12"
+                           TextTrimming="CharacterEllipsis" MaxWidth="900"/>
+                <TextBlock x:Name="StatusText" Margin="12,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="16,14,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" MinWidth="220"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*" MinWidth="480"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="310" MinWidth="240"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ Your force and the unit looked at ============ -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="230"/>
+                </Grid.RowDefinitions>
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button x:Name="MyExport" DockPanel.Dock="Right" VerticalAlignment="Top" Style="{StaticResource LinkButton}" Content="Export…" Click="Export_Click" IsEnabled="False" Margin="8,0,0,0" ToolTip="Save your army list as a PDF like those of Warlord's army builder, or as an army file"/>
+                        <ContentControl x:Name="MyHeader" Style="{StaticResource SectionHeader}" Content="YOUR ARMY" Background="{StaticResource CyanBrush}"/>
+                    </DockPanel>
+                    <ListBox x:Name="MyList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource UnitTemplate}"
+                             SelectionChanged="List_SelectionChanged" MouseDoubleClick="MyList_DoubleClick"/>
+                </DockPanel>
+                <DockPanel Grid.Row="1" Margin="0,12,0,0">
+                    <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="UNIT" Background="{StaticResource SandBrush}"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="UnitText" Style="{StaticResource Body}" TextWrapping="Wrap" FontSize="12"/>
+                            <TextBlock x:Name="ShopText" Style="{StaticResource Body}" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+
+            <GridSplitter Grid.Column="1" Width="14" HorizontalAlignment="Stretch"/>
+
+            <!-- ============ The question and the table ============ -->
+            <DockPanel Grid.Column="2">
+                <Border DockPanel.Dock="Top" Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource AmberBrush}" BorderThickness="3,0,0,0"
+                        Padding="14,9,14,6" Margin="0,0,0,10" MinHeight="112">
+                    <StackPanel>
+                        <DockPanel x:Name="OnlinePanel" Visibility="Collapsed" Margin="0,0,0,6">
+                            <Button x:Name="ResignButton" DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Resign" Click="Resign_Click"/>
+                            <Button x:Name="ClaimButton" DockPanel.Dock="Right" Content="Claim the win" Click="Claim_Click" Margin="0,0,14,0" Visibility="Collapsed"
+                                    ToolTip="The other player's time is up. You can also go on waiting"/>
+                            <TextBlock x:Name="OnlineText" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource CyanBrush}" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <TextBlock x:Name="PromptText" FontFamily="{StaticResource DisplayFont}" FontSize="17" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PromptHint" FontSize="12" Foreground="{StaticResource DimBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        <WrapPanel x:Name="Choices" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                    <Grid ClipToBounds="True">
+                        <!-- The splash picture stays behind the empty table until the first game -->
+                        <Image x:Name="Backdrop" Source="Splash/scene.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.4"/>
+                        <local:Drift Strength="3" Visibility="{Binding Visibility, ElementName=Backdrop}"/>
+                        <local:TableView x:Name="Table"/>
+                    </Grid>
+                </Border>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="3" Width="14" HorizontalAlignment="Stretch"/>
+
+            <!-- ============ The enemy and the log ============ -->
+            <Grid Grid.Column="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="14"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button x:Name="EnemyExport" DockPanel.Dock="Right" VerticalAlignment="Top" Style="{StaticResource LinkButton}" Content="Export…" Click="Export_Click" IsEnabled="False" Margin="8,0,0,0" ToolTip="Save the enemy's army list as a PDF like those of Warlord's army builder, or as an army file"/>
+                        <ContentControl x:Name="EnemyHeader" Style="{StaticResource SectionHeader}" Content="ENEMY ARMY" Background="{StaticResource RoseBrush}"/>
+                    </DockPanel>
+                    <ListBox x:Name="EnemyList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource UnitTemplate}" SelectionChanged="List_SelectionChanged"/>
+                </DockPanel>
+                <GridSplitter Grid.Row="1" Height="14" HorizontalAlignment="Stretch" ResizeDirection="Rows"/>
+                <DockPanel Grid.Row="2">
+                    <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="BATTLE LOG" Background="{StaticResource MintBrush}"/>
+                    <ListBox x:Name="LogList" Style="{StaticResource CheckList}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Text}" Foreground="{Binding Brush}" FontWeight="{Binding Weight}" FontSize="12" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

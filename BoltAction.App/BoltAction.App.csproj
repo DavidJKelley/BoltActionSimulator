@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>BoltActionGame</AssemblyName>
+    <RootNamespace>BoltAction.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Splash\*" />
+    <EmbeddedResource Include="Help\Help.txt" LogicalName="Help.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BoltAction.Core\BoltAction.Core.csproj" />
+    <None Include="..\Data\**\*" Exclude="..\Data\Analyses\**" LinkBase="Data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
