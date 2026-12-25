@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\BoltAction.Core\BoltAction.Core.csproj" />
+    <ProjectReference Include="..\BoltAction.Api\BoltAction.Api.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="..\BoltAction.App\Help\HelpBook.cs;..\BoltAction.App\Sound\SoundBank.cs;..\BoltAction.App\AppSettings.cs" LinkBase="App" />
+    <EmbeddedResource Include="..\BoltAction.App\Help\Help.txt" LogicalName="Help.txt" />
+    <None Include="..\Data\**\*" Exclude="..\Data\Analyses\**" LinkBase="Data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
