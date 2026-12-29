@@ -19,3 +19,9 @@
 
 # Saved reports
 /Data/Analyses/
+
+# Rulebooks and army books by Warlord Games are copyrighted: PDFs and ebooks never go in
+*.[Pp][Dd][Ff]
+*.[Ee][Pp][Uu][Bb]
+*.[Mm][Oo][Bb][Ii]
+*.[Aa][Zz][Ww]*
