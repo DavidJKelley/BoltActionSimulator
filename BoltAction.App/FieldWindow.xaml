@@ -1,0 +1,103 @@
+<local:EditorWindow x:Class="BoltAction.App.FieldWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BoltAction.App"
+        Title="Scenario builder" Height="900" Width="1560" MinWidth="1160" MinHeight="660" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,1" Padding="16,10,16,12">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource GroupLabel}" Content="SCENARIO FILE" Background="{StaticResource AmberBrush}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE710;" Content="NEW" Click="New_Click" ToolTip="Start with an empty table"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE8E5;" Content="OPEN" Click="Open_Click" ToolTip="Open a scenario: a battlefield and the game type played on it"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE74E;" Content="SAVE" Click="Save_Click" ToolTip="Save (Ctrl+S)"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE792;" Content="SAVE AS" Click="SaveAs_Click" ToolTip="Save under another name"/>
+                        <Button x:Name="UndoTile" Style="{StaticResource Tile}" Background="{StaticResource SandBrush}" Tag="&#xE7A7;" Content="UNDO" Click="Undo_Click" ToolTip="Take back the last change (Ctrl+Z)"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE897;" Content="HELP" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)"/>
+                    </StackPanel>
+                </StackPanel>
+                <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                <StackPanel>
+                    <ContentControl Style="{StaticResource GroupLabel}" Content="SELECTED PIECE" Background="{StaticResource MintBrush}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CopyTile" Style="{StaticResource Tile}" Background="{StaticResource MintBrush}" Tag="&#xE8C8;" Content="DUPLICATE" Click="Copy_Click" ToolTip="Put a copy beside it"/>
+                        <Button x:Name="MirrorTile" Style="{StaticResource Tile}" Background="{StaticResource MintBrush}" Tag="&#xE895;" Content="MIRROR" Click="Mirror_Click"
+                                ToolTip="Put a copy on the opposite side of the table, turned half around, so that both sides get the same"/>
+                        <Button x:Name="RemoveTile" Style="{StaticResource Tile}" Background="{StaticResource RoseBrush}" Tag="&#xE74D;" Content="REMOVE" Click="Remove_Click" ToolTip="Take it off the table (Delete)"/>
+                    </StackPanel>
+                </StackPanel>
+                <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>
+                <StackPanel Width="560">
+                    <ContentControl Style="{StaticResource GroupLabel}" Content="GAME TYPE" Background="{StaticResource AmberBrush}"/>
+                    <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,0">
+                        <DockPanel>
+                            <ComboBox x:Name="TypeBox" Width="184" Margin="0,0,14,0" VerticalAlignment="Center" SelectionChanged="Type_Changed"
+                                      ToolTip="How the game is won. The objectives and zones that a type needs are put on the table; Undo takes them back"/>
+                            <TextBlock x:Name="GoalText" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12"/>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Height="30">
+            <TextBlock x:Name="StatusText" Margin="16,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+        </Border>
+        <Grid Margin="16,14,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="236"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="DRAW" Background="{StaticResource VioletBrush}"/>
+                <WrapPanel x:Name="Palette" DockPanel.Dock="Top"/>
+                <Grid DockPanel.Dock="Top" Margin="0,2,0,14">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="SHAPE" Margin="0,4,0,4"/>
+                        <ComboBox x:Name="ShapeBox" SelectionChanged="Shape_Changed" ToolTip="The shape of the next area you draw. Hedges, walls and roads run from end to end"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource Label}" Text="GRID" Margin="0,4,0,4"/>
+                        <ComboBox x:Name="SnapBox" SelectionChanged="Snap_Changed" ToolTip="The grid that pieces jump to"/>
+                    </StackPanel>
+                </Grid>
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="ON THE TABLE" Background="{StaticResource CyanBrush}"/>
+                <ListBox x:Name="PieceList" Style="{StaticResource CheckList}" SelectionChanged="PieceList_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{Binding Brush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <Border DockPanel.Dock="Top" x:Name="HintBar" Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource AmberBrush}" BorderThickness="3,0,0,0" Padding="14,8" Margin="0,0,0,10">
+                    <TextBlock x:Name="HintText" TextWrapping="Wrap" FontSize="12.5"/>
+                </Border>
+                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                    <local:DesignView x:Name="Table"/>
+                </Border>
+            </DockPanel>
+            <DockPanel Grid.Column="4">
+                <ContentControl x:Name="FormHeader" DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Background="{StaticResource AmberBrush}"/>
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" Height="104">
+                    <ContentControl x:Name="ChecksHeader" DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="CHECKS"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ChecksText" Style="{StaticResource Body}" FontSize="12" TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </DockPanel>
+                <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="FormPanel" Margin="0,0,14,12"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</local:EditorWindow>

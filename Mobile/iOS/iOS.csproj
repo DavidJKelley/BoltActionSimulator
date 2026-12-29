@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Windows can only check that this compiles. The app itself is made on a Mac: see build-on-mac.sh and the README. -->
+  <PropertyGroup>
+    <TargetFramework>$(PhoneNet)-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BoltAction.Apple</RootNamespace>
+    <AssemblyName>BoltAction.Apple</AssemblyName>
+    <!-- Apple wants an identifier nobody else uses. Change it when Xcode says it is taken -->
+    <ApplicationId Condition="'$(ApplicationId)' == ''">game.boltaction.phone</ApplicationId>
+    <ApplicationTitle>Bolt Action</ApplicationTitle>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <!-- Everything is compiled beforehand, as Apple demands. What cannot be is interpreted -->
+    <MtouchInterpreter Condition="'$(PhoneNet)' == 'net9.0' Or '$(PhoneNet)' == 'net10.0'">-all</MtouchInterpreter>
+    <MtouchLink>None</MtouchLink>
+    <AppIcon>AppIcon</AppIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <_RequiresILLinkPack>false</_RequiresILLinkPack>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Game\Game.csproj" />
+    <BundleResource Include="..\Game\Web\*.*" LogicalName="web/%(Filename)%(Extension)" />
+    <BundleResource Include="..\..\BoltAction.App\Splash\scene.jpg" LogicalName="web/scene.jpg" />
+  </ItemGroup>
+
+</Project>

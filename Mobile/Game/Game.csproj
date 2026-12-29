@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The game for phones: the source files of the Windows game, the small replacement of WPF in Shim, and what is different on a phone. -->
+  <PropertyGroup>
+    <TargetFramework>$(PhoneNet)</TargetFramework>
+    <AssemblyName>BoltAction.Mobile</AssemblyName>
+    <RootNamespace>BoltAction.Mobile</RootNamespace>
+    <NoWarn>$(NoWarn);CS0067;CS9113;CS0649;CS0414</NoWarn>
+    <App>..\..\BoltAction.App\</App>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.Windows" />
+    <Using Include="System.Windows.Media.Num" Alias="Num" />
+    <Compile Include="..\..\BoltAction.Core\**\*.cs" Exclude="..\..\BoltAction.Core\bin\**;..\..\BoltAction.Core\obj\**" LinkBase="Core" />
+    <Compile Include="$(App)TableView.cs;$(App)DesignView.cs;$(App)MapPainter.cs;$(App)UnitSymbol.cs;$(App)BattleEffects.cs;$(App)HumanPlayer.cs" LinkBase="Windows" />
+    <Compile Include="$(App)Form.cs;$(App)GameTypeChoice.cs;$(App)UnitRow.cs;$(App)UnitLinks.cs;$(App)EditorWindow.cs;$(App)SettingsWindow.cs;$(App)SymbolsWindow.cs" LinkBase="Windows" />
+    <Compile Include="$(App)MainWindow.xaml.cs;$(App)NewGameWindow.xaml.cs;$(App)ArmyWindow.xaml.cs;$(App)FieldWindow.xaml.cs;$(App)OnlineWindow.xaml.cs" LinkBase="Windows" />
+    <Compile Include="$(App)AppSettings.cs;$(App)OnlineSettings.cs;$(App)Help\HelpBook.cs;$(App)Sound\BattleSounds.cs;$(App)Sound\SoundBank.cs" LinkBase="Windows" />
+    <Compile Include="$(App)Film\GameFilm.cs;$(App)Film\GameFilm.Draw.cs;$(App)Film\Models.cs" LinkBase="Windows" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="App\Help.txt" LogicalName="Help.txt" />
+    <EmbeddedResource Include="$(App)Splash\*.png;$(App)Splash\*.jpg" LogicalName="Splash/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(BaseIntermediateOutputPath)data.zip" LogicalName="data.zip" />
+  </ItemGroup>
+
+  <!-- The armies, battlefields, books and maps travel inside the game and are unpacked at the first start -->
+  <Target Name="PackData" BeforeTargets="AssignTargetPaths;SplitResourcesByCulture;BeforeBuild">
+    <ItemGroup>
+      <GameData Include="..\..\Data\**\*" Exclude="..\..\Data\Analyses\**" />
+    </ItemGroup>
+    <RemoveDir Directories="$(BaseIntermediateOutputPath)data" />
+    <Copy SourceFiles="@(GameData)" DestinationFiles="@(GameData->'$(BaseIntermediateOutputPath)data\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(BaseIntermediateOutputPath)data" DestinationFile="$(BaseIntermediateOutputPath)data.zip" Overwrite="true" />
+  </Target>
+
+</Project>

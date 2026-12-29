@@ -1,0 +1,48 @@
+namespace BoltAction.Core;
+
+/// <summary>A unit as it was at one moment.</summary>
+public sealed record UnitMoment(Place Place, Vec2 At, double Facing, Order? Order, int Pins, bool Gone, bool Destroyed, bool Mounted, Terrain? Building, (Figure Man, Vec2 At)[] Men)
+{
+    public bool OnTable => Place == Place.OnTable && !Gone;
+    public bool Same(UnitMoment o) => Place == o.Place && At == o.At && Facing == o.Facing && Order == o.Order && Pins == o.Pins && Gone == o.Gone && Destroyed == o.Destroyed && Mounted == o.Mounted &&
+        Building == o.Building && Men.AsSpan().SequenceEqual(o.Men);
+}
+
+/// <summary>A piece of terrain as it was at one moment: buildings burn down and smoke drifts.</summary>
+public readonly record struct TerrainMoment(Terrain Piece, TerrainType Type, bool Burning);
+
+/// <summary>The table right after something happened.</summary>
+/// <param name="Units">In the order of Game.Units.</param>
+/// <param name="Scores">Victory points, kill points and points of side 0, then of side 1.</param>
+public sealed record Moment(GameEvent Event, int Turn, int LastTurn, UnitMoment[] Units, TerrainMoment[] Terrain, int[] Scores);
+
+/// <summary>Remembers a game event by event, so that it can be watched again.</summary>
+public sealed class Replay(Game game)
+{
+    private readonly List<Moment> _moments = [];
+
+    public Game Game { get; } = game;
+    public IReadOnlyList<Moment> Moments => _moments;
+
+    /// <summary>The turns that were played to their end.</summary>
+    public int TurnsDone => Game.Over ? Game.Turn : Math.Max(0, Game.Turn - 1);
+
+    /// <summary>Call it for every event, before the game goes on.</summary>
+    public void Add(GameEvent e)
+    {
+        var last = _moments.Count > 0 ? _moments[^1] : null;
+        var units = new UnitMoment[Game.Units.Count];
+        for (var i = 0; i < units.Length; i++)
+        {
+            var u = Game.Units[i];
+            var now = new UnitMoment(u.Place, u.Position, u.Facing, u.Order, u.Pins, u.Destroyed || u.Exited, u.Destroyed, u.Mounted, u.Building, [.. u.Figures.Select((f, n) => (f, u.FigureAt(n)))]);
+            // Most units stay as they were: they share the memory
+            units[i] = last is not null && last.Units[i].Same(now) ? last.Units[i] : now;
+        }
+        TerrainMoment[] terrain = [.. Game.Field.Terrain.Select(t => new TerrainMoment(t, t.Type, t.Type == TerrainType.Building && t.Ground == Ground.Impassable))];
+        if (last is not null && last.Terrain.AsSpan().SequenceEqual(terrain)) terrain = last.Terrain;
+        int[] scores = [.. new[] { 0, 1 }.SelectMany(s => new[] { Game.Score(s), Game.KillPoints(s), Game.PointsDestroyed(s) })];
+        if (last is not null && last.Scores.AsSpan().SequenceEqual(scores)) scores = last.Scores;
+        _moments.Add(new(e, Game.Turn, Game.LastTurn, units, terrain, scores));
+    }
+}

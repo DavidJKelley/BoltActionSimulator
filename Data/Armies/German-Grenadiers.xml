@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="German Grenadiers" nation="Germany" book="germany" force="German" rules="HitlersBuzzSaw, Blitzkrieg, InitiativeTraining" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="germany/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Heer Grenadier Squad 1" type="Infantry" quality="Regular" points="115" slot="Squad" entry="germany/heer-grenadier-squad" options="extra-men:5, up-to-1-light-machine-gun-and-loader" fullSize="true">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u3" name="Heer Grenadier Squad 2" type="Infantry" quality="Regular" points="115" slot="Squad" entry="germany/heer-grenadier-squad" options="extra-men:5, up-to-1-light-machine-gun-and-loader" fullSize="true">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u4" name="Heer Veteran Grenadier Squad 3" type="Infantry" quality="Veteran" points="104" slot="Squad" entry="germany/heer-veteran-grenadier-squad" options="extra-men:3">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" count="7" />
+    </Unit>
+    <Unit id="u5" name="Medic" type="Infantry" quality="Veteran" points="52" slot="Medic" entry="germany/medic" options="extra-men:2" rules="Medic">
+      <Model name="Medic" weapon="None" />
+      <Model name="Man" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u6" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="germany/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u7" name="Panzerschreck Anti-Tank Team" type="Infantry" quality="Veteran" points="104" slot="AntiTank" entry="germany/panzerschreck-anti-tank-team">
+      <Model name="Gunner" weapon="Panzerschreck" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u8" name="Platoon Commander 2" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="germany/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u9" name="Medium Machine Gun Team" type="Infantry" quality="Veteran" points="65" slot="MachineGun" entry="germany/medium-machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u10" name="Medium Mortar Team" type="Infantry" quality="Veteran" points="69" slot="Mortar" entry="germany/medium-mortar-team" options="spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u11" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="germany/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u12" name="75mm Pak 40" type="Artillery" quality="Veteran" points="130" slot="Artillery" entry="germany/75mm-pak-40" rules="GunShield">
+      <Model name="Crew" weapon="None" count="4" />
+      <Weapon type="HeavyAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u13" name="StuG III Ausf. A, B, C, D, E" type="Vehicle" quality="Regular" points="165" slot="Vehicle" entry="germany/stug-iii-ausf-a-b-c-d-e" options="platoon-command-vehicle" rules="CommandVehicle" damageValue="9" drive="Tracked" length="5.8" width="2.6">
+      <Weapon type="LightHowitzer" mount="Hull" />
+    </Unit>
+    <Unit id="u14" name="Sd.Kfz 222" type="Vehicle" quality="Veteran" points="108" slot="ArmouredCar" entry="germany/sd-kfz-222" rules="Recce, Flak, OpenTopped" damageValue="7" drive="Wheeled" length="4.8" width="2.2">
+      <Weapon type="LightAutocannon" mount="Coaxial" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+  </Platoon>
+</Army>

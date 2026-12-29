@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="River Town Breakthrough" map="Grassland" width="72" height="48">
+  <Description>Get units into the enemy's zone (two points each) and destroy enemy units (one point each). Two bridges and a ford cross the stream.</Description>
+  <Deployment zones="LongEdges" depth="12"/>
+  <Scenario victory="Breakthrough" deployment="PreparedPositions" turns="6" winMargin="2"/>
+  <Terrain>
+    <Water name="Stream" x="0" y="22.5" width="13" height="3"/>
+    <Water name="Stream" x="19" y="22.5" width="14" height="3"/>
+    <Water name="Stream" x="39" y="22.5" width="14" height="3"/>
+    <Water name="Stream" x="59" y="22.5" width="13" height="3"/>
+    <Road name="West bridge" x="14.5" y="12" width="3" height="24"/>
+    <Road name="East bridge" x="54.5" y="12" width="3" height="24"/>
+    <Building name="Warehouse" x="22" y="29" width="8" height="5"/>
+    <Building name="Customs house" x="42" y="14" width="8" height="5"/>
+    <Ruin name="Ruined houses" x="42" y="29" width="8" height="6"/>
+    <Ruin name="Ruined houses" x="22" y="13" width="8" height="6"/>
+    <Woods name="Riverside trees" x="7" y="30" radius="4"/>
+    <Woods name="Riverside trees" x="65" y="18" radius="4"/>
+    <Wall name="Quay" x="33" y="17" width="6" height="0.6"/>
+    <Wall name="Quay" x="33" y="30.4" width="6" height="0.6"/>
+  </Terrain>
+</Battlefield>

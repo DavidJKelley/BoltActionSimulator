@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Manhunt" map="Farmland" width="72" height="48">
+  <Description>An enemy commander has been seen behind the lines. Catch him before he slips away.</Description>
+  <Deployment zones="LongEdges" depth="12"/>
+  <Scenario victory="Manhunt" attacker="player" turns="7"/>
+  <Terrain>
+    <Building name="Manor" x="32" y="8" width="8" height="5.5"/>
+    <Building name="Stable" x="43" y="6" width="5" height="4"/>
+    <Road name="Lane" x="28" y="0" width="2.5" height="48"/>
+    <Woods name="Spinney" points="8,18 17,16 20,22 14,27 8,25"/>
+    <Woods name="Park" points="50,17 60,15 64,21 57,26 50,24"/>
+    <Hedge name="Hedge" x="33" y="20" width="14" height="0.6"/>
+    <Hedge name="Hedge" x="33" y="29" width="14" height="0.6"/>
+    <Hedge name="Hedge" x="6" y="31" width="18" height="0.6"/>
+    <Wall name="Manor wall" x="31" y="15.5" width="16" height="0.6"/>
+    <Rough name="Orchard" x="54" y="31" width="9" height="7"/>
+    <Hill name="Low hill" points="34,33 44,32 48,37 41,41 34,39"/>
+    <Building name="Mill" x="16" y="36" width="5" height="4.5"/>
+  </Terrain>
+  <Objectives/>
+</Battlefield>

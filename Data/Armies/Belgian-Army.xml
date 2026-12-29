@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="Belgian Army" nation="Belgium" book="belgium" force="Belgian" rules="LeFeuTue, ForTheMotherland" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="belgium/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Infantry Section 1" type="Infantry" quality="Regular" points="110" slot="Squad" entry="belgium/infantry-section" options="extra-men:5, leader-submachine-gun, up-to-1-automatic-rifle">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="AutomaticRifle" />
+      <Model name="Man" weapon="Rifle" count="8" />
+    </Unit>
+    <Unit id="u3" name="Infantry Section 2" type="Infantry" quality="Regular" points="110" slot="Squad" entry="belgium/infantry-section" options="extra-men:5, leader-submachine-gun, up-to-1-automatic-rifle">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="AutomaticRifle" />
+      <Model name="Man" weapon="Rifle" count="8" />
+    </Unit>
+    <Unit id="u4" name="Chasseurs Ardennais Section 3" type="Infantry" quality="Veteran" points="153" slot="Squad" entry="belgium/chasseurs-ardennais-section" options="extra-men:5, leader-submachine-gun, up-to-1-automatic-rifle">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="AutomaticRifle" />
+      <Model name="Man" weapon="Rifle" count="9" />
+    </Unit>
+    <Unit id="u5" name="Infantry Section 4" type="Infantry" quality="Regular" points="110" slot="Squad" entry="belgium/infantry-section" options="extra-men:5, leader-submachine-gun, up-to-1-automatic-rifle">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="AutomaticRifle" />
+      <Model name="Man" weapon="Rifle" count="8" />
+    </Unit>
+    <Unit id="u6" name="Medic" type="Infantry" quality="Veteran" points="52" slot="Medic" entry="belgium/medic" options="extra-men:2" rules="Medic">
+      <Model name="Medic" weapon="None" />
+      <Model name="Man" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u7" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="belgium/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u8" name="Anti-Tank Rifle Team" type="Infantry" quality="Veteran" points="33" slot="AntiTank" entry="belgium/anti-tank-rifle-team">
+      <Model name="Gunner" weapon="AntiTankRifle" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u9" name="Platoon Commander 2" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="belgium/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u10" name="Machine Gun Team" type="Infantry" quality="Veteran" points="65" slot="MachineGun" entry="belgium/machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u11" name="Mortar Team" type="Infantry" quality="Veteran" points="64" slot="Mortar" entry="belgium/mortar-team" options="medium-mortar, spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" />
+      <Model name="Man" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u12" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="belgium/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u13" name="Anti-Tank Gun" type="Artillery" quality="Veteran" points="91" slot="Artillery" entry="belgium/anti-tank-gun" rules="GunShield">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="MediumAntiTankGun" mount="Hull" />
+    </Unit>
+    <Unit id="u14" name="Howitzer" type="Artillery" quality="Veteran" points="59" slot="Artillery" entry="belgium/howitzer">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightHowitzer" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u15" name="T-13 / Vickers Carden-Loyd Mk VI" type="Vehicle" quality="Regular" points="95" slot="Vehicle" entry="belgium/t-13-vickers-carden-loyd-mk-vi" options="platoon-command-vehicle" rules="OpenTopped, CommandVehicle" damageValue="7" drive="Tracked" length="4.2" width="2.1">
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+    <Unit id="u16" name="T-13 / Vickers Carden-Loyd Mk VI 2" type="Vehicle" quality="Regular" points="85" slot="Vehicle" entry="belgium/t-13-vickers-carden-loyd-mk-vi" rules="OpenTopped" damageValue="7" drive="Tracked" length="4.2" width="2.1">
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+</Army>

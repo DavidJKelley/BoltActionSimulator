@@ -1,0 +1,21 @@
+# Build output and Visual Studio's own files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.suo
+
+# Local settings that can hold secrets
+.env
+.env.*
+
+# Finished installers and apps: too large, and made again by their scripts
+/Installer/Output/
+/Mobile/Output/
+
+# The key that signs the Android app
+*.keystore
+*.p12
+*.mobileprovision
+
+# Saved reports
+/Data/Analyses/

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="British Infantry" nation="Great Britain" book="gb" force="Fix Bayonets" rules="FixBayonets, ArtillerySupport" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="51" slot="Commander" entry="gb/platoon-commander" options="extra-men, any-pistol" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Pistol" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Rifle Section 1" type="Infantry" quality="Veteran" points="149" slot="Squad" entry="gb/rifle-section" options="extra-men:5, leader-submachine-gun, up-to-1-light-machine-gun-and-loader" fullSize="true">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u3" name="Rifle Section 2" type="Infantry" quality="Veteran" points="149" slot="Squad" entry="gb/rifle-section" options="extra-men:5, leader-submachine-gun, up-to-1-light-machine-gun-and-loader" fullSize="true">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u4" name="Rifle Section 3" type="Infantry" quality="Veteran" points="123" slot="Squad" entry="gb/rifle-section" options="extra-men:3, leader-submachine-gun, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="5" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u5" name="Medic" type="Infantry" quality="Veteran" points="30" slot="Medic" entry="gb/medic" rules="Medic">
+      <Model name="Medic" weapon="None" />
+    </Unit>
+    <Unit id="u6" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="gb/sniper-team" rules="Sniper, Infiltrator">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u7" name="PIAT Anti-Tank Team" type="Infantry" quality="Veteran" points="52" slot="AntiTank" entry="gb/piat-anti-tank-team">
+      <Model name="Gunner" weapon="PIAT" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u8" name="Platoon Commander 2" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="gb/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u9" name="Medium Machine Gun Team" type="Infantry" quality="Veteran" points="65" slot="MachineGun" entry="gb/medium-machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u10" name="Medium Mortar Team" type="Infantry" quality="Veteran" points="69" slot="Mortar" entry="gb/medium-mortar-team" options="spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u11" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="gb/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u12" name="QF 6-pdr" type="Artillery" quality="Regular" points="70" slot="Artillery" entry="gb/qf-6-pdr" rules="GunShield">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="MediumAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u13" name="Infantry Tank Mk III Valentine I–VIIa" type="Vehicle" quality="Veteran" points="196" slot="Vehicle" entry="gb/infantry-tank-mk-iii-valentine-iviia" options="platoon-command-vehicle" rules="Slow, CommandVehicle" damageValue="9" drive="Tracked" length="5.8" width="2.6">
+      <Weapon type="LightAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+    <Unit id="u14" name="Cruiser Tank Mk VI Crusader II &amp; II CS" type="Vehicle" quality="Regular" points="125" slot="Vehicle" entry="gb/cruiser-tank-mk-vi-crusader-ii-iics" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+      <Weapon type="LightAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+  </Platoon>
+</Army>

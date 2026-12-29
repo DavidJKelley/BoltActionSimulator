@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shows the phone game in a browser on this PC, to try it without a phone: dotnet run, then open http://localhost:5178 -->
+  <PropertyGroup>
+    <TargetFramework>$(PhoneNet)</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Game\Game.csproj" />
+  </ItemGroup>
+</Project>

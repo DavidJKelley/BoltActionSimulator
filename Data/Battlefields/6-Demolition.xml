@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Battlefield name="Supply Dumps" map="Mud" width="72" height="48">
+  <Description>Each side guards a supply dump. Blow up the enemy's dump to win: a unit within 3 inches at the end of a turn succeeds on 4+.</Description>
+  <Deployment zones="LongEdges" depth="14"/>
+  <Scenario victory="Demolition" deployment="FogOfWar" turns="6"/>
+  <Terrain>
+    <Woods name="Olive grove" points="8,20 20,18 22,27 10,30"/>
+    <Woods name="Olive grove" points="50,21 62,18 64,28 52,30"/>
+    <Ruin name="Ruined villa" x="31" y="20" width="10" height="8"/>
+    <Building name="Farm" x="25" y="9" width="6" height="5"/>
+    <Building name="Farm" x="41" y="34" width="6" height="5"/>
+    <Wall name="Terrace" x="26" y="31" width="9" height="0.6"/>
+    <Wall name="Terrace" x="37" y="16.4" width="9" height="0.6"/>
+    <Hill name="Rocky knoll" points="2,33 7,32 8,37 3,38"/>
+    <Hill name="Rocky knoll" points="64,10 69,11 70,16 65,15"/>
+  </Terrain>
+  <Objectives>
+    <Objective name="Your supply dump" x="36" y="42" owner="player"/>
+    <Objective name="Enemy supply dump" x="36" y="6" owner="computer"/>
+  </Objectives>
+</Battlefield>

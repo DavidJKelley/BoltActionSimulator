@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="Finnish Defenders" nation="Finland" book="finland" force="Finnish" rules="TrainedHuntsmen, Sisu, Motti" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Regular" points="40" slot="Commander" entry="finland/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Rifle Squad 1" type="Infantry" quality="Veteran" points="132" slot="Squad" entry="finland/rifle-squad" options="extra-men:4, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="6" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u3" name="Rifle Squad 2" type="Infantry" quality="Veteran" points="150" slot="Squad" entry="finland/rifle-squad" options="extra-men:4, up-to-1-light-machine-gun-and-loader, anti-tank-grenades" rules="TankHunters">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="6" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u4" name="Rifle Squad 3" type="Infantry" quality="Regular" points="95" slot="Squad" entry="finland/rifle-squad" options="extra-men:3, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="5" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u5" name="Recon/Light Infantry Squad 4" type="Infantry" quality="Veteran" points="145" slot="Squad" entry="finland/recon-light-infantry-squad" options="extra-men:5, up-to-1-light-machine-gun-and-loader">
+      <Model name="NCO" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u6" name="Medic" type="Infantry" quality="Regular" points="23" slot="Medic" entry="finland/medic" rules="Medic">
+      <Model name="Medic" weapon="None" />
+    </Unit>
+    <Unit id="u7" name="Sniper Team" type="Infantry" quality="Veteran" points="70" slot="Sniper" entry="finland/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u8" name="Anti-Tank Team" type="Infantry" quality="Regular" points="25" slot="AntiTank" entry="finland/anti-tank-team">
+      <Model name="Man" weapon="Rifle" count="2" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u9" name="Platoon Commander 2" type="Infantry" quality="Regular" points="40" slot="Commander" entry="finland/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u10" name="Machine Gun Team" type="Infantry" quality="Regular" points="50" slot="MachineGun" entry="finland/machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u11" name="Mortar Team" type="Infantry" quality="Regular" points="55" slot="Mortar" entry="finland/mortar-team" options="medium-mortar, spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" />
+      <Model name="Man" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u12" name="Platoon Commander 3" type="Infantry" quality="Regular" points="40" slot="Commander" entry="finland/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u13" name="Anti-Tank Gun" type="Artillery" quality="Regular" points="50" slot="Artillery" entry="finland/anti-tank-gun" rules="GunShield, ImprovedBallistics">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u14" name="Stug III (Sturmi)" type="Vehicle" quality="Regular" points="230" slot="Vehicle" entry="finland/stug-iii-sturmi" options="platoon-command-vehicle" rules="CommandVehicle" damageValue="9" drive="Tracked" length="5.8" width="2.6">
+      <Weapon type="HeavyAntiTankGun" mount="Hull" />
+      <Weapon type="MMG" mount="Pintle" />
+    </Unit>
+    <Unit id="u15" name="Vickers 6-ton / T-26 / OT-130" type="Vehicle" quality="Regular" points="105" slot="Vehicle" entry="finland/vickers-6-ton-t-26-ot-130" options="t-26b-or-e-light-anti-tank-gun-and-co-ax" damageValue="7" drive="Tracked" length="4.2" width="2.1">
+      <Weapon type="LightAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+  </Platoon>
+</Army>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Only for playing another person. The game itself refuses http:// for anything but a server in the same house. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="@string/app_name" android:icon="@mipmap/app_icon" android:theme="@style/Game" android:usesCleartextTraffic="true" android:allowBackup="true" />
+</manifest>

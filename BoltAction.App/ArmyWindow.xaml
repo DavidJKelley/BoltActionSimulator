@@ -1,0 +1,121 @@
+<local:EditorWindow x:Class="BoltAction.App.ArmyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BoltAction.App"
+        Title="Army builder" Height="880" Width="1480" MinWidth="1160" MinHeight="640" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource HelmWindow}">
+    <Window.Resources>
+        <DataTemplate x:Key="RowTemplate">
+            <DockPanel Margin="{Binding Indent}">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Points}" FontWeight="SemiBold" Foreground="{StaticResource SandBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{Binding Brush}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource DimBrush}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,1" Padding="16,10,16,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <StackPanel Width="190" Margin="0,0,12,0">
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="POINTS" Background="{StaticResource AmberBrush}"/>
+                        <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,7,10,8">
+                            <DockPanel>
+                                <ProgressBar x:Name="PointsBar" DockPanel.Dock="Bottom" Height="6" Maximum="1" BorderThickness="0" Background="{StaticResource Hull3Brush}"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PointsText" VerticalAlignment="Center" FontFamily="{StaticResource DisplayFont}" FontSize="18"/>
+                                    <TextBox x:Name="PointsLimit" Width="68" Margin="8,0,0,0" MinHeight="28" FontSize="15" MaxLength="5" IsUndoEnabled="False" Tag="any"
+                                             TextChanged="Limit_TextChanged" PreviewTextInput="Limit_Typing" LostKeyboardFocus="Limit_Done"
+                                             ToolTip="The points limit: type any number. Empty means no limit."/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Width="160">
+                        <ContentControl Style="{StaticResource GroupLabel}" Content="ORDER DICE" Background="{StaticResource MintBrush}"/>
+                        <Border Background="{StaticResource Hull2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Height="68" Padding="10,7,10,8">
+                            <DockPanel>
+                                <ProgressBar x:Name="DiceBar" DockPanel.Dock="Bottom" Height="6" Maximum="1" BorderThickness="0" Background="{StaticResource Hull3Brush}"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="DiceText" VerticalAlignment="Center" FontFamily="{StaticResource DisplayFont}" FontSize="18"/>
+                                    <TextBox x:Name="DiceLimit" Width="48" Margin="8,0,0,0" MinHeight="28" FontSize="15" MaxLength="5" IsUndoEnabled="False" Tag="any"
+                                             TextChanged="Limit_TextChanged" PreviewTextInput="Limit_Typing" LostKeyboardFocus="Limit_Done"
+                                             ToolTip="The most order dice: type any number. Empty means no limit."/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel>
+                    <ContentControl Style="{StaticResource GroupLabel}" Content="ARMY FILE" Background="{StaticResource AmberBrush}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE710;" Content="NEW" Click="New_Click" ToolTip="Start a new army"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE8E5;" Content="OPEN" Click="Open_Click" ToolTip="Open an army file"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource AmberBrush}" Tag="&#xE8B5;" Content="IMPORT" Click="Import_Click" ToolTip="Read a list printed as PDF by Warlord's army builder or Easy Army"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE74E;" Content="SAVE" Click="Save_Click" ToolTip="Save (Ctrl+S)"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE792;" Content="SAVE AS" Click="SaveAs_Click" ToolTip="Save under another name, for a variant of the list"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource CyanBrush}" Tag="&#xE749;" Content="EXPORT" Click="Export_Click" ToolTip="Make a PDF like those of Warlord's army builder, to print or to send"/>
+                        <Button x:Name="UndoTile" Style="{StaticResource Tile}" Background="{StaticResource SandBrush}" Tag="&#xE7A7;" Content="UNDO" Click="Undo_Click" ToolTip="Take back the last change (Ctrl+Z)"/>
+                        <Button Style="{StaticResource Tile}" Background="{StaticResource VioletBrush}" Tag="&#xE897;" Content="HELP" Command="ApplicationCommands.Help" ToolTip="What you can do here (F1)"/>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource HullBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Height="30">
+            <TextBlock x:Name="StatusText" Margin="16,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+        </Border>
+        <Grid Margin="16,14,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="ARMY LIST" Background="{StaticResource CyanBrush}"/>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Button Content="Add platoon" Click="AddPlatoon_Click" Padding="12,5" Margin="0,0,6,6"/>
+                    <Button x:Name="CopyButton" Content="Duplicate" Click="Copy_Click" Padding="12,5" Margin="0,0,6,6" ToolTip="Copy the selected unit, or a whole platoon with its units"/>
+                    <Button x:Name="UpButton" Content="Up" Click="Up_Click" Padding="12,5" Margin="0,0,6,6" ToolTip="Move up, into the platoon above when it is the first"/>
+                    <Button x:Name="DownButton" Content="Down" Click="Down_Click" Padding="12,5" Margin="0,0,6,6" ToolTip="Move down, into the platoon below when it is the last"/>
+                    <Button x:Name="RemoveButton" Content="Remove" Click="Remove_Click" Padding="12,5" Margin="0,0,6,6"/>
+                </WrapPanel>
+                <ListBox x:Name="ArmyList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource RowTemplate}" SelectionChanged="ArmyList_SelectionChanged"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <ContentControl x:Name="FormHeader" DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Background="{StaticResource AmberBrush}"/>
+                <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="FormPanel" Margin="0,0,14,20"/>
+                </ScrollViewer>
+            </DockPanel>
+            <Grid Grid.Column="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="230"/>
+                </Grid.RowDefinitions>
+                <DockPanel>
+                    <ContentControl DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="ADD A UNIT" Background="{StaticResource VioletBrush}"/>
+                    <ComboBox x:Name="SourceBox" DockPanel.Dock="Top" Margin="0,0,0,8" SelectionChanged="Source_Changed" ToolTip="An army book, or units from your other army files"/>
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="132"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="FindBox" Tag="Find a unit" TextChanged="Find_Changed" MinHeight="30"/>
+                        <ComboBox x:Name="SlotBox" Grid.Column="2" SelectionChanged="Slot_Changed" ToolTip="What kind of unit"/>
+                    </Grid>
+                    <Button DockPanel.Dock="Bottom" Content="Add to the platoon" Style="{StaticResource CyanButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="Add_Click"/>
+                    <ListBox x:Name="SourceList" Style="{StaticResource CheckList}" ItemTemplate="{StaticResource RowTemplate}" MouseDoubleClick="SourceList_DoubleClick"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                </DockPanel>
+                <DockPanel Grid.Row="1" Margin="0,14,0,0">
+                    <ContentControl x:Name="ChecksHeader" DockPanel.Dock="Top" Style="{StaticResource SectionHeader}" Content="CHECKS"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ChecksText" Style="{StaticResource Body}" FontSize="12" TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</local:EditorWindow>

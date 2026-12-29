@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample list, built from the army book with its real points. -->
+<Army name="Bulgarian Army" nation="Bulgaria" book="bulgaria" force="Bulgarian" rules="RovingPatrols" pointsLimit="1250">
+  <Platoon type="Rifle" name="Rifle Platoon">
+    <Unit id="u1" name="Platoon Commander" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="bulgaria/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u2" name="Infantry Section 1" type="Infantry" quality="Regular" points="119" slot="Squad" entry="bulgaria/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader, leader-submachine-gun" fullSize="true">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u3" name="Infantry Section 2" type="Infantry" quality="Regular" points="119" slot="Squad" entry="bulgaria/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader, leader-submachine-gun" fullSize="true">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u4" name="Infantry Section 3" type="Infantry" quality="Regular" points="99" slot="Squad" entry="bulgaria/infantry-section" options="extra-men:3, up-to-1-light-machine-gun-and-loader, leader-submachine-gun">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="5" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u5" name="Infantry Section 4" type="Infantry" quality="Regular" points="119" slot="Squad" entry="bulgaria/infantry-section" options="extra-men:5, up-to-1-light-machine-gun-and-loader, leader-submachine-gun" fullSize="true">
+      <Model name="NCO" weapon="SMG" leader="true" />
+      <Model name="Man" weapon="LMG" />
+      <Model name="Man" weapon="Rifle" count="7" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+    <Unit id="u6" name="Medic" type="Infantry" quality="Veteran" points="52" slot="Medic" entry="bulgaria/medic" options="extra-men:2" rules="Medic">
+      <Model name="Medic" weapon="None" />
+      <Model name="Man" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u7" name="Sniper Team" type="Infantry" quality="Veteran" points="67" slot="Sniper" entry="bulgaria/sniper-team" rules="Infiltrator, Sniper">
+      <Model name="Sniper" weapon="SniperRifle" />
+      <Model name="Spotter" weapon="Pistol" />
+    </Unit>
+    <Unit id="u8" name="Anti-Tank Team" type="Infantry" quality="Veteran" points="33" slot="AntiTank" entry="bulgaria/anti-tank-team">
+      <Model name="Gunner" weapon="AntiTankRifle" />
+      <Model name="Loader" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Heavy Weapons" name="Weapons Platoon">
+    <Unit id="u9" name="Platoon Commander 2" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="bulgaria/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u10" name="Machine Gun Team" type="Infantry" quality="Veteran" points="65" slot="MachineGun" entry="bulgaria/machine-gun-team">
+      <Model name="Gunner" weapon="MMG" />
+      <Model name="Loader" weapon="None" count="2" />
+    </Unit>
+    <Unit id="u11" name="Mortar Team" type="Infantry" quality="Veteran" points="64" slot="Mortar" entry="bulgaria/mortar-team" options="replace-with-medium-mortar, spotter" spotter="true">
+      <Model name="Gunner" weapon="MediumMortar" />
+      <Model name="Loader" weapon="None" />
+      <Model name="Man" weapon="None" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Artillery" name="Artillery Platoon">
+    <Unit id="u12" name="Platoon Commander 3" type="Infantry" quality="Veteran" points="52" slot="Commander" entry="bulgaria/platoon-commander" options="extra-men" rules="PlatoonCommander">
+      <Model name="Officer" weapon="Rifle" leader="true" />
+      <Model name="Man" weapon="Rifle" />
+    </Unit>
+    <Unit id="u13" name="Anti-Tank Gun" type="Artillery" quality="Veteran" points="65" slot="Artillery" entry="bulgaria/anti-tank-gun" rules="GunShield">
+      <Model name="Crew" weapon="None" count="3" />
+      <Weapon type="LightAntiTankGun" mount="Hull" />
+    </Unit>
+  </Platoon>
+  <Platoon type="Armoured" name="Armoured Platoon">
+    <Unit id="u14" name="Somua S35" type="Vehicle" quality="Veteran" points="166" slot="Vehicle" entry="bulgaria/somua-s35" options="platoon-command-vehicle" rules="ReinforcedFrontArmour, CommandVehicle" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+      <Weapon type="LightAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+    <Unit id="u15" name="Renault R35" type="Vehicle" quality="Veteran" points="126" slot="Vehicle" entry="bulgaria/renault-r35" rules="OneManTurret, Slow, ArmouredAllRound" damageValue="8" drive="Tracked" length="4.8" width="2.3">
+      <Weapon type="LowVelocityAntiTankGun" mount="Turret" />
+      <Weapon type="MMG" mount="Coaxial" />
+    </Unit>
+  </Platoon>
+</Army>

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(PhoneNet)-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BoltAction.Android</RootNamespace>
+    <AssemblyName>BoltAction.Android</AssemblyName>
+    <ApplicationId>game.boltaction.phone</ApplicationId>
+    <ApplicationTitle>Bolt Action</ApplicationTitle>
+    <!-- The second number has to go up with every version that is given to somebody -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>android-arm64;android-arm;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Nothing is left out or compiled beforehand: that needs packages which do not come with Visual Studio -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <_RequiresILLinkPack>false</_RequiresILLinkPack>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <DebugSymbols>false</DebugSymbols>
+    <!-- Every build is signed with the same key, so that a new version can take the place of the old one -->
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(MSBuildThisFileDirectory)phone.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>phone</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>android</AndroidSigningKeyPass>
+    <AndroidSigningStorePass>android</AndroidSigningStorePass>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Game\Game.csproj" />
+    <AndroidAsset Include="..\Game\Web\*.*" Link="Assets\web\%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\..\BoltAction.App\Splash\scene.jpg" Link="Assets\web\scene.jpg" />
+  </ItemGroup>
+
+</Project>
