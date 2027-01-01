@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 
 function Invoke-Git { & git @args; if ($LASTEXITCODE) { throw "git $($args[0]) failed" } }
 
-if (-not $Address) { $Address = (& git -C $PSScriptRoot remote get-url origin) -replace '(\.git)?$', '.wiki.git' }
+if (-not $Address) { $Address = ((& git -C $PSScriptRoot remote get-url origin) -replace '\.git$') + '.wiki.git' }
 $copy = Join-Path ([IO.Path]::GetTempPath()) "bolt-action-wiki-$PID"
 try {
     & git clone --quiet $Address $copy
