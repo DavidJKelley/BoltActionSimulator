@@ -38,6 +38,7 @@ public sealed class HelpWindow : Window
         _ => "start"
     };
 
+    /// <summary>Shows the help at a topic. A window that is open already is used again.</summary>
     public static HelpWindow Open(Window owner, string? topic = null)
     {
         topic ??= TopicOf(owner);
@@ -57,6 +58,7 @@ public sealed class HelpWindow : Window
         return _open;
     }
 
+    /// <summary>Builds the window.</summary>
     public HelpWindow()
     {
         (Title, Width, Height, MinWidth, MinHeight, ShowInTaskbar, WindowStartupLocation) = ("Help", 940, 720, 620, 400, false, WindowStartupLocation.CenterOwner);
@@ -130,6 +132,7 @@ public sealed class HelpWindow : Window
         Go(id);
     }
 
+    /// <summary>Turns to a page.</summary>
     public void Go(string id)
     {
         var page = HelpBook.Find(id);
@@ -159,6 +162,7 @@ public sealed class HelpWindow : Window
         _scroll.ScrollToTop();
     }
 
+    /// <summary>Writes a line with its bold words and links.</summary>
     private void Write(InlineCollection to, string text)
     {
         var at = 0;

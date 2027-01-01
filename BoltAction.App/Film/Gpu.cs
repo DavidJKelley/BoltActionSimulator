@@ -12,7 +12,9 @@ public struct Vertex { public Vector3 At, Normal; public uint Colour; }
 [StructLayout(LayoutKind.Sequential)]
 public struct Instance
 {
+    /// <summary>The first three rows of the transformation, and the colour with its glow.</summary>
     public Vector4 X, Y, Z, Tint;
+    /// <summary>A copy of a model at a place, in a colour.</summary>
     public Instance(in Matrix4x4 m, Vector3 tint, float glow = 0) =>
         (X, Y, Z, Tint) = (new(m.M11, m.M21, m.M31, m.M41), new(m.M12, m.M22, m.M32, m.M42), new(m.M13, m.M23, m.M33, m.M43), new(tint, glow));
 }
@@ -27,10 +29,15 @@ public sealed record Mesh(int FirstIndex, int Count, int FirstVertex);
 /// <summary>What the camera sees and how the light falls.</summary>
 public sealed class View
 {
+    /// <summary>Where the camera is, and what it looks at.</summary>
     public Vector3 Eye, Look;
+    /// <summary>The angle the camera sees, in radians from top to bottom.</summary>
     public float FieldOfView = 0.7f;
+    /// <summary>The direction to the sun, and the colours of its light, the sky and the ground.</summary>
     public Vector3 Sun = Vector3.Normalize(new(0.55f, 0.8f, 0.45f)), SunColour = new(1.05f, 0.98f, 0.86f), SkyLight = new(0.50f, 0.55f, 0.64f), GroundLight = new(0.30f, 0.27f, 0.22f), Fog = new(0.6f, 0.66f, 0.72f), Zenith = new(0.3f, 0.42f, 0.6f);
+    /// <summary>The size of the table, and the distances over which mist hides the land.</summary>
     public float TableWidth, TableHeight, FogFrom = 70, FogTo = 230;
+    /// <summary>From the table to the screen.</summary>
     public Matrix4x4 Matrix(float aspect) => Matrix4x4.CreateLookAt(Eye, Look, Vector3.UnitY) * Matrix4x4.CreatePerspectiveFieldOfView(FieldOfView, aspect, 0.5f, 700);
 }
 
@@ -101,6 +108,7 @@ public sealed unsafe class Gpu : IDisposable
         }
         """;
 
+    /// <summary>What the shaders need to know, laid out as they expect it.</summary>
     [StructLayout(LayoutKind.Sequential)]
     private struct Constants { public Matrix4x4 View, Light; public Vector4 Sun, SunColour, SkyLight, GroundLight, Fog, Zenith, Eye, Table, Right, Up; }
     [StructLayout(LayoutKind.Sequential)] private struct TextureDesc { public int Width, Height, Mips, Layers, Format, Samples, Quality, Usage, Bind, Cpu, Misc; }
@@ -133,6 +141,7 @@ public sealed unsafe class Gpu : IDisposable
     private static void Release(ref nint o) { if (o != 0) ((delegate* unmanaged<nint, uint>)Method(o, 2))(o); o = 0; }
     private nint Own(nint o) { _owned.Add(o); return o; }
 
+    /// <summary>Opens the graphics card, or Windows' own software for it when there is none.</summary>
     public Gpu()
     {
         const int bgraSupport = 0x20;
@@ -256,13 +265,16 @@ public sealed unsafe class Gpu : IDisposable
         return view;
     }
 
+    /// <summary>The pictures of smoke, fire and flashes.</summary>
     public void SetPuffs(int size, byte[][] pictures) { Release(ref _puffs); _puffs = Picture(size, size, pictures); }
+    /// <summary>The pictures of the table and of the land around it.</summary>
     public void SetGround(int width, int height, byte[] table, int beyondWidth, int beyondHeight, byte[] beyond)
     {
         Release(ref _ground); Release(ref _beyond);
         (_ground, _beyond) = (Picture(width, height, table), Picture(beyondWidth, beyondHeight, beyond));
     }
 
+    /// <summary>The corners and triangles of every model.</summary>
     public void SetModels(Vertex[] vertices, int[] indices)
     {
         Release(ref _vertices); Release(ref _indices);
@@ -270,6 +282,7 @@ public sealed unsafe class Gpu : IDisposable
         fixed (int* i = indices) _indices = Buffer(i, indices.Length * 4, 2, false);
     }
 
+    /// <summary>Makes the pictures that are drawn into, in a new size.</summary>
     private void Resize(int width, int height)
     {
         if (width == _width && height == _height) return;
@@ -410,6 +423,7 @@ public sealed unsafe class Gpu : IDisposable
         ((delegate* unmanaged<nint, nint, int, void>)Method(c, 15))(c, _read, 0);
     }
 
+    /// <summary>Gives everything back.</summary>
     public void Dispose()
     {
         foreach (var o in new[] { _vertices, _indices, _instances, _sprites, _ground, _beyond, _puffs, _colourTarget, _colour, _depthTarget, _depth, _flat, _read }.Concat(_owned)) { var r = o; Release(ref r); }

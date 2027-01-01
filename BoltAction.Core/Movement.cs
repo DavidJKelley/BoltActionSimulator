@@ -15,19 +15,27 @@ public sealed class MoveOptions
     private readonly List<Unit> _enemies;
     private readonly Dictionary<(int X, int Y), (double Cost, (int X, int Y)? From, int Start)> _field = [];
 
+    /// <summary>The unit that moves.</summary>
     public Unit Unit { get; }
+    /// <summary>Advance or Run.</summary>
     public Order Order { get; }
     /// <summary>Grid points, an inch apart, that the unit can reach.</summary>
     public IReadOnlyList<Vec2> Destinations { get; }
+    /// <summary>The empty buildings it can enter.</summary>
     public IReadOnlyList<Terrain> Buildings { get; private set; } = [];
+    /// <summary>The vehicles it can board, or that can tow it.</summary>
     public IReadOnlyList<Unit> Transports { get; private set; } = [];
+    /// <summary>The enemies it can assault.</summary>
     public IReadOnlyList<AssaultOption> Assaults { get; private set; } = [];
+    /// <summary>How far it can go, in inches, off the road.</summary>
     public double Range => _range;
     /// <summary>The unit comes on from its table edge rather than from where it stands.</summary>
     public bool Entering => _entering;
 
+    /// <summary>An enemy that can be assaulted, and the way to it. Crossing an obstacle or rough ground lets the defender strike first.</summary>
     public sealed record AssaultOption(Unit Target, double Distance, bool CrossesObstacle, MovePlan Approach);
 
+    /// <summary>Works out where the unit can go. This is the most expensive thing the engine does, so it is made once for each order.</summary>
     internal MoveOptions(Game game, Unit unit, Order order, Unit? assaulting = null)
     {
         (_game, Unit, Order) = (game, unit, order);
@@ -57,6 +65,7 @@ public sealed class MoveOptions
         if (assaulting is null) FindSpecialMoves();
     }
 
+    /// <summary>Points just outside a shape, where men get out of a building or a vehicle.</summary>
     private List<Vec2> Around(IReadOnlyList<Vec2> shape, double gap)
     {
         var centre = Geo.Centroid(shape);
@@ -108,11 +117,13 @@ public sealed class MoveOptions
 
     // ---- Men: shortest routes over a one-inch grid
 
+    /// <summary>The steps from one grid point to others nearby. There are 16 directions, so that ways come out nearly straight.</summary>
     private static readonly (int X, int Y, double D)[] Steps = (
         from x in Enumerable.Range(-2, 5) from y in Enumerable.Range(-2, 5)
         where (x != 0 || y != 0) && Math.Abs(x) + Math.Abs(y) <= 3 && !(x % 2 == 0 && y % 2 == 0)
         select (x, y, Math.Sqrt(x * x + y * y))).ToArray();
 
+    /// <summary>Finds the shortest way to every point within reach, from the nearest outwards (Dijkstra's algorithm).</summary>
     private void Flood()
     {
         var queue = new PriorityQueue<(int, int), double>();
@@ -141,6 +152,7 @@ public sealed class MoveOptions
         }
     }
 
+    /// <summary>Notes a way to a grid point if it is shorter than the one known so far.</summary>
     private void Offer((int X, int Y) key, double cost, (int, int)? from, int start, Vec2 a, Vec2 b, PriorityQueue<(int, int), double> queue)
     {
         if (b.X < 0.5 || b.Y < 0.5 || b.X > _game.Field.Width - 0.5 || b.Y > _game.Field.Height - 0.5) return;
@@ -183,6 +195,7 @@ public sealed class MoveOptions
     /// <summary>Two wheels go twice as fast along a road.</summary>
     private bool Rides => _run && (Unit.OnBicycles || Unit.OnMotorcycles);
 
+    /// <summary>The points that riders reach only because they stay on a road.</summary>
     private IEnumerable<Vec2> AlongTheRoad()
     {
         if (!Rides || _starts.Count != 1 || !AllOnRoad(_starts[0], _starts[0])) yield break;
@@ -194,6 +207,7 @@ public sealed class MoveOptions
             }
     }
 
+    /// <summary>Whether the unit can go straight from a to b.</summary>
     private bool Clear(Vec2 a, Vec2 b)
     {
         var steps = Math.Max(1, (int)Math.Ceiling(a.DistanceTo(b)));
@@ -204,8 +218,10 @@ public sealed class MoveOptions
 
     // ---- Vehicles: one straight leg with pivots before and after it
 
+    /// <summary>How often a vehicle may turn during its move.</summary>
     private int Pivots => Math.Max(0, (_run && !Unit.Has(Rules.TurnOnTheSpot) ? 1 : 2) - Unit.SteeringHits);
 
+    /// <summary>Points all round a vehicle that it can reach.</summary>
     private List<Vec2> VehicleDestinations()
     {
         var list = new List<Vec2>();
@@ -218,6 +234,7 @@ public sealed class MoveOptions
         return list;
     }
 
+    /// <summary>A vehicle's move to a point, forwards or in reverse, if it has enough pivots and range for it.</summary>
     private MovePlan? Leg(Vec2 to, double? facing)
     {
         var leg = to - Unit.Position;
@@ -249,6 +266,7 @@ public sealed class MoveOptions
         return from + Math.Clamp(d, -pivots * Math.PI / 2, pivots * Math.PI / 2);
     }
 
+    /// <summary>Whether a line stays on a road.</summary>
     private bool AllOnRoad(Vec2 a, Vec2 b)
     {
         var roads = _near.Where(t => t.Ground == Ground.Road).ToList();
@@ -258,6 +276,7 @@ public sealed class MoveOptions
         return true;
     }
 
+    /// <summary>Whether there is room for the vehicle's width along a line.</summary>
     private bool WideClear(Vec2 a, Vec2 b)
     {
         var side = Vec2.FromAngle((b - a).Angle + Math.PI / 2, Unit.HullWidth * 0.4);
@@ -282,6 +301,7 @@ public sealed class MoveOptions
     private void FindTransports() => Transports = _game.UnitsOf(Unit.Side).Where(t => t.OnTable && t.Order is not (Order.Advance or Order.Run) && !t.MovedThisTurn && t.RoomFor(Unit) &&
         (Unit.Type == UnitType.Artillery && _range <= 0 ? Unit.DistanceTo(t) <= 2 : ReachShape(t.Hull))).ToList();
 
+    /// <summary>Finds what the unit can enter, board or assault, and whether it can leave the table.</summary>
     private void FindSpecialMoves()
     {
         if (Unit.Type == UnitType.Infantry && !Unit.OnHorses && !Unit.OnMotorcycles)
@@ -305,6 +325,7 @@ public sealed class MoveOptions
         Assaults = list;
     }
 
+    /// <summary>Whether the unit can get next to a shape.</summary>
     private bool ReachShape(IReadOnlyList<Vec2> shape) =>
         _starts.Any(s => Geo.Distance(shape, s) <= Math.Min(_range, 1 + Unit.Radius)) ||
         _field.Keys.Any(k => Geo.Distance(shape, new Vec2(k.X, k.Y)) <= 1.2);

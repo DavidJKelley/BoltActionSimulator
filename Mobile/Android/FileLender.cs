@@ -12,6 +12,7 @@ public sealed class FileLender : ContentProvider
 {
     private static readonly Dictionary<string, string> Lent = [];
 
+    /// <summary>The address under which another app can read a file.</summary>
     internal static string Lend(string path)
     {
         var name = Path.GetFileName(path);
@@ -19,6 +20,7 @@ public sealed class FileLender : ContentProvider
         return name;
     }
 
+    /// <summary>The type of a file by its ending.</summary>
     internal static string TypeOf(string path) => Path.GetExtension(path).ToLowerInvariant() switch { ".pdf" => "application/pdf", ".xml" => "text/xml", _ => "application/octet-stream" };
 
     private static string? Find(Uri? uri) { lock (Lent) return uri?.LastPathSegment is { } name && Lent.TryGetValue(name, out var path) && File.Exists(path) ? path : null; }

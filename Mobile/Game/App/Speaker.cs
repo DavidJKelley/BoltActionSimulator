@@ -12,8 +12,10 @@ public static class Speaker
     /// <summary>Works the sounds out while the game loads.</summary>
     public static void Prepare() => SoundBank.Of(Effect.Dice);
 
+    /// <summary>Stops all sounds.</summary>
     public static void Stop() => Bridge.Send("[\"hush\"]");
 
+    /// <summary>Plays a sound: how loud, how far to the left or right, and after how many seconds.</summary>
     public static void Play(Effect e, double loud = 1, double side = 0, double wait = 0)
     {
         var s = AppSettings.Current;

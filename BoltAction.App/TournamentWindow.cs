@@ -30,6 +30,7 @@ public sealed class TournamentWindow : Window
     /// <summary>Seconds for a game, from the last run.</summary>
     private static double _pace = 8.0 / Math.Max(1, Environment.ProcessorCount - 1);
 
+    /// <summary>Opens with the choices of the last game.</summary>
     public TournamentWindow(GameSetup? last)
     {
         (Title, Width, Height, MinWidth, MinHeight, ShowInTaskbar, WindowStartupLocation) = ("Tournament", 1440, 880, 1080, 620, false, WindowStartupLocation.CenterOwner);
@@ -144,6 +145,7 @@ public sealed class TournamentWindow : Window
             : $"{armies} armies, {armies * (armies - 1) / 2} pairing{(armies == 2 ? "" : "s")}, {games:#,0} games. That takes about {Time(games * _pace)}.";
     }
 
+    /// <summary>Checks the choices and starts the tournament, or stops the one that is going on.</summary>
     private async Task Start()
     {
         if (_stop is not null)
@@ -159,6 +161,7 @@ public sealed class TournamentWindow : Window
         await Play(new(Ticked(_armies), Ticked(_fields), Path.Combine(App.DataFolder, "RuleSettings.xml"), (int)_games.SelectedItem, seed) { GameType = GameTypeChoice.Of(_type) });
     }
 
+    /// <summary>Plays every army against every other one and shows the ranking.</summary>
     public async Task Play(TournamentSetup setup)
     {
         using var stop = _stop = new CancellationTokenSource();
@@ -226,6 +229,7 @@ public sealed class TournamentWindow : Window
         return dialog.ShowDialog(this) == true && SaveTo(dialog.FileName);
     }
 
+    /// <summary>Saves the report as a web page.</summary>
     public bool SaveTo(string path)
     {
         if (_tournament is null) return false;

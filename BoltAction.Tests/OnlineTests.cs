@@ -128,6 +128,7 @@ public sealed class OnlineTests : IDisposable
 
     // ======================================================================== The lobby's clocks
 
+    /// <summary>A clock that the tests can set forward.</summary>
     private sealed class Clock : TimeProvider
     {
         public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);

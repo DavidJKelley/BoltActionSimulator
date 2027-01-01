@@ -12,6 +12,7 @@ public static class ReportView
     private static Style Style(string key) => (Style)Application.Current.FindResource(key);
     private static Brush B(string key) => UnitRow.Theme(key);
 
+    /// <summary>Fills a panel with a report.</summary>
     public static void Show(Panel panel, Report report)
     {
         panel.Children.Clear();
@@ -60,6 +61,7 @@ public static class ReportView
         return panel;
     }
 
+    /// <summary>A table of the report.</summary>
     private static Grid TableOf(Table t)
     {
         var g = new Grid { Margin = new(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };

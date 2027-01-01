@@ -11,6 +11,7 @@ namespace BoltAction.App;
 /// </summary>
 public sealed class SplashView : FrameworkElement
 {
+    /// <summary>The size it is drawn in.</summary>
     public const double FullWidth = 1160, FullHeight = 700;
     private const double ArtWidth = 1440, ArtHeight = 720;
     private static readonly Rect Art = new(12, 48, 1136, 568);
@@ -30,6 +31,7 @@ public sealed class SplashView : FrameworkElement
     public double Time { get; set; }
     /// <summary>What is being loaded, and how much of it is done, from 0 to 1.</summary>
     public string Status { get; set; } = "Starting";
+    /// <summary>How much has been loaded, from 0 to 1.</summary>
     public double Progress { get; set; }
     /// <summary>1 shows the picture, 0 leaves it dark.</summary>
     public double Light { get; set; } = 1;
@@ -46,6 +48,7 @@ public sealed class SplashView : FrameworkElement
 
     private static Color Hex(string s) => (Color)ColorConverter.ConvertFromString(s);
 
+    /// <summary>A picture that is built into the program.</summary>
     internal static BitmapSource Picture(string name)
     {
         using var stream = Application.GetResourceStream(new Uri($"/BoltActionGame;component/Splash/{name}", UriKind.Relative))!.Stream;
@@ -57,6 +60,7 @@ public sealed class SplashView : FrameworkElement
         return b;
     }
 
+    /// <summary>Makes a brush unchangeable, which draws faster.</summary>
     internal static T Frozen<T>(T brush) where T : Freezable
     {
         brush.Freeze();
@@ -197,6 +201,7 @@ public sealed class SplashView : FrameworkElement
         }
     }
 
+    /// <summary>Bursts of tracers over the field.</summary>
     private void Tracers()
     {
         for (var i = 0; i < 5; i++)
@@ -238,6 +243,7 @@ public sealed class SplashView : FrameworkElement
         }
     }
 
+    /// <summary>Three aircraft that cross the sky.</summary>
     private void Planes()
     {
         var x = 660 + Time * 62;
@@ -257,6 +263,7 @@ public sealed class SplashView : FrameworkElement
         }
     }
 
+    /// <summary>The tank's shot: the flash and the smoke that rolls out of the muzzle.</summary>
     private void Muzzleblast(double shot, double flash)
     {
         var (x, y) = (Muzzle.X, Muzzle.Y);
@@ -354,6 +361,7 @@ public sealed class SplashView : FrameworkElement
 
     private void Pill(Color c, double x, double y, double w, double h, double r) => _dc.DrawRoundedRectangle(Solid(c), null, new(x, y, w, h), r, r);
 
+    /// <summary>The panel with the title, with one round corner.</summary>
     private void Tab(Color c, double x, double y, double w, double h, double r)
     {
         var g = new StreamGeometry();

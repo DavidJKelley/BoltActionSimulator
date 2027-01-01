@@ -7,8 +7,10 @@ namespace BoltAction.App;
 /// <summary>What flies, burns and explodes over the table. Positions are in inches, times in seconds.</summary>
 public sealed class BattleEffects
 {
+    /// <summary>The things that can be seen on the table for a moment.</summary>
     private enum Kind { Tracers, Shell, Mortar, Hit, Blast, Clash, Ring, Dust }
 
+    /// <summary>One of them, with its place and its time.</summary>
     private sealed record Effect(Kind Kind, Vec2 From, Vec2 To, double Start, double Length, double Size, Brush? Brush, int Seed);
 
     private static readonly ImageSource Smoke = SplashView.Picture("smoke.png"), Soot = SplashView.Picture("soot.png"), Dust = SplashView.Picture("dust.png"), Fire = SplashView.Picture("fire.png");
@@ -19,8 +21,11 @@ public sealed class BattleEffects
     private readonly List<Effect> _all = [];
     private int _seed;
 
+    /// <summary>Something is still to be seen.</summary>
     public bool Any => _all.Count > 0;
+    /// <summary>Takes everything away.</summary>
     public void Clear() => _all.Clear();
+    /// <summary>Drops what is over.</summary>
     public void Forget(double now) => _all.RemoveAll(e => now > e.Start + e.Length);
 
     private static Pen Line(double width)
@@ -55,10 +60,15 @@ public sealed class BattleEffects
         else Add(Kind.Tracers, from, to, now, 0.75 * pace, Math.Min(12, 3 + by.Strength));
     }
 
+    /// <summary>Hits on a unit.</summary>
     public void Struck(Vec2 at, double now) => Add(Kind.Hit, at, at, now, 0.45, 1.5);
+    /// <summary>Two units in close quarters.</summary>
     public void Fight(Vec2 a, Vec2 b, double now) => Add(Kind.Clash, a, b, now, 0.8, 1);
+    /// <summary>The ring around a unit that got an order.</summary>
     public void Ordered(Vec2 at, double radius, Brush brush, double now) => Add(Kind.Ring, at, at, now, 0.7, radius, brush);
+    /// <summary>Dust behind a unit that moves.</summary>
     public void Raise(Vec2 at, double now) => Add(Kind.Dust, at, at, now, 1, 1.6);
+    /// <summary>The end of a unit: a blast for a vehicle or a gun, dust for men.</summary>
     public void Destroyed(Unit u, Vec2 at, double now)
     {
         if (u.IsVehicle || u.Type == UnitType.Artillery) Add(Kind.Blast, at, at, now, 2.2, 3);
@@ -85,6 +95,7 @@ public sealed class BattleEffects
         Puff(dc, Fire, place(at), (1.5 + 0.25 * Math.Sin(time * 11)) * scale, 0.7);
     }
 
+    /// <summary>Draws everything as it looks now.</summary>
     public void Draw(DrawingContext dc, double now, Func<Vec2, Point> place, double scale)
     {
         foreach (var e in _all)

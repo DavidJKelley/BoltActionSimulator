@@ -4,10 +4,13 @@ using Microsoft.AspNetCore.HttpOverrides;
 
 namespace BoltAction.Api;
 
+/// <summary>The web API for play over the internet. Everything it does is in Lobby; this only maps the addresses.</summary>
 public static class Program
 {
+    /// <summary>Starts the server.</summary>
     public static void Main(string[] args) => Build(args).Run();
 
+    /// <summary>Makes the server with its addresses. The tests call this with a clock of their own.</summary>
     public static WebApplication Build(string[] args, TimeProvider? time = null)
     {
         var builder = WebApplication.CreateBuilder(args);

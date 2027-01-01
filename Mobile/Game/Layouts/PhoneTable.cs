@@ -19,11 +19,15 @@ public sealed class PhoneTable : TableView
     public event Action? Started;
     /// <summary>What waits for the player's yes changed, or the picture did.</summary>
     public event Action? Shown;
+    /// <summary>A tap that is meant for the game, not one that only moved the view.</summary>
     public new event Action<Vec2, double?>? Clicked;
 
+    /// <summary>An empty table.</summary>
     public PhoneTable() => base.Clicked += (p, facing) => { if (!_drop) Clicked?.Invoke(p, facing); };
 
+    /// <summary>The battlefield that is shown.</summary>
     public new Battlefield? Field { get => base.Field; set { base.Field = value; Started?.Invoke(); } }
+    /// <summary>The question that is open.</summary>
     public new Prompt? Prompt
     {
         get => base.Prompt;
@@ -127,6 +131,7 @@ public sealed class PhoneTable : TableView
         Moved(p);
     }
 
+    /// <summary>Aims at the target nearest to a tap, or fires at it on the second tap; otherwise selects the unit nearest to it.</summary>
     private void Point(Vec2 p)
     {
         if (Prompt?.Kind == PromptKind.Target)

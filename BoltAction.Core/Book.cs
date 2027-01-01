@@ -9,7 +9,9 @@ public sealed record BookForce(string Name, string[] Rules);
 /// <summary>An option of a unit: what it costs and what it changes.</summary>
 public sealed class BookOption
 {
+    /// <summary>Names the option within its unit, in army files too.</summary>
     public required string Id { get; init; }
+    /// <summary>The option as the army builder shows it.</summary>
     public required string Text { get; init; }
     /// <summary>The cost for each quality; a cost that is the same for all is repeated.</summary>
     public required int[] Costs { get; init; }
@@ -21,31 +23,46 @@ public sealed class BookOption
     public string? Group { get; init; }
     /// <summary>Texts of options, one of which must be taken first.</summary>
     public string[] Needs { get; init; } = [];
+    /// <summary>The qualities it is offered to: inexperienced, regular, veteran.</summary>
     public bool[] For { get; init; } = [true, true, true];
+    /// <summary>What it changes about the unit, as elements that Build carries out.</summary>
     public required XElement[] Effects { get; init; }
 }
 
 /// <summary>A unit in an army book.</summary>
 public sealed class BookEntry
 {
+    /// <summary>The nation of the book it is in.</summary>
     public required string Book { get; init; }
+    /// <summary>Names the unit within its book.</summary>
     public required string Id { get; init; }
+    /// <summary>The unit's name.</summary>
     public required string Name { get; init; }
+    /// <summary>The place in a platoon that it fills. Selector knows them.</summary>
     public required string Slot { get; init; }
+    /// <summary>Infantry, artillery or vehicle.</summary>
     public UnitType Type { get; init; }
     /// <summary>The cost for each quality; null where the unit is not available at it.</summary>
     public required int?[] Costs { get; init; }
+    /// <summary>When in the war it was in use, if the book says so.</summary>
     public string? Period { get; init; }
     /// <summary>The army lists that may use it; empty for all of the nation's.</summary>
     public string[] Forces { get; init; } = [];
+    /// <summary>What can be bought for it.</summary>
     public required IReadOnlyList<BookOption> Options { get; init; }
+    /// <summary>Remarks for the player that the game does not apply by itself.</summary>
     public string[] Notes { get; init; } = [];
+    /// <summary>The entry as it is in the file.</summary>
     public required XElement Source { get; init; }
 
+    /// <summary>The entry's name across all books, such as "germany/tiger-i".</summary>
     public string Key => $"{Book}/{Id}";
+    /// <summary>The quality a new unit gets: Regular where there is a choice.</summary>
     public Quality DefaultQuality => Costs[1] is not null ? Quality.Regular : Costs[2] is not null ? Quality.Veteran : Quality.Inexperienced;
+    /// <summary>The lowest cost of the unit without options.</summary>
     public int Cheapest => Costs.Where(c => c is not null).Min()!.Value;
 
+    /// <summary>A soldier while the options are being worked out.</summary>
     private sealed class Man { public required string Name; public string? Weapon, Extra; public bool Leader, Tough; }
 
     /// <summary>Makes the unit as an army file has it, with its options worked out and its points added up.</summary>
@@ -230,12 +247,18 @@ public sealed class BookEntry
 /// <summary>An army book: a nation's army lists and units, read from Data\Books.</summary>
 public sealed class Book
 {
+    /// <summary>The nation's short name, which is the first part of every key.</summary>
     public required string Nation { get; init; }
+    /// <summary>The name the army builder shows.</summary>
     public required string Title { get; init; }
+    /// <summary>The nation's army lists.</summary>
     public required IReadOnlyList<BookForce> Forces { get; init; }
+    /// <summary>All units of the book.</summary>
     public required IReadOnlyList<BookEntry> Entries { get; init; }
 
+    /// <summary>The units that an army list may use; all of them for null.</summary>
     public IEnumerable<BookEntry> For(string? force) => Entries.Where(e => force is null || e.Forces.Length == 0 || e.Forces.Contains(force, StringComparer.OrdinalIgnoreCase));
+    /// <summary>The unit with this id, or null.</summary>
     public BookEntry? Find(string id) => Entries.FirstOrDefault(e => e.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>All books in a folder, by nation. The folder may be missing: armies can be played without the books.</summary>
@@ -272,12 +295,14 @@ public sealed class Book
         return said;
     }
 
+    /// <summary>Reads a book. A mistake in it is reported with the file's name and the line.</summary>
     public static Book Load(string path)
     {
         try { return Read(Xml.Load(path, "Book")); }
         catch (XmlMistakeException ex) { throw new InvalidDataException($"{Path.GetFileName(path)}: {ex.Message}", ex); }
     }
 
+    /// <summary>Makes a book from its XML.</summary>
     public static Book Read(XElement root)
     {
         var nation = root.Required("nation");
@@ -291,6 +316,7 @@ public sealed class Book
 
     private static readonly string[] Qualities = ["inexperienced", "regular", "veteran"];
 
+    /// <summary>One unit of the book with its options.</summary>
     private static BookEntry ReadEntry(XElement e, string nation) => new()
     {
         Book = nation, Id = e.Required("id"), Name = e.Required("name"), Slot = e.Required("slot"), Type = e.Choice<UnitType>("type"),

@@ -15,7 +15,9 @@ namespace BoltAction.Mobile
         void Post(string json);
         /// <summary>Offers a file to other apps, or to be kept.</summary>
         void Share(string path);
+        /// <summary>Opens a link in the browser.</summary>
         void OpenLink(string address);
+        /// <summary>Copies a text.</summary>
         void Copy(string text);
         /// <summary>Keeps the screen on while there is something to watch.</summary>
         void KeepAwake(bool on);
@@ -29,6 +31,7 @@ namespace BoltAction.Mobile
         private static readonly List<string> Out = [];
         private static IPhone? _phone;
 
+        /// <summary>The phone the game runs on.</summary>
         public static IPhone Phone => _phone ?? throw new InvalidOperationException("The game has not started.");
         /// <summary>Points of the screen for each point of the page.</summary>
         internal static double Dpi { get; private set; } = 2;
@@ -44,8 +47,10 @@ namespace BoltAction.Mobile
             App.App.Prepare(folder);
         }
 
+        /// <summary>Puts a message in the queue. It leaves with the next Flush.</summary>
         internal static void Send(string message) { lock (Out) Out.Add(message); }
 
+        /// <summary>Sends everything in the queue at once.</summary>
         internal static void Flush()
         {
             string all;
@@ -95,9 +100,12 @@ namespace BoltAction.Mobile
         private static string _stack = "";
         /// <summary>The page that has been given the windows. What belongs to them can only be sent after that.</summary>
         internal static int Epoch => _epoch;
+        /// <summary>Something in the tree of controls changed.</summary>
         internal static bool Dirty { get; set; }
+        /// <summary>What has to be drawn again.</summary>
         internal static readonly HashSet<FrameworkElement> Invalid = [];
 
+        /// <summary>Sends the page what changed since the last time: windows, controls and drawings.</summary>
         internal static void Flush(bool again = false)
         {
             if (_epoch != Bridge.Epoch)
@@ -130,6 +138,7 @@ namespace BoltAction.Mobile
             Bridge.Flush();
         }
 
+        /// <summary>Walks through the tree and sends each control that is new or changed.</summary>
         private static void Visit(UIElement e)
         {
             var fresh = Known.TryAdd(e.Id, e);
@@ -148,6 +157,7 @@ namespace BoltAction.Mobile
             e.SendRows(fresh);
         }
 
+        /// <summary>What the player did on the page, passed on to the control it belongs to.</summary>
         internal static void Handle(JsonElement m)
         {
             switch (m.GetProperty("k").GetString())
@@ -186,6 +196,7 @@ namespace BoltAction.Mobile
 
 namespace System.Windows.Threading
 {
+    /// <summary>Without a meaning here: everything runs in the order it came.</summary>
     public enum DispatcherPriority { Background, Normal }
 
     /// <summary>The thread the game and its windows run on. Dialogs run a loop inside the loop, as in Windows.</summary>
@@ -194,6 +205,7 @@ namespace System.Windows.Threading
         internal static Dispatcher? Main { get; private set; }
         private readonly BlockingCollection<Action> _work = new(new ConcurrentQueue<Action>());
 
+        /// <summary>Brings what follows an await back to the game's thread.</summary>
         private sealed class Context(Dispatcher d) : SynchronizationContext
         {
             public override void Post(SendOrPostCallback act, object? state) => d.Post(() => act(state));
@@ -212,6 +224,7 @@ namespace System.Windows.Threading
 
         internal void Post(Action act) => _work.Add(act);
 
+        /// <summary>Works through what is waiting on the game's thread, and tells the page after every step.</summary>
         internal void Run(Func<bool> goOn)
         {
             var flushed = Stopwatch.StartNew();
@@ -260,6 +273,7 @@ namespace System.Windows.Threading
         }
     }
 
+    /// <summary>Calls a function again and again.</summary>
     public sealed class DispatcherTimer
     {
         private Timer? _timer;

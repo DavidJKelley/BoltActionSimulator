@@ -17,6 +17,7 @@ namespace BoltAction.Installer;
 /// </summary>
 public static class Program
 {
+    /// <summary>Opens the window to install or remove the game, or does either without one when told so on the command line.</summary>
     [STAThread]
     public static int Main(string[] args)
     {
@@ -74,12 +75,18 @@ public static class Program
 /// <summary>The look that both windows share: the battle on top, and the dark hull of the game below it.</summary>
 public abstract class PlainWindow : Window
 {
+    /// <summary>A brush from a colour code.</summary>
     protected static Brush C(string hex) => (Brush)new BrushConverter().ConvertFromString(hex);
+    /// <summary>The middle of the window.</summary>
     protected readonly StackPanel Body = new() { Margin = new(28, 20, 28, 0) };
+    /// <summary>The row of buttons below it.</summary>
     protected readonly StackPanel Buttons = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new(28, 0, 28, 22) };
+    /// <summary>What the program says about its progress.</summary>
     protected readonly TextBlock Said = new() { TextWrapping = TextWrapping.Wrap, FontSize = 13.5, LineHeight = 20, Foreground = C("#A9B4C6") };
+    /// <summary>Files are being copied or removed, so the window must stay open.</summary>
     protected bool Working;
 
+    /// <summary>Builds the empty window.</summary>
     protected PlainWindow(string title)
     {
         (Title, Width, Height, ResizeMode, WindowStartupLocation) = (Package.Name, 640, 500, ResizeMode.CanMinimize, WindowStartupLocation.CenterScreen);
@@ -103,6 +110,7 @@ public abstract class PlainWindow : Window
         Closing += (_, e) => e.Cancel = Working;
     }
 
+    /// <summary>Adds a button to the row at the bottom.</summary>
     protected Button Add(string text, bool main, Action act)
     {
         var b = Make(text, main, act);
@@ -110,6 +118,7 @@ public abstract class PlainWindow : Window
         return b;
     }
 
+    /// <summary>Makes a button; the main one stands out.</summary>
     protected static Button Make(string text, bool main, Action act)
     {
         var b = new Button { Content = text, MinWidth = 96, Padding = new(18, 7, 18, 7), Margin = new(10, 0, 0, 0), IsDefault = main, FontWeight = FontWeights.SemiBold,
@@ -130,6 +139,7 @@ public abstract class PlainWindow : Window
         return b;
     }
 
+    /// <summary>Adds a box to tick.</summary>
     protected CheckBox Tick(string text, bool on)
     {
         var box = new CheckBox { Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, IsChecked = on, Foreground = Foreground, Margin = new(0, 14, 0, 0) };
@@ -137,9 +147,11 @@ public abstract class PlainWindow : Window
         return box;
     }
 
+    /// <summary>Starts a program or opens a folder.</summary>
     protected static void Open(string path) => Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, WorkingDirectory = Directory.Exists(path) ? path : Path.GetDirectoryName(path) })?.Dispose();
 }
 
+/// <summary>Installs the game: the folder, the shortcuts, and a button to start it afterwards.</summary>
 public sealed class SetupWindow : PlainWindow
 {
     private readonly TextBox _folder = new() { Padding = new(8, 6, 8, 6), Background = C("#151B26"), Foreground = C("#E6ECF5"), BorderBrush = C("#3A475E"), CaretBrush = C("#E6ECF5") };
@@ -148,6 +160,7 @@ public sealed class SetupWindow : PlainWindow
     private readonly DockPanel _row = new() { Margin = new(0, 14, 0, 0) };
     private readonly Button _go, _cancel;
 
+    /// <summary>Builds the window.</summary>
     public SetupWindow(string? folder) : base(Package.Name)
     {
         var update = Package.InstalledFolder is not null;
@@ -172,6 +185,7 @@ public sealed class SetupWindow : PlainWindow
         _go = Add(update ? "Update" : "Install", true, Go);
     }
 
+    /// <summary>Installs the game and shows how far it is.</summary>
     private async void Go()
     {
         string folder;
@@ -200,8 +214,10 @@ public sealed class SetupWindow : PlainWindow
     }
 }
 
+/// <summary>Removes the game, and asks whether to keep the player's files.</summary>
 public sealed class RemoveWindow : PlainWindow
 {
+    /// <summary>Builds the window.</summary>
     public RemoveWindow(string folder) : base("Remove the game")
     {
         var own = Package.IsInstalled(folder) ? Package.OwnFiles(folder).Count : 0;

@@ -17,6 +17,7 @@ public sealed class FilmWindow : Window
     /// <summary>The picture, with the names and scores over it.</summary>
     private sealed class Screen : FrameworkElement
     {
+        /// <summary>The window whose film is drawn here.</summary>
         public FilmWindow? Owner;
         internal override string PageKind => "film";
         internal override bool Draws => true;
@@ -48,6 +49,7 @@ public sealed class FilmWindow : Window
 
     private Camera View => _camera.SelectedIndex == 1 ? Camera.Table : Camera.Action;
 
+    /// <summary>Builds the screen.</summary>
     private FilmWindow()
     {
         Title = "The battle in 3D";
@@ -96,6 +98,7 @@ public sealed class FilmWindow : Window
     private void Dirty() => _dirty = true;
     private void Note(string text) => _note.Text = text;
 
+    /// <summary>Draws the next picture of the film.</summary>
     private void Frame(object? sender, EventArgs e)
     {
         var now = _clock.Elapsed.TotalSeconds;

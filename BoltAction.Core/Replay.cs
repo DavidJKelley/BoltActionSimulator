@@ -3,7 +3,9 @@ namespace BoltAction.Core;
 /// <summary>A unit as it was at one moment.</summary>
 public sealed record UnitMoment(Place Place, Vec2 At, double Facing, Order? Order, int Pins, bool Gone, bool Destroyed, bool Mounted, Terrain? Building, (Figure Man, Vec2 At)[] Men)
 {
+    /// <summary>The unit could be seen on the table.</summary>
     public bool OnTable => Place == Place.OnTable && !Gone;
+    /// <summary>Whether nothing about the unit changed between two moments.</summary>
     public bool Same(UnitMoment o) => Place == o.Place && At == o.At && Facing == o.Facing && Order == o.Order && Pins == o.Pins && Gone == o.Gone && Destroyed == o.Destroyed && Mounted == o.Mounted &&
         Building == o.Building && Men.AsSpan().SequenceEqual(o.Men);
 }
@@ -21,7 +23,9 @@ public sealed class Replay(Game game)
 {
     private readonly List<Moment> _moments = [];
 
+    /// <summary>The game that is remembered.</summary>
     public Game Game { get; } = game;
+    /// <summary>Every moment so far, one for each event.</summary>
     public IReadOnlyList<Moment> Moments => _moments;
 
     /// <summary>The turns that were played to their end.</summary>

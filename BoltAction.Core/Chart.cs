@@ -10,9 +10,13 @@ public enum Ink { Text, Dim, Grid, Neutral, First, Second, FirstTrack, SecondTra
 /// <summary>The end of a bar that shows its value: it is rounded, and the bar grows towards it.</summary>
 public enum BarEnd { None, Right, Left, Top, Bottom }
 
+/// <summary>Something that is drawn in a chart. Charts are drawn twice, as SVG here and by WPF in ReportView.</summary>
 public abstract record Mark;
+/// <summary>A bar, with its rounded end.</summary>
 public sealed record Bar(double X, double Y, double W, double H, Ink Ink, BarEnd End = BarEnd.None) : Mark;
+/// <summary>A line through several points.</summary>
 public sealed record Stroke(IReadOnlyList<(double X, double Y)> Points, Ink Ink, double Width = 1, bool Dashed = false) : Mark;
+/// <summary>A filled circle.</summary>
 public sealed record Dot(double X, double Y, double R, Ink Ink) : Mark;
 /// <param name="Anchor">0 starts at X, 0.5 is centred on it, 1 ends there. Y is the middle of the line.</param>
 public sealed record Words(double X, double Y, string Text, double Size = 12, Ink Ink = Ink.Text, double Anchor = 0, bool Bold = false) : Mark;
@@ -22,8 +26,10 @@ public sealed record Hit(double X, double Y, double W, double H, string Tip) : M
 /// <summary>A picture of figures, laid out on a sheet that is <see cref="Width"/> wide. Drawn by the window and as SVG in the saved page.</summary>
 public sealed record Chart(string About, double Height, IReadOnlyList<Mark> Marks) : Block
 {
+    /// <summary>How wide every chart is, in units of its own; it is scaled to fit.</summary>
     public const double Width = 860;
 
+    /// <summary>Shortens a text that is too long, with an ellipsis at its end.</summary>
     public static string Ends(string s, int most) => s.Length <= most ? s : s[..(most - 1)].TrimEnd() + "…";
 
     /// <summary>A round step for an axis with about four lines.</summary>
@@ -35,6 +41,7 @@ public sealed record Chart(string About, double Height, IReadOnlyList<Mark> Mark
         return new[] { 1, 2, 2.5, 5, 10 }.First(f => f * power >= raw - 1e-9) * power;
     }
 
+    /// <summary>The chart as a picture for a web page. The colours are classes that the report's style sheet fills in.</summary>
     public string ToSvg()
     {
         static string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);

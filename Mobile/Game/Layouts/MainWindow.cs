@@ -5,6 +5,7 @@ namespace BoltAction.App;
 
 // The phone's layouts of the windows take the place of the XAML files. The names are those the code of the Windows game uses.
 
+/// <summary>The game's main screen on the phone. What it does is in the Windows version's MainWindow.xaml.cs.</summary>
 public partial class MainWindow
 {
     private readonly TextBlock TurnText = new() { Class = "big" }, DiceText = new() { Class = "small" }, ScoreText = new() { Class = "big" }, GameTypeText = new() { Class = "small" }, KillText = new() { Class = "big" }, KillUnitsText = new() { Class = "small" };

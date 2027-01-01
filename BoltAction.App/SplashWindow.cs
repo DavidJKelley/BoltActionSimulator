@@ -22,6 +22,7 @@ public sealed class SplashWindow : Window
     private bool _loaded, _skip;
     private double _leaving = double.NaN;
 
+    /// <summary>A window without a frame, as large as the screen allows.</summary>
     private SplashWindow()
     {
         Title = "Bolt Action battle simulator";
@@ -83,5 +84,6 @@ public sealed class SplashWindow : Window
         return _done.Task;
     }
 
+    /// <summary>Closes the window from any thread.</summary>
     public void End() => Dispatcher.BeginInvoke(Close);
 }

@@ -5,7 +5,9 @@ namespace BoltAction.Core;
 
 /// <summary>A piece of a report. The simulation screen and the saved file show the same pieces.</summary>
 public abstract record Block;
+/// <summary>A heading within the report.</summary>
 public sealed record Heading(string Text) : Block;
+/// <summary>A paragraph; muted for remarks.</summary>
 public sealed record Paragraph(string Text, bool Muted = false) : Block;
 /// <summary>Points to read, each with a few words that name it.</summary>
 public sealed record Bullets(IReadOnlyList<(string Lead, string Text)> Items) : Block;
@@ -16,6 +18,7 @@ public sealed record WinBar(string First, int FirstWins, int Draws, string Secon
 /// <summary>Something for those who want to know more: closed until it is asked for.</summary>
 public sealed record Details(string Title, IReadOnlyList<Block> Blocks) : Block;
 
+/// <summary>A finished report, which ReportView shows in the game and ToHtml writes to a file.</summary>
 public sealed record Report(string Title, string Subtitle, IReadOnlyList<Block> Blocks)
 {
     /// <summary>The report as a web page in one file, for any browser and for printing.</summary>

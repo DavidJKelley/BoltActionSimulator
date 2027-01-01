@@ -69,6 +69,7 @@ public partial class FilmWindow : Window
 
     private Part Shown => (Part)PartBox.SelectedItem;
 
+    /// <summary>Draws the next picture of the film.</summary>
     private void Frame(object? sender, EventArgs e)
     {
         var now = _clock.Elapsed.TotalSeconds;

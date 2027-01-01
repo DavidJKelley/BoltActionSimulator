@@ -3,6 +3,7 @@ using System.Text;
 
 namespace BoltAction.Core;
 
+/// <summary>How sure the result of a run is: it may well be luck, one army is probably better, or it certainly is.</summary>
 public enum Verdict { TooClose, Edge, Clear }
 
 /// <summary>
@@ -17,13 +18,18 @@ public sealed class Analysis
     private readonly Army[] _armies;
     private readonly IReadOnlyList<GameResult> _games;
 
+    /// <summary>The games each army won: the first army's, then the second's.</summary>
     public int[] Wins { get; }
+    /// <summary>The games that nobody won.</summary>
     public int Draws { get; }
+    /// <summary>How sure it is that the army with more wins is the better one.</summary>
     public Verdict Verdict { get; }
     /// <summary>The army with more wins; null when both have the same number.</summary>
     public int? Leader { get; }
+    /// <summary>Everything that was found, written out with its charts.</summary>
     public Report Report { get; }
 
+    /// <summary>Works everything out at once; the results are in the properties.</summary>
     public Analysis(SimulationSetup setup, Army first, Army second, IReadOnlyList<GameResult> games)
     {
         if (games.Count == 0) throw new ArgumentException("There are no games to analyse.");
@@ -70,13 +76,16 @@ public sealed class Analysis
     /// <param name="Notable">The difference in a single game that is worth naming.</param>
     private sealed record Factor(string Lead, double Notable, Func<GameResult, int, double> Value, Func<double, double, string> Text);
 
+    /// <summary>Adds up something over all units of an army in one game.</summary>
     private static double Sum(GameResult g, int army, Func<UnitRecord, double> of) => g.Units[army].Sum(u => of(u.Record));
+    /// <summary>The points of enemy units that an army destroyed in one way.</summary>
     private static double Destroyed(GameResult g, int army, LossCause how) => Sum(g, army, r => r.Destroyed.GetValueOrDefault(how));
 
     /// <summary>The value an army lost up to the end of a turn.</summary>
     private static double LostBy(GameResult g, int army, int turn) =>
         g.Units[army].Sum(u => u.Points) - g.ValueLeft[Math.Min(turn, g.ValueLeft.Count) - 1][army];
 
+    /// <summary>What can make the difference between two armies: how to measure it, the smallest gap worth a mention, and how to say it.</summary>
     private static readonly Factor[] Factors =
     [
         new("Firepower.", 50, (g, a) => Destroyed(g, a, LossCause.Shooting), (x, y) => $"Its shooting destroyed {x:0} points a game, against {y:0}."),
@@ -137,8 +146,10 @@ public sealed class Analysis
 
     // ======================================================================== Units
 
+    /// <summary>What one unit did in an average game of the run.</summary>
     private sealed record UnitSum(string Name, int Points, double Destroyed, double Pins, double Lost, double Survived, double Failed, double Hits, IReadOnlyList<GameResult> LostIn);
 
+    /// <summary>The averages of every unit of an army over all of the games.</summary>
     private List<UnitSum> Units(int army) => _games.SelectMany(g => g.Units[army].Select(u => (Game: g, Unit: u))).GroupBy(x => x.Unit.Id).Select(x =>
     {
         double Mean(Func<UnitRecord, double> of) => x.Average(u => of(u.Unit.Record));
@@ -148,8 +159,10 @@ public sealed class Analysis
             x.Where(u => u.Unit.Record.EndedBy is not null).Select(u => u.Game).ToList());
     }).ToList();
 
+    /// <summary>What a unit destroyed as a share of its own cost.</summary>
     private static string Return(UnitSum u) => u.Points > 0 ? $"{u.Destroyed / u.Points:P0}" : "";
 
+    /// <summary>The units of an army that did most for its result, as sentences for the report.</summary>
     private IEnumerable<(string, string)> UnitReasons(int army)
     {
         var n = _games.Count;
@@ -165,6 +178,7 @@ public sealed class Analysis
 
     // ======================================================================== The report
 
+    /// <summary>Puts the report together: the verdict, the reasons, the charts, the tables and the notes.</summary>
     private Report Write()
     {
         var n = _games.Count;
@@ -325,6 +339,7 @@ public sealed class Analysis
         return new(title, $"{Name(0)} against {Name(1)}, {n} game{(n == 1 ? "" : "s")}", blocks);
     }
 
+    /// <summary>Says in words how sure the result is and where it would probably settle.</summary>
     private string Sure(int n, int decided)
     {
         if (n == 1) return "One game is mostly dice. Play a run of games to see which army is stronger.";
@@ -340,6 +355,7 @@ public sealed class Analysis
         };
     }
 
+    /// <summary>Says whether the winner won on points or by destroying everything, and on which tables it did not do well.</summary>
     private string HowItEnded(int winner)
     {
         var won = _games.Where(g => g.Winner == winner).ToList();
@@ -350,6 +366,7 @@ public sealed class Analysis
         return against.Count == 0 ? text : $"{text} It did not come out ahead everywhere: {Name(1 - winner)} won more games on {string.Join(" and ", against)}.";
     }
 
+    /// <summary>What the reader should keep in mind about this run.</summary>
     private IEnumerable<(string, string)> Notes()
     {
         yield return ("The computer plays both armies", "in the same way. A list that needs a particular plan can do better, or worse, in a person's hands.");

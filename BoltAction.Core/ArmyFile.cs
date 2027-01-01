@@ -7,6 +7,7 @@ namespace BoltAction.Core;
 /// <summary>XML helpers that report the file and line of a mistake.</summary>
 internal static class Xml
 {
+    /// <summary>Loads a file and checks the name of its outermost element.</summary>
     public static XElement Load(string path, string rootName)
     {
         try
@@ -22,17 +23,21 @@ internal static class Xml
         }
     }
 
+    /// <summary>An error that names the line the element is on.</summary>
     public static XmlMistakeException Error(XElement e, string message) => new XmlMistakeException(e, message);
 
+    /// <summary>An attribute without spaces around it; null when it is missing or empty.</summary>
     public static string? Text(this XElement e, string name)
     {
         var v = e.Attribute(name)?.Value.Trim();
         return string.IsNullOrEmpty(v) ? null : v;
     }
 
+    /// <summary>An attribute that has to be there.</summary>
     public static string Required(this XElement e, string name) =>
         e.Text(name) ?? throw Error(e, $"the attribute '{name}' is missing.");
 
+    /// <summary>A number; without a fallback the attribute has to be there.</summary>
     public static double Number(this XElement e, string name, double? fallback = null)
     {
         var v = e.Text(name);
@@ -41,12 +46,14 @@ internal static class Xml
             ? d : throw Error(e, $"{name}=\"{v}\" is not a number.");
     }
 
+    /// <summary>A whole number; without a fallback the attribute has to be there.</summary>
     public static int Int(this XElement e, string name, int? fallback = null)
     {
         var d = e.Number(name, fallback);
         return d == Math.Floor(d) && Math.Abs(d) < 1e6 ? (int)d : throw Error(e, $"{name}=\"{d}\" must be a whole number.");
     }
 
+    /// <summary>An attribute that is true or false; false when it is missing.</summary>
     public static bool Flag(this XElement e, string name) => e.Text(name) switch
     {
         null => false,
@@ -54,6 +61,7 @@ internal static class Xml
         var v => throw Error(e, $"{name}=\"{v}\" must be true or false.")
     };
 
+    /// <summary>An attribute that has to be one of the names of an enum, in any case of letters.</summary>
     public static T Choice<T>(this XElement e, string name, T? fallback = null) where T : struct, Enum
     {
         var v = e.Text(name);
@@ -62,6 +70,7 @@ internal static class Xml
             ? r : throw Error(e, $"{name}=\"{v}\" must be one of {string.Join(", ", Enum.GetNames<T>())}.");
     }
 
+    /// <summary>The parts of an attribute that holds several words, separated by commas or semicolons.</summary>
     public static IEnumerable<string> List(this XElement e, string name) =>
         (e.Text(name) ?? "").Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }
@@ -75,6 +84,7 @@ public static class ArmyFile
         "Observer" => Rules.ArtilleryObserver, "AntiTankGrenades" => Rules.TankHunters, "ToughAsOldBoots" => Rules.FixBayonets, "RapidFire" => Rules.ArtillerySupport, _ => rule
     };
 
+    /// <summary>Reads an army file. A mistake in it is reported with the file's name and the line.</summary>
     public static Army Load(string path)
     {
         try { return Read(Xml.Load(path, "Army")); }
@@ -84,6 +94,7 @@ public static class ArmyFile
         }
     }
 
+    /// <summary>Makes an army from its XML, and notes what is unusual about the list in its warnings.</summary>
     public static Army Read(XElement root)
     {
         var army = new Army { Name = root.Required("name"), Nation = root.Text("nation") ?? "", Source = root };
@@ -124,6 +135,7 @@ public static class ArmyFile
         return army;
     }
 
+    /// <summary>A weapon of the army's own: a new one, or one from the chart with some numbers changed.</summary>
     private static Weapon ReadWeapon(XElement e)
     {
         var id = e.Required("id");
@@ -143,6 +155,7 @@ public static class ArmyFile
         return w;
     }
 
+    /// <summary>One unit with its men, its guns and its rules.</summary>
     private static Unit ReadUnit(XElement e, string platoon, Dictionary<string, Weapon> custom, Army army)
     {
         Weapon? FindWeapon(XElement at, string? id)
@@ -206,6 +219,7 @@ public static class ArmyFile
         return unit;
     }
 
+    /// <summary>Checks that the units that start in a transport fit into it.</summary>
     private static void CheckTransports(XElement root, Army army)
     {
         foreach (var g in army.Units.Where(u => u.StartsIn is not null).GroupBy(u => u.StartsIn!, StringComparer.OrdinalIgnoreCase))

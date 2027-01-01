@@ -15,6 +15,7 @@ public sealed record GameSetup(string Mine, string Enemy, string Field, int? See
     /// <summary>The battlefield with the game type that was chosen for it.</summary>
     public Battlefield LoadField() => Load(Field, GameType);
 
+    /// <summary>Loads a battlefield as another game type, or as it is in the file.</summary>
     public static Battlefield Load(string path, VictoryCondition? type)
     {
         var field = Battlefield.Load(path);
@@ -25,12 +26,19 @@ public sealed record GameSetup(string Mine, string Enemy, string Field, int? See
 /// <summary>An army or battlefield file in the lists; one with a mistake is shown with the mistake.</summary>
 public sealed class FileRow
 {
+    /// <summary>The file.</summary>
     public string FilePath { get; }
+    /// <summary>The name in the list.</summary>
     public string Name { get; }
+    /// <summary>The line below the name, or what is wrong with the file.</summary>
     public string Detail { get; }
+    /// <summary>The army, if it is one without mistakes.</summary>
     public Army? Army { get; }
+    /// <summary>The battlefield, if it is one without mistakes.</summary>
     public Battlefield? Field { get; }
+    /// <summary>The file can be used.</summary>
     public bool Ok => Army is not null || Field is not null;
+    /// <summary>Red for a mistake.</summary>
     public Brush DetailBrush => UnitRow.Theme(Ok ? "DimBrush" : "RoseBrush");
 
     /// <summary>By name, with 2 before 10.</summary>
@@ -38,6 +46,7 @@ public sealed class FileRow
 
     private static string Padded(string path) => System.Text.RegularExpressions.Regex.Replace(Path.GetFileName(path), "[0-9]+", m => m.Value.PadLeft(6, '0'));
 
+    /// <summary>Reads the file to find out.</summary>
     public FileRow(string path, bool army)
     {
         FilePath = path;
@@ -70,8 +79,10 @@ public partial class NewGameWindow : Window
     private static string Armies => Path.Combine(App.DataFolder, "Armies");
     private static string Fields => Path.Combine(App.DataFolder, "Battlefields");
 
+    /// <summary>What the player chose; null before the start.</summary>
     public GameSetup? Setup { get; private set; }
 
+    /// <summary>Opens with the choices of the last game.</summary>
     public NewGameWindow(GameSetup? last)
     {
         InitializeComponent();
@@ -84,6 +95,7 @@ public partial class NewGameWindow : Window
         Fill(last?.Mine, last?.Enemy, last?.Field);
     }
 
+    /// <summary>Fills the lists from the folders and selects what was chosen before.</summary>
     private void Fill(string? mine, string? enemy, string? field)
     {
         static List<FileRow> Rows(string folder, bool army)
@@ -105,6 +117,7 @@ public partial class NewGameWindow : Window
 
     private void Changed(object sender, SelectionChangedEventArgs e) => ShowChoice();
 
+    /// <summary>Describes what is selected, and allows the start when it fits together.</summary>
     private void ShowChoice()
     {
         var (mine, enemy, field) = (MineList.SelectedItem as FileRow, EnemyList.SelectedItem as FileRow, FieldList.SelectedItem as FileRow);

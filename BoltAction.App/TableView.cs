@@ -15,10 +15,15 @@ public class TableView : FrameworkElement
     private const double Edge = 10;
     private static readonly Typeface Face = new(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
 
+    /// <summary>The battlefield that is shown.</summary>
     public Battlefield? Field { get; set; }
+    /// <summary>The game that is shown; null for an empty table.</summary>
     public Game? Game { get; set; }
+    /// <summary>The unit that is selected.</summary>
     public Unit? Selected { get; set; }
+    /// <summary>The unit under the mouse.</summary>
     public Unit? Hovered { get; private set; }
+    /// <summary>The question that is open, which decides what is highlighted.</summary>
     public Prompt? Prompt { get; set; }
     /// <summary>The latest event; fire and assaults are drawn as a line.</summary>
     public GameEvent? LastEvent { get; set; }
@@ -27,16 +32,22 @@ public class TableView : FrameworkElement
 
     /// <summary>What a click at a point, with an optional dragged heading, would do.</summary>
     public Func<Vec2, double?, Preview?>? PreviewAt { get; set; }
+    /// <summary>A click at a point. After a drag it also has the direction that was drawn.</summary>
     public event Action<Vec2, double?>? Clicked;
+    /// <summary>The mouse is over another unit, or over none.</summary>
     public event Action<Unit?>? HoverChanged;
 
+    /// <summary>Pixels for each inch.</summary>
     protected double _scale = 10;
     private Point _origin;
     private Vec2? _mouse, _pressed;
 
+    /// <summary>An empty table.</summary>
     public TableView() => ClipToBounds = true;
 
+    /// <summary>A brush of the theme.</summary>
     protected static Brush B(string key) => UnitRow.Theme(key);
+    /// <summary>A brush of the theme, made transparent.</summary>
     protected static Brush Alpha(string key, double a) => Alpha(B(key), a);
 
     private static Brush Alpha(Brush brush, double a)
@@ -47,6 +58,7 @@ public class TableView : FrameworkElement
         return b;
     }
 
+    /// <summary>A pen, made once and kept.</summary>
     protected static Pen P(Brush b, double width, DashStyle? dash = null)
     {
         var p = new Pen(b, width) { DashStyle = dash ?? DashStyles.Solid };
@@ -61,7 +73,9 @@ public class TableView : FrameworkElement
 
     // ======================================================================== Mouse
 
+    /// <summary>From the screen to the table.</summary>
     protected Vec2 Inches(Point p) => new((p.X - _origin.X) / _scale, (p.Y - _origin.Y) / _scale);
+    /// <summary>From the table to the screen.</summary>
     protected Point At(Vec2 v) => new(_origin.X + v.X * _scale, _origin.Y + v.Y * _scale);
 
     /// <summary>The unit drawn at a point, if any.</summary>
@@ -89,6 +103,7 @@ public class TableView : FrameworkElement
         Release(Inches(e.GetPosition(this)));
     }
 
+    /// <summary>The mouse moved.</summary>
     public void Moved(Vec2 p)
     {
         _mouse = p;
@@ -96,8 +111,10 @@ public class TableView : FrameworkElement
         InvalidateVisual();
     }
 
+    /// <summary>The button went down.</summary>
     public void Press(Vec2 p) => _pressed = p;
 
+    /// <summary>The button was let go: a click, with a direction when the mouse was dragged.</summary>
     public void Release(Vec2 p)
     {
         if (_pressed is not { } from) return;
@@ -159,6 +176,7 @@ public class TableView : FrameworkElement
         });
     }
 
+    /// <summary>Puts the picture together from its layers: ground, units on their way, and effects.</summary>
     private void Compose(DrawingContext dc, Battlefield f)
     {
         var table = new Rect(At(new(0, 0)), At(new(f.Width, f.Height)));
@@ -229,6 +247,7 @@ public class TableView : FrameworkElement
     /// <summary>A unit on its way from where it was drawn to where it is.</summary>
     private sealed record Track(Vec2 At, double Facing, Vec2 From, double FromFacing, double FromLight, double Start, double Until)
     {
+        /// <summary>Where the unit is drawn at a moment, and how clearly.</summary>
         public (Vec2 At, double Facing, double Light) Now(double now)
         {
             if (now >= Until) return (At, Facing, 1);
@@ -336,6 +355,7 @@ public class TableView : FrameworkElement
 
     // ======================================================================== Pieces
 
+    /// <summary>An outline on the screen.</summary>
     protected Geometry Shape(IEnumerable<Vec2> points)
     {
         var list = points.Select(At).ToList();
@@ -349,6 +369,7 @@ public class TableView : FrameworkElement
         return g;
     }
 
+    /// <summary>The colours of a kind of terrain.</summary>
     private static (Color Fill, Color Line) Colours(TerrainType t)
     {
         static Color C(uint argb) => Color.FromArgb((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb);
@@ -404,6 +425,7 @@ public class TableView : FrameworkElement
         dc.DrawText(label, At(Geo.Centroid(t.Shape)) + new Vector(-label.Width / 2, t.Box.MaxY - t.Box.MinY < 2 ? 5 : -label.Height / 2));
     }
 
+    /// <summary>Draws an objective in the colour of the side that holds it.</summary>
     private void DrawObjective(DrawingContext dc, Objective o)
     {
         const double r = 7;
@@ -422,6 +444,7 @@ public class TableView : FrameworkElement
         dc.DrawText(label, new(p.X - label.Width / 2, p.Y - r - label.Height - 2));
     }
 
+    /// <summary>Draws a unit: its men or its vehicle, its order, its pins and its name.</summary>
     private void DrawUnit(DrawingContext dc, Unit u, Vec2 at, double facing, bool ghost, double opacity)
     {
         dc.PushOpacity(opacity);
@@ -505,6 +528,7 @@ public class TableView : FrameworkElement
         }
     }
 
+    /// <summary>Draws a vehicle or a gun from above, by its kind.</summary>
     private void DrawVehicle(DrawingContext dc, Unit u, Vec2 at, double facing, Brush colour, Brush? ring)
     {
         var (length, width) = (u.HullLength / 2, u.HullWidth / 2);
@@ -642,6 +666,7 @@ public class TableView : FrameworkElement
         }
     }
 
+    /// <summary>Marks the targets that can be fired at, the best one brightest.</summary>
     private void DrawTargets(DrawingContext dc)
     {
         if (Prompt is { Kind: PromptKind.Confirm, Unit: { } a, Enemy: { } b })
@@ -681,6 +706,7 @@ public class TableView : FrameworkElement
         if (p.Label.Length > 0) DrawTag(dc, At(p.At) + new Vector(0, -34), p.Label, key);
     }
 
+    /// <summary>A small label that stays inside the table.</summary>
     protected void DrawTag(DrawingContext dc, Point centre, string text, string key)
     {
         var t = Text(text, 11, B("VoidBrush"));

@@ -10,6 +10,7 @@ namespace BoltAction.Core;
 /// <param name="Exact">How many of them are in the army with the points that the list gives.</param>
 public sealed record ImportedList(XElement Army, IReadOnlyList<string> Notes, int Units, int Exact)
 {
+    /// <summary>What the player is told after the import.</summary>
     public string Summary => (Exact == Units ? $"All {Units} units were read" : $"{Exact} of {Units} units were found in the army book") + " and cost what the list says." +
         (Notes.Count == 0 ? "" : "\n\nPlease look at:\n" + string.Join("\n", Notes.Take(14).Select(n => "• " + n)) + (Notes.Count > 14 ? $"\n… and {Notes.Count - 14} more." : ""));
 }
@@ -20,12 +21,18 @@ public sealed record ImportedList(XElement Army, IReadOnlyList<string> Notes, in
 /// </summary>
 public static partial class ListImport
 {
+    /// <summary>A unit as the list describes it.</summary>
     private sealed class Listed
     {
+        /// <summary>Its name in the list.</summary>
         public required string Name;
+        /// <summary>The unit of the army book that the name stands for; null when none fits.</summary>
         public BookEntry? Entry;
+        /// <summary>Its quality, if the list gives one.</summary>
         public Quality? Quality;
+        /// <summary>Its cost, if the list gives one.</summary>
         public int? Points;
+        /// <summary>The lines below its name.</summary>
         public readonly List<string> Text = [];
         /// <summary>Options that have a line and a price of their own.</summary>
         public readonly List<(string Text, int Cost)> Priced = [];
@@ -33,6 +40,7 @@ public static partial class ListImport
         public BookOption? Variant;
     }
 
+    /// <summary>A platoon of the list.</summary>
     private sealed class Group { public required string Name, Type; public readonly List<Listed> Units = []; }
 
     [GeneratedRegex(@"\b(Inexperienced|Inexp|Regular|Reg|Veteran|Vet)\b\.?")] private static partial Regex QualityWord();
@@ -62,6 +70,7 @@ public static partial class ListImport
         return FromLines(PdfText.Read(data, look), books, Path.GetFileNameWithoutExtension(path));
     }
 
+    /// <summary>Makes an army from the lines of a list. The book in which most of its units are found is the one that counts.</summary>
     public static ImportedList FromLines(IReadOnlyList<PdfLine> lines, IReadOnlyList<Book> books, string fileName)
     {
         // Recognised text can have a gap inside a number
@@ -89,6 +98,7 @@ public static partial class ListImport
         return named.Count > 0 ? named : books;
     }
 
+    /// <summary>Splits the list into platoons and units. Every line belongs to the unit above it.</summary>
     private static List<Group> Units(IReadOnlyList<PdfLine> lines, Book book)
     {
         var groups = new List<Group>();
@@ -179,9 +189,11 @@ public static partial class ListImport
         bool Costed(int from) => Enumerable.Range(from, 3).Any(j => j < lines.Count && (PointsWord().IsMatch(lines[j].Text) || QualityWord().IsMatch(lines[j].Text)));
     }
 
+    /// <summary>The last quality named in a text, whole or shortened.</summary>
     private static Quality? ReadQuality(string text) => QualityWord().Matches(text).LastOrDefault() is { } m
         ? m.Value[0] switch { 'I' => Core.Quality.Inexperienced, 'V' => Core.Quality.Veteran, _ => Core.Quality.Regular } : null;
 
+    /// <summary>A number with or without commas.</summary>
     private static int Number(string s) => int.TryParse(s.Replace(",", ""), NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : 0;
 
     // ======================================================================== Names
@@ -196,6 +208,7 @@ public static partial class ListImport
         return b.ToString().Trim();
     }
 
+    /// <summary>The unit of the book whose name is most like this one, and how much.</summary>
     private static (BookEntry? Entry, double Value) Score(Book book, string name) =>
         book.Entries.Select(e => (Entry: (BookEntry?)e, Value: Math.Max(Alike(e.Name, name), 0.99 * Alike(Bare(e.Name), Bare(name))))).Append((Entry: null, Value: 0)).MaxBy(x => x.Value);
 
@@ -238,6 +251,7 @@ public static partial class ListImport
     private static bool IsVariant(BookOption o, string name) => o.Text.IndexOf(':') is var at and > 5 && Words(o.Text[..at]) is var own &&
         !Regex.IsMatch(own, @"^(nco|leader|any|up to|front|rear|turret|hull|officer|option)\b") && $" {Words(name)} ".Contains($" {own} ");
 
+    /// <summary>How well an option fits what the list says, from 0 to 1.</summary>
     private static double Fits(BookOption o, string phrase)
     {
         if (IsVariant(o, phrase)) return 1;
@@ -257,6 +271,7 @@ public static partial class ListImport
         return value;
     }
 
+    /// <summary>Takes the number off a phrase such as "2 panzerfausts".</summary>
     private static (string Text, int Count) Counted(string phrase)
     {
         var count = 1;
@@ -286,6 +301,7 @@ public static partial class ListImport
         return ([.. parts.Select(p => Regex.Replace(p, @"\s+", " ").Trim(' ', ',', '.', '-', '+')).Where(p => p.Any(char.IsLetter))], labelled);
     }
 
+    /// <summary>Finds the options that explain both the words and the points of a unit. What could not be placed is returned beside it.</summary>
     private static (XElement Unit, List<string> Unknown) Fit(Listed u, Quality quality)
     {
         var entry = u.Entry!;
@@ -367,6 +383,7 @@ public static partial class ListImport
 
     // ======================================================================== The army
 
+    /// <summary>Puts the army together, with a note on everything the player should check.</summary>
     private static ImportedList Make(IReadOnlyList<PdfLine> lines, IReadOnlyList<Book> books, Book book, List<Group> groups, string fileName)
     {
         var notes = new List<string>();

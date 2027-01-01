@@ -7,8 +7,10 @@ public enum UnitKind
     AntiTankGun, FieldGun, AntiAircraftGun, RocketLauncher, Tank, AssaultGun, ArmouredCar, ArmouredTransport, Truck, Car, Ambulance
 }
 
+/// <summary>Tells what kind of unit something is from its weapons, its rules and its place in the list.</summary>
 public static class UnitKinds
 {
+    /// <summary>The name of a kind for the legend.</summary>
     public static string Name(UnitKind k) => k switch
     {
         UnitKind.Infantry => "Infantry squad", UnitKind.MachineGun => "Machine gun", UnitKind.AntiTankTeam => "Anti-tank team", UnitKind.Cyclists => "Motorcycles, bicycles",
@@ -17,8 +19,10 @@ public static class UnitKinds
         UnitKind.Car => "Light car", _ => k.ToString()
     };
 
+    /// <summary>Whether a weapon is an automatic cannon.</summary>
     private static bool Cannon(Weapon w) => w.Id.Contains("Autocannon", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>The kind of a unit.</summary>
     public static UnitKind Of(Unit u)
     {
         var weapons = u.Weapons.ToList();

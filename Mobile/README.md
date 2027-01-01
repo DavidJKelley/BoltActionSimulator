@@ -28,9 +28,9 @@ Apple's tools only run on a Mac. You do not have to own one: a build service can
 
 Two things are needed: a Mac somewhere that makes the app, and a way to put the app on the iPhone.
 
-**1. The build.** GitHub Actions is one such service. This folder goes into a **private** GitHub repository, and GitHub's Mac makes the app from it.
+**1. The build.** GitHub Actions is one such service. The repository is on GitHub already, and GitHub's Mac can make the app from it.
 
-- The free plan includes [2,000 minutes a month for private repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions), and a minute on a Mac counts as ten. GitHub's prices were changing in 2026, so look at that page first.
+- GitHub's usual build computers are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions), and this one is public. A private one has 2,000 minutes a month on the free plan, and a minute on a Mac counts as ten. GitHub's prices were changing in 2026, so look at that page first.
 - The instructions for GitHub's Mac (a file in `.github/workflows`) **have not been written yet**. They depend on the way you choose below.
 - .NET and Xcode have to fit together. Each version of .NET for iOS [asks for one version of Xcode](https://learn.microsoft.com/dotnet/ios/troubleshooting/xcode-requirement), so the build has to choose both.
 

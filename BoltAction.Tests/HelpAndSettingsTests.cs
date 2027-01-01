@@ -5,6 +5,7 @@ using BoltAction.Core;
 
 namespace BoltAction.Tests;
 
+/// <summary>The help pages, the settings and where they are kept.</summary>
 public class HelpAndSettingsTests
 {
     [Fact]

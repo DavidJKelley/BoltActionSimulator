@@ -2,6 +2,7 @@ using BoltAction.Core;
 
 namespace BoltAction.Tests;
 
+/// <summary>How strong the computer player is at each level of skill.</summary>
 public class OpponentTests
 {
     /// <summary>On every battlefield, once with either army. The rules engine refuses an order that is not allowed.</summary>

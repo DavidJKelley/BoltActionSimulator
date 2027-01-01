@@ -3,7 +3,9 @@ namespace BoltAction.Core;
 /// <summary>What the game type asks for: where a unit wins victory points, and which units have some at stake.</summary>
 public sealed partial class ComputerPlayer
 {
+    /// <summary>An objective that is won by standing on it.</summary>
     private static bool Holdable(Objective o) => o.Kind is ObjectiveKind.Position or ObjectiveKind.Strategic;
+    /// <summary>The victory points an objective brings, as a share of the lead that wins the game.</summary>
     private static double PointsOf(Game game, Objective o) => game.Field.Scenario.Victory switch
     {
         VictoryCondition.GrandTactical => o.Kind == ObjectiveKind.Strategic ? 5 : 3, VictoryCondition.HoldUntilRelieved => 3, VictoryCondition.PointDefence => 2,

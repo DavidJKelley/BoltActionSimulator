@@ -1,10 +1,12 @@
 namespace BoltAction.Core;
 
+/// <summary>Assaults: men against men, men against vehicles, and tanks against everybody.</summary>
 public sealed partial class Game
 {
     /// <summary>Whether a unit under assault may still fire at the attacker as it comes in.</summary>
     private bool CanReact(Unit u, double distance) => (u.Order is null && distance > Settings.ReactionFireMinDistance || u.Order == Order.Ambush) && u.Weapons.Any() && !u.NeedsReload;
 
+    /// <summary>Carries out an assault: the defender's fire, the charge, and the fight.</summary>
     private async Task Assault(Unit u, MoveOptions.AssaultOption option)
     {
         var enemy = option.Target;
@@ -71,6 +73,7 @@ public sealed partial class Game
         if (!u.Destroyed) await Destroy(u, $"{u.Name} is lost in the explosion.");
     }
 
+    /// <summary>Takes a unit out of the building it is in.</summary>
     private static void LeaveBuilding(Unit u)
     {
         if (u.Building is null) return;
@@ -83,6 +86,7 @@ public sealed partial class Game
         defender.Order != Order.Down && (crosses || defender.Building is not null) &&
         !(defender.Building is not null && attacker.Has(Rules.Engineers));
 
+    /// <summary>Fights hand to hand, round after round, until one of the two units is gone.</summary>
     internal async Task CloseQuarters(Unit attacker, Unit defender, bool crosses)
     {
         var defended = DefenderStrikesFirst(attacker, defender, crosses);

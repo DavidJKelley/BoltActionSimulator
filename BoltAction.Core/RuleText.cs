@@ -7,10 +7,14 @@ public sealed record RuleInfo(string Id, string Name, string Text, bool Applied,
 public static class RuleText
 {
     private static readonly Dictionary<string, RuleInfo> ById = Build();
+    /// <summary>Every rule the game knows of.</summary>
     public static IEnumerable<RuleInfo> All => ById.Values;
+    /// <summary>What is known about a rule; null for an unknown one.</summary>
     public static RuleInfo? Find(string id) => ById.GetValueOrDefault(id.Trim());
+    /// <summary>A rule's name for people, or its id when it is unknown.</summary>
     public static string NameOf(string id) => Find(id)?.Name ?? id;
 
+    /// <summary>Reads the tables below.</summary>
     private static Dictionary<string, RuleInfo> Build()
     {
         var all = new Dictionary<string, RuleInfo>(StringComparer.OrdinalIgnoreCase);
@@ -28,6 +32,7 @@ public static class RuleText
         return all;
     }
 
+    /// <summary>Rules of units that the engine applies: id, name and effect.</summary>
     private const string UnitRules = """
         PlatoonCommander|Platoon commander|+2 morale within 6", and two extra orders.
         CompanyCommander|Company commander|+4 morale within 12", and four extra orders.
@@ -145,6 +150,7 @@ public static class RuleText
         FerreaMole|Ferrea mole|Re-rolls failed Advance and Run order tests.
         """;
 
+    /// <summary>Rules of units that the engine knows by name only.</summary>
     private const string NotApplied = """
         Waterborne|Waterborne|Moves only on water; give it a table with open ground to use it here.
         Skis|Skis|Ignores the effects of snow; the winter rules are not simulated.
@@ -156,6 +162,7 @@ public static class RuleText
         Dozer|Bulldozer|Clears obstacles; not simulated.
         """;
 
+    /// <summary>Rules of whole armies that the engine applies.</summary>
     private const string ArmyRules = """
         HitlersBuzzSaw|Hitler's buzz saw|Germany: one more shot for light and medium machine guns.
         Blitzkrieg|Blitzkrieg|Germany: Regular and Veteran officers give one more order.

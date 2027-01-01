@@ -8,6 +8,7 @@ namespace BoltAction.Core;
 public sealed class XmlMistakeException(XElement element, string problem)
     : Exception($"Line {((IXmlLineInfo)element).LineNumber}, <{element.Name.LocalName}>: {problem}")
 {
+    /// <summary>The element that was changed.</summary>
     public XElement Element { get; } = element;
     /// <summary>The mistake without the line number, for a screen where lines mean nothing.</summary>
     public string Problem { get; } = problem;
@@ -24,21 +25,28 @@ public sealed class EditDocument
     private object? _lastKey;
     private XDocument _xml;
 
+    /// <summary>The outermost element.</summary>
     public XElement Root => _xml.Root!;
+    /// <summary>Where the document was loaded from or saved last; null for a new one.</summary>
     public string? FilePath { get; private set; }
+    /// <summary>There are changes that have not been saved.</summary>
     public bool Dirty { get; private set; }
+    /// <summary>There is a step to take back.</summary>
     public bool CanUndo => _undo.Count > 0;
 
     /// <summary>Something changed. True when elements were replaced, so that a view has to look them up again.</summary>
     public event Action<bool>? Changed;
 
+    /// <summary>A new document that has no file yet.</summary>
     public EditDocument(string xml) => _xml = XDocument.Parse(xml);
 
     /// <summary>A document that came from somewhere else and has not been saved.</summary>
     public static EditDocument Unsaved(XElement root) => new(root.ToString()) { Dirty = true };
 
+    /// <summary>A document that came from a file.</summary>
     private EditDocument(XDocument xml, string path) => (_xml, FilePath) = (xml, path);
 
+    /// <summary>Opens a file to edit it. Comments and formatting stay as they are.</summary>
     public static EditDocument Load(string path, string rootName)
     {
         Xml.Load(path, rootName); // reports a wrong or broken file by name
@@ -70,6 +78,7 @@ public sealed class EditDocument
     /// <summary>Ends a run of changes that count as one undo step.</summary>
     public void EndStep() => _lastKey = null;
 
+    /// <summary>Takes back the last step.</summary>
     public void Undo()
     {
         if (!CanUndo) return;
@@ -82,6 +91,7 @@ public sealed class EditDocument
         Changed?.Invoke(true);
     }
 
+    /// <summary>Writes the document to a file, which becomes its file from now on.</summary>
     public void Save(string path)
     {
         _xml.Declaration ??= new("1.0", "utf-8", null);
@@ -98,6 +108,7 @@ public sealed class EditDocument
     public static IReadOnlyList<int> PathOf(XElement e) =>
         e.AncestorsAndSelf().Reverse().Skip(1).Select(x => x.ElementsBeforeSelf().Count()).ToList();
 
+    /// <summary>The element at the end of a path of child numbers; null when it is gone.</summary>
     public XElement? Find(IEnumerable<int> path)
     {
         XElement? e = Root;
@@ -109,15 +120,21 @@ public sealed class EditDocument
 /// <summary>Moves, resizes and mirrors the shapes in a battlefield file.</summary>
 public static class ShapeEdit
 {
+    /// <summary>A number as it is written to the file: at most two decimals, and a point whatever Windows is set to.</summary>
     public static string Text(double v) => Math.Round(v, 2).ToString("0.##", CultureInfo.InvariantCulture);
 
+    /// <summary>The shape is a list of corners.</summary>
     public static bool IsOutline(XElement e) => e.Attribute("points") is not null;
+    /// <summary>The shape is a circle.</summary>
     public static bool IsCircle(XElement e) => !IsOutline(e) && e.Attribute("radius") is not null;
+    /// <summary>The element is a single point: an objective.</summary>
     public static bool IsPoint(XElement e) => e.Name.LocalName == "Objective";
 
+    /// <summary>A number from an attribute; 0 when there is none or it makes no sense yet.</summary>
     public static double Get(XElement e, string name) =>
         double.TryParse(e.Attribute(name)?.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && double.IsFinite(v) ? v : 0;
 
+    /// <summary>Writes a number to an attribute.</summary>
     private static void Put(XElement e, string name, double v) => e.SetAttributeValue(name, Text(v));
 
     /// <summary>The outline on the table, or null while its numbers make no sense.</summary>
@@ -127,12 +144,14 @@ public static class ShapeEdit
         catch (XmlMistakeException) { return null; }
     }
 
+    /// <summary>Writes the corners of an outline.</summary>
     public static void SetOutline(XElement e, IEnumerable<Vec2> points) =>
         e.SetAttributeValue("points", string.Join(" ", points.Select(p => $"{Text(p.X)},{Text(p.Y)}")));
 
     /// <summary>The point that moving snaps to the grid: the top left corner, a circle's centre, an outline's first corner.</summary>
     public static Vec2 Anchor(XElement e) => IsOutline(e) ? Outline(e)?[0] ?? default : new(Get(e, "x"), Get(e, "y"));
 
+    /// <summary>Moves a shape so that its anchor is at a point.</summary>
     public static void MoveTo(XElement e, Vec2 anchor)
     {
         if (IsOutline(e))
@@ -231,6 +250,7 @@ public static class Templates
         </Units>
         """).Elements().ToList();
 
+    /// <summary>An army to start from: a rifle platoon with an officer and two squads.</summary>
     public static EditDocument NewArmy()
     {
         var doc = new EditDocument("""<Army name="New army" pointsLimit="1250" orderDiceLimit="18"><Platoon type="Rifle" name="Rifle Platoon"/></Army>""");
@@ -239,6 +259,7 @@ public static class Templates
         return doc;
     }
 
+    /// <summary>An empty table to start from.</summary>
     public static EditDocument NewBattlefield() => new("""
         <Battlefield name="New battlefield" width="72" height="48">
           <Description></Description>
@@ -281,6 +302,7 @@ public static class Templates
         return copy;
     }
 
+    /// <summary>Brings along the army's own weapons that a copied unit uses. One whose name means something else here gets a new name.</summary>
     private static void BringWeapons(XElement unit, XElement from, XElement army)
     {
         static bool Same(string? a, string? b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);

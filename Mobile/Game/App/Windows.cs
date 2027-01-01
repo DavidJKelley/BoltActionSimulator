@@ -14,6 +14,7 @@ namespace BoltAction.App
         private readonly TextBlock _status = Ui.Hint("Choose a file first. New files come in under NEW GAME, with Upload.");
         private readonly Tabs _tabs;
 
+        /// <summary>Builds the screen.</summary>
         public FilesWindow()
         {
             Title = "Files";
@@ -47,6 +48,7 @@ namespace BoltAction.App
     /// <summary>What this game is.</summary>
     internal sealed class AboutWindow : Window
     {
+        /// <summary>Builds the screen.</summary>
         public AboutWindow()
         {
             Title = "About";
@@ -76,6 +78,7 @@ namespace BoltAction.App.Help
         private readonly StackPanel _contents;
         private string? _now;
 
+        /// <summary>The page of the help that fits a window.</summary>
         public static string TopicOf(Window? w) => w switch
         {
             MainWindow m => m.HelpTopic,
@@ -84,6 +87,7 @@ namespace BoltAction.App.Help
             _ => "start"
         };
 
+        /// <summary>Shows the help at a topic.</summary>
         public static void Open(Window owner, string? topic = null)
         {
             var w = new HelpWindow { Owner = owner };
@@ -115,6 +119,7 @@ namespace BoltAction.App.Help
             if (_list.Children.Count == 0) _list.Children.Add(Ui.Hint("No page has these words."));
         }
 
+        /// <summary>Turns to a page.</summary>
         private void Go(string id)
         {
             var page = HelpBook.Find(id);
@@ -135,6 +140,7 @@ namespace BoltAction.App.Help
             _scroll.ScrollToTop();
         }
 
+        /// <summary>Writes a line with its bold words and links.</summary>
         private void Write(InlineCollection to, string text)
         {
             var at = 0;

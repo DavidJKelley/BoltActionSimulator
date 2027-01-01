@@ -8,27 +8,37 @@ public sealed record Judgement
 {
     /// <summary>How many units it thinks through before it gives an order, and how many places for each to go.</summary>
     public int Units { get; init; } = 3;
+    /// <summary>How many places it looks at closely for each unit that moves.</summary>
     public int Places { get; init; } = 12;
     /// <summary>What a unit is worth besides its points, in a game where units are counted.</summary>
     public double PerUnit { get; init; }
     /// <summary>How much of the way a unit is to fleeing makes pins count more.</summary>
     public double Breaking { get; init; }
+    /// <summary>The share of a unit's worth that one pin costs it.</summary>
     public double Pin { get; init; } = 0.06;
     /// <summary>What next turn's shooting counts beside this turn's.</summary>
     public double Later { get; init; } = 0.45;
+    /// <summary>Added to what it is worth to take a pin off a unit.</summary>
     public double Rally { get; init; }
     /// <summary>What enemy fire counts, from units that have yet to act and from the others, and the charge of men close by.</summary>
     public double Fear { get; init; } = 0.4;
+    /// <summary>What fire counts from enemies that have acted already.</summary>
     public double FearLater { get; init; } = 0.2;
+    /// <summary>What the charge of enemy infantry close by counts.</summary>
     public double FearCharge { get; init; }
+    /// <summary>How much the urgency of a unit counts beside the value of what it would do.</summary>
     public double Hurry { get; init; } = 0.5;
     /// <summary>What it is worth to spoil the turn of a unit that has yet to act.</summary>
     public double First { get; init; } = 0.15;
     /// <summary>What the goal of the game counts, at first and in the last turns.</summary>
     public double Goal { get; init; } = 1;
+    /// <summary>What the goal of the game counts in the last two turns.</summary>
     public double GoalLate { get; init; } = 1;
+    /// <summary>What an Ambush order is worth for each enemy unit that has yet to act.</summary>
     public double Ambush { get; init; } = 1.2;
+    /// <summary>How much it likes the chance to win an assault.</summary>
     public double Charge { get; init; } = 1;
+    /// <summary>How much it dislikes the chance to lose one.</summary>
     public double ChargeRisk { get; init; } = 1;
     /// <summary>The share of its worth a unit has to be about to lose before it throws itself down.</summary>
     public double Duck { get; init; } = 0.22;
@@ -43,7 +53,9 @@ public sealed record Judgement
     /// <summary>How little it hurries where only the end of the game counts: 1 for not at all.</summary>
     public double Patience { get; init; } = 0.7;
 
+    /// <summary>The judgement that goes with a level of skill.</summary>
     public static Judgement Of(Skill s) => s switch { Skill.Easy => new() { Units = 1, Places = 4, Blunder = 3 }, Skill.Normal => new(), _ => Best };
+    /// <summary>The strongest one: it weighs everything in victory points.</summary>
     public static readonly Judgement Best = new() { Win = 120, Patience = 0.8 };
 }
 
@@ -54,6 +66,7 @@ public sealed record Judgement
 /// </summary>
 public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
 {
+    /// <summary>A computer player of a certain skill. With the same seed it makes the same choices.</summary>
     public ComputerPlayer(int seed = 0, Skill skill = Skill.Hard) : this(seed, Judgement.Of(skill)) { }
 
     private readonly Random _random = new(seed);
@@ -61,10 +74,12 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
     /// <summary>The game it is thinking about.</summary>
     private Game? _at;
 
+    /// <summary>An order with what it seems to be worth, and the move that goes with it.</summary>
     private sealed record Plan(Order Order, double Value, MoveChoice? Move = null);
 
     // ======================================================================== Setup
 
+    /// <summary>Holds back as few units as it may, and those that move fast before guns and weapon teams.</summary>
     public Task<IReadOnlyCollection<Unit>> ChooseReserves(Game game, int side, int min, int max)
     {
         // Mobile units arrive best from reserve; guns belong on the table.
@@ -73,6 +88,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return Task.FromResult(list);
     }
 
+    /// <summary>Looks over the whole deployment zone for a place with a good view, cover, and friends nearby but not too close.</summary>
     public Task<Placement> Deploy(Game game, Unit u)
     {
         var field = game.Field;
@@ -118,6 +134,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return Task.FromResult(best ?? throw new InvalidOperationException($"There is no room to deploy {u.Name}."));
     }
 
+    /// <summary>Answers the smaller questions with simple rules of thumb.</summary>
     public Task<int> Choose(Game game, Unit unit, Question question, IReadOnlyList<string> options)
     {
         double Nearest() => game.UnitsOf(1 - unit.Side).Where(e => e.OnTable).Select(e => e.DistanceTo(unit)).DefaultIfEmpty(99).Min();
@@ -132,6 +149,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         });
     }
 
+    /// <summary>Calls barrages where the enemy stands closest together.</summary>
     public Task<Vec2> ChoosePoint(Game game, Unit unit, bool smoke) => Task.FromResult(BestMark(game, unit)?.At ?? unit.NearestPoint(game.Field.Centre));
 
     /// <summary>Where a barrage would hurt most: enemies close together and no friends nearby.</summary>
@@ -147,10 +165,12 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return best;
     }
 
+    /// <summary>What it is worth for an observer to call for support now.</summary>
     private double CallValue(Game game, Unit u) => u.Calls <= 0 || !u.OnTable || game.Turn >= game.LastTurn ? 0
         : u.Has(Rules.AirObserver) ? game.UnitsOf(1 - u.Side).Where(e => e.OnTable && !e.Has(Rules.Spotter) && game.Look(u, e).Visible).Select(e => Worth(e) * 0.4).DefaultIfEmpty(0).Max()
         : BestMark(game, u)?.Value ?? 0;
 
+    /// <summary>The middle of some points.</summary>
     private static Vec2 Average(IEnumerable<Vec2> points)
     {
         var list = points.ToList();
@@ -167,11 +187,13 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         foreach (var o in f.Objectives) yield return o.Position;
     }
 
+    /// <summary>Whether no terrain comes between two points.</summary>
     private static bool Open(Battlefield f, Vec2 a, Vec2 b) =>
         !f.Terrain.Any(t => t.Sight != Sight.Open && !t.Contains(a) && !t.Contains(b) && t.Touches(a, b));
 
     // ======================================================================== Orders
 
+    /// <summary>Ranks the units by urgency, thinks the first few through, and gives the best order. The move that belongs to it is kept for ChooseMove.</summary>
     public Task<(Unit Unit, Order Order)?> ChooseOrder(Game game, int side, IReadOnlyList<Unit> units, bool optional)
     {
         _at = game;
@@ -189,6 +211,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return Task.FromResult<(Unit, Order)?>((unit, chosen.Order));
     }
 
+    /// <summary>How much a unit gains by acting before the others: a good shot, danger, or orders to pass on.</summary>
     private double Urgency(Game game, Unit u, IReadOnlyList<Unit> units)
     {
         if (u.Place == Place.Reserve) return -20 + 4 * game.Turn;
@@ -255,6 +278,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
     /// <summary>What it is worth to be where the unit is now: next turn's shooting, the scenario's goal, and the danger.</summary>
     private double Standing(Game game, Unit u) => how.Later * BestShot(game, u, false) + Goal(game, u, u.Position) - Danger(game, u);
 
+    /// <summary>The best place to go, building to enter or enemy to assault with an order to move; null when there is nothing to do.</summary>
     private Plan? BestMove(Game game, Unit u, Order order)
     {
         var options = new MoveOptions(game, u, order);
@@ -297,6 +321,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return best;
     }
 
+    /// <summary>The first points of a list that are not too close to each other.</summary>
     private static List<Vec2> Spread(IEnumerable<Vec2> points, int count, double gap)
     {
         var list = new List<Vec2>();
@@ -317,6 +342,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         finally { (u.Position, u.Facing, u.Building, u.Place) = old; }
     }
 
+    /// <summary>What it is worth to stand where the unit would end its move, with the shot it has left.</summary>
     private double After(Game game, Unit u, bool run)
     {
         var moved = u.MovedThisTurn;
@@ -334,6 +360,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return value;
     }
 
+    /// <summary>What an assault is expected to gain: the enemy's worth against the unit's own, and the fire on the way in.</summary>
     private double AssaultValue(Game game, Unit u, MoveOptions.AssaultOption a)
     {
         var e = a.Target;
@@ -355,12 +382,14 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return how.Charge * win * Worth(e) - how.ChargeRisk * lose * Worth(u) - 0.25 * Worth(u) * Math.Min(1, e.Strength / (double)u.Strength) - reaction + Goal(game, u, e.Position);
     }
 
+    /// <summary>Carries out the move that was planned with the order, or finds another one when that is no longer possible.</summary>
     public Task<MoveChoice?> ChooseMove(Game game, Unit unit, MoveOptions options)
     {
         if (!_plans.Remove(unit, out var plan) || !Valid(plan, options)) plan = BestMove(game, unit, options.Order)?.Move;
         return Task.FromResult(plan);
     }
 
+    /// <summary>Whether a planned move can still be made.</summary>
     private static bool Valid(MoveChoice? m, MoveOptions o) => m is not null && (
         m.Assault is not null ? o.Assaults.Any(a => a.Target == m.Assault)
         : m.Exit ? o.CanExit
@@ -370,12 +399,14 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
 
     // ======================================================================== Shooting and reactions
 
+    /// <summary>Fires at the target where the shot is worth most.</summary>
     public Task<Unit?> ChooseTarget(Game game, Unit unit, IReadOnlyList<TargetOption> targets)
     {
         var best = targets.OrderByDescending(t => Gain(t.Target, t.Forecast) * (how.Blunder > 0 ? 1 - 0.3 * how.Blunder * _random.NextDouble() : 1)).First();
         return Task.FromResult(best.Forecast.Hits > 0 ? best.Target : null);
     }
 
+    /// <summary>Goes Down when the fire is dangerous and hugging the ground helps against it.</summary>
     public Task<bool> ReactToFire(Game game, Unit unit, Unit shooter)
     {
         if (unit.IsVehicle || unit.OnHorses || unit.OnMotorcycles) return Task.FromResult(true);
@@ -387,28 +418,34 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return Task.FromResult(up > how.Duck && up - down > 0.07);
     }
 
+    /// <summary>Fires from ambush at anything that is worth the shot.</summary>
     public Task<bool> OpportunityFire(Game game, Unit unit, Unit enemy) => Task.FromResult(Gain(enemy, Shot(game, unit, enemy, false)) > 2);
 
+    /// <summary>Stays on Ambush while there is nothing good to fire at, and stays Down with many pins.</summary>
     public Task<bool> KeepOrder(Game game, Unit unit) => Task.FromResult(unit.Order == Order.Ambush
         ? BestShot(game, unit, false) < 4 && !unit.IsCommander
         : unit.Pins >= 4);
 
     // ======================================================================== Values
 
+    /// <summary>What a unit is worth, in army points: its cost and what it means for the game.</summary>
     private double Worth(Unit u) => Math.Max(20, u.Points) + (u.IsCommander ? 20 : 0) + (u.Counts ? how.PerUnit : 0) + (how.Win > 0 && _at is { } g ? how.Win * how.Stake * StakeOf(g, u) : 0);
 
+    /// <summary>What an attack is expected to cost a unit, in army points.</summary>
     private double Loss(Unit u, Forecast f) =>
         Worth(u) * Math.Min(1.1, f.DestroyChance + 0.6 * (1 - f.DestroyChance) * f.Casualties / Math.Max(1, u.Strength) + how.Pin * Math.Min(f.Pins, 4) * (1 + how.Breaking * u.Pins));
 
     /// <summary>What a shot is worth: the damage, and the enemy's order it may spoil if that unit has yet to act.</summary>
     private double Gain(Unit target, Forecast f) => Loss(target, f) * (target.Order is null ? 1 + how.First : 1) * (_at is { } g && how.Win > 0 && target == g.Hunted() ? 0.1 : 1);
 
+    /// <summary>What one unit's fire at another would do from where they stand.</summary>
     private Forecast Shot(Game game, Unit u, Unit target, bool advancing)
     {
         _at = game;
         return game.ForecastShot(u, target, advancing);
     }
 
+    /// <summary>The worth of the best shot a unit has.</summary>
     private double BestShot(Game game, Unit u, bool advancing)
     {
         if (!u.Weapons.Any()) return 0;
@@ -430,6 +467,7 @@ public sealed partial class ComputerPlayer(int seed, Judgement how) : IPlayer
         return Math.Min(sum, Worth(u) * 0.8);
     }
 
+    /// <summary>A little extra for men in cover.</summary>
     private static double Shelter(Game game, Unit u, Vec2 p) =>
         u.IsVehicle ? 0 : game.Field.Terrain.Any(t => t.Cover != Cover.None && t.Ground == Ground.Rough && t.Contains(p)) ? 8 : 0;
 

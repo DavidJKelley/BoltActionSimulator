@@ -6,6 +6,7 @@ namespace BoltAction.Core;
 /// <summary>The game types of the rulebook, what each is about, and how to set one up on any battlefield.</summary>
 public static class GameTypes
 {
+    /// <summary>Every game type, in the order of the lists.</summary>
     public static IReadOnlyList<VictoryCondition> All { get; } = Enum.GetValues<VictoryCondition>();
 
     /// <summary>The rulebook's story scenarios, most with an attacker and a defender; the others give both sides the same task.</summary>
@@ -14,6 +15,7 @@ public static class GameTypes
     /// <summary>One of the two sides attacks, the other is in position.</summary>
     public static bool HasAttacker(VictoryCondition v) => v is VictoryCondition.Envelopment or VictoryCondition.Manhunt or VictoryCondition.PointDefence or VictoryCondition.Surrounded;
 
+    /// <summary>The name of a game type.</summary>
     public static string Name(VictoryCondition v) => v switch
     {
         VictoryCondition.SeekAndDestroy => "Seek and Destroy", VictoryCondition.KillPoints => "Kill Points", VictoryCondition.KeyPositions => "Key Positions",
@@ -46,6 +48,7 @@ public static class GameTypes
         4 => VictoryCondition.TopSecret, 5 => VictoryCondition.Demolition, _ => VictoryCondition.HoldUntilRelieved
     };
 
+    /// <summary>The game type of a battlefield file, or null when it has none.</summary>
     private static VictoryCondition? Of(XElement root) =>
         Enum.TryParse<VictoryCondition>((string?)root.Element("Scenario")?.Attribute("victory"), true, out var v) ? v : null;
 

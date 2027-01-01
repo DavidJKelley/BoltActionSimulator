@@ -11,25 +11,37 @@ using BoltAction.Mobile;
 
 namespace System.Windows
 {
+    /// <summary>Whether a control is shown, or keeps its room without being seen, or takes none.</summary>
     public enum Visibility { Visible, Hidden, Collapsed }
+    /// <summary>Where a control stands in the width it is given.</summary>
     public enum HorizontalAlignment { Stretch, Left, Center, Right }
+    /// <summary>Where a control stands in the height it is given.</summary>
     public enum VerticalAlignment { Stretch, Top, Center, Bottom }
+    /// <summary>Whether a width is fixed or a share of the free room.</summary>
     public enum GridUnitType { Pixel, Star }
+    /// <summary>Without a meaning here: windows fill the screen.</summary>
     public enum ResizeMode { CanResize, NoResize }
+    /// <summary>Whether a window is only as high as what is in it.</summary>
     public enum SizeToContent { Manual, Height }
+    /// <summary>Without a meaning here: windows fill the screen.</summary>
     public enum WindowStartupLocation { CenterOwner, CenterScreen }
 
+    /// <summary>The width of a column.</summary>
     public readonly record struct GridLength(double Value, GridUnitType Type) { public GridLength(double pixels) : this(pixels, GridUnitType.Pixel) { } }
 
     /// <summary>A style of the Windows theme: here the name of a class in the style sheet.</summary>
     public sealed record Style(string Name);
 
+    /// <summary>What an event brings along.</summary>
     public class RoutedEventArgs : EventArgs { public bool Handled { get; set; } public RoutedEvent? RoutedEvent { get; set; } public object? OriginalSource { get; init; } }
+    /// <summary>Stands for a kind of event.</summary>
     public sealed class RoutedEvent;
     public delegate void RoutedEventHandler(object sender, RoutedEventArgs e);
+    /// <summary>The value of a slider before and after a change.</summary>
     public sealed class RoutedPropertyChangedEventArgs<T>(T old, T now) : RoutedEventArgs { public T OldValue { get; } = old; public T NewValue { get; } = now; }
     public delegate void RoutedPropertyChangedEventHandler<T>(object sender, RoutedPropertyChangedEventArgs<T> e);
 
+    /// <summary>Holds the colours and styles that the windows look up by name.</summary>
     public sealed class Application
     {
         public static Application Current { get; } = new();
@@ -44,6 +56,7 @@ namespace System.Windows
         public object FindResource(string key) => Theme.TryGetValue(key, out var known) ? known : Theme[key] = new Style(key);
     }
 
+    /// <summary>A control. It has a number under which the page knows it, and describes itself to the page when it changed.</summary>
     public abstract class UIElement
     {
         private static int _last;
@@ -94,6 +107,7 @@ namespace System.Windows
         }
     }
 
+    /// <summary>A control with a size, a place and events. One that overrides OnRender is drawn on a canvas in the page.</summary>
     public class FrameworkElement : UIElement
     {
         private Thickness? _margin, _padding;
@@ -156,6 +170,7 @@ namespace System.Windows
         /// <summary>The words of the Windows game, for somebody without a mouse.</summary>
         protected static string Touch(string text) => TouchWords.Of(text);
 
+        /// <summary>The control's look as CSS.</summary>
         internal virtual string StyleText()
         {
             var b = new Text.StringBuilder();
@@ -280,6 +295,7 @@ namespace System.Windows
             return _result;
         }
 
+        /// <summary>Closes the window and goes on with the one below it.</summary>
         public void Close()
         {
             if (_closed) return;
@@ -309,12 +325,18 @@ namespace System.Windows
 
 namespace System.Windows.Input
 {
+    /// <summary>The keys that the shared code asks for.</summary>
     public enum Key { None, S, Z, Escape, Enter, Delete, Left, Right, Up, Down, Space }
     [Flags] public enum ModifierKeys { None, Control }
+    /// <summary>Whether the button, or here the finger, is down.</summary>
     public enum MouseButtonState { Released, Pressed }
+    /// <summary>Without a meaning here: a finger has no cursor.</summary>
     public sealed class Cursor;
+    /// <summary>The cursors that the shared code names.</summary>
     public static class Cursors { public static readonly Cursor Cross = new(), Wait = new(); }
+    /// <summary>No key is ever held down on a phone.</summary>
     public static class Keyboard { public static ModifierKeys Modifiers => ModifierKeys.None; }
+    /// <summary>The finger takes the place of the mouse.</summary>
     public static class Mouse
     {
         private static Cursor? _cursor;
@@ -326,12 +348,19 @@ namespace System.Windows.Input
             set { if (_cursor == value) return; _cursor = value; Bridge.Send($"[\"busy\",{(value is null ? 0 : 1)}]"); Bridge.Flush(); }
         }
     }
+    /// <summary>Stands for the mouse.</summary>
     public sealed class MouseDevice;
+    /// <summary>Where the finger is.</summary>
     public class MouseEventArgs(Point at) : RoutedEventArgs { public Point GetPosition(object by) => at; public MouseButtonState RightButton => MouseButtonState.Released; }
+    /// <summary>A finger that touches or leaves the screen.</summary>
     public sealed class MouseButtonEventArgs(Point at, int times = 1) : MouseEventArgs(at) { public int ClickCount { get; } = times; }
+    /// <summary>A turn of the wheel, which a phone does not have.</summary>
     public sealed class MouseWheelEventArgs(MouseDevice device, int time, int delta) : RoutedEventArgs { public int Delta { get; } = delta; public int Timestamp { get; } = time; public MouseDevice MouseDevice { get; } = device; }
+    /// <summary>A key that was pressed.</summary>
     public sealed class KeyEventArgs(Key key) : RoutedEventArgs { public Key Key { get; } = key; }
+    /// <summary>A field was entered or left.</summary>
     public sealed class KeyboardFocusChangedEventArgs : RoutedEventArgs;
+    /// <summary>Letters that were typed.</summary>
     public sealed class TextCompositionEventArgs(string text) : RoutedEventArgs { public string Text { get; } = text; }
     public delegate void MouseWheelEventHandler(object sender, MouseWheelEventArgs e);
     public delegate void MouseButtonEventHandler(object sender, MouseButtonEventArgs e);
@@ -340,14 +369,17 @@ namespace System.Windows.Input
 
 namespace System.Windows.Automation
 {
+    /// <summary>Names for screen readers.</summary>
     public static class AutomationProperties { public static void SetName(FrameworkElement e, string name) => e.ToolTip ??= name; }
 }
 
 namespace System.Windows.Documents
 {
+    /// <summary>A piece of a text with a look of its own.</summary>
     public abstract class Inline { public Brush? Foreground { get; init; } public FontWeight? FontWeight { get; init; } internal abstract string Words { get; } }
     public sealed class Run(string text) : Inline { internal override string Words => text; }
     public sealed class LineBreak : Inline { internal override string Words => "\n"; }
+    /// <summary>A link inside a text.</summary>
     public sealed class Hyperlink(Run run) : Inline
     {
         public string? ToolTip { get; init; }
@@ -355,6 +387,7 @@ namespace System.Windows.Documents
         internal void Press() => Click?.Invoke(this, new());
         internal override string Words => run.Words;
     }
+    /// <summary>The pieces of a text.</summary>
     public sealed class InlineCollection(Action changed) : IEnumerable<Inline>
     {
         private readonly List<Inline> _all = [];
@@ -373,11 +406,14 @@ namespace System.Windows.Controls.Primitives
 
 namespace System.Windows.Controls
 {
+    /// <summary>Whether controls stand below or beside each other.</summary>
     public enum Orientation { Vertical, Horizontal }
+    /// <summary>The side a control keeps to.</summary>
     public enum Dock { Left, Top, Right, Bottom }
 
     // ==================================================================== Panels
 
+    /// <summary>The controls inside another one.</summary>
     public sealed class UIElementCollection(UIElement parent, Action changed) : IEnumerable
     {
         private readonly List<UIElement> _all = [];
@@ -389,6 +425,7 @@ namespace System.Windows.Controls
         public IEnumerator GetEnumerator() => _all.GetEnumerator();
     }
 
+    /// <summary>A control that holds others. The style sheet of the page lays them out.</summary>
     public abstract class Panel : FrameworkElement
     {
         public UIElementCollection Children { get; }
@@ -410,6 +447,7 @@ namespace System.Windows.Controls
         internal override IEnumerable<UIElement> Kids => Children.All.Where(e => !Right(e)).Concat(Children.All.Where(Right).Reverse());
     }
 
+    /// <summary>A column of a grid.</summary>
     public sealed class ColumnDefinition { public GridLength Width { get; set; } = new(1, GridUnitType.Star); }
 
     /// <summary>Cells side by side. A row with too many of them for a phone is broken up, and every cell gets the heading of its column.</summary>
@@ -442,6 +480,7 @@ namespace System.Windows.Controls
         internal void Rename() => Touch();
     }
 
+    /// <summary>A page behind a tab.</summary>
     public sealed class Tab : Panel
     {
         private string _title = "";
@@ -450,6 +489,7 @@ namespace System.Windows.Controls
         internal void Redraw() => Touch();
     }
 
+    /// <summary>A control that holds a text or one other control.</summary>
     public class ContentControl : FrameworkElement
     {
         private object? _content;
@@ -462,12 +502,14 @@ namespace System.Windows.Controls
         internal override void Describe(Json to) { base.Describe(to); if (_content is not null and not UIElement) to.Text("x", Touch(_content.ToString()!)); }
     }
 
+    /// <summary>Something that can be longer than the screen.</summary>
     public sealed class ScrollViewer : ContentControl
     {
         internal override string Classes => "scroll";
         public void ScrollToTop() => Bridge.Send($"[\"top\",{Id}]");
     }
 
+    /// <summary>A frame around another control.</summary>
     public class Border : FrameworkElement
     {
         private UIElement? _child;
@@ -475,6 +517,7 @@ namespace System.Windows.Controls
         internal override IEnumerable<UIElement> Kids => _child is null ? [] : [_child];
     }
 
+    /// <summary>A section that opens and closes.</summary>
     public sealed class Expander : ContentControl
     {
         public string Header { get; set; } = "";
@@ -484,6 +527,7 @@ namespace System.Windows.Controls
 
     // ==================================================================== Words and buttons
 
+    /// <summary>A text to read.</summary>
     public sealed class TextBlock : FrameworkElement
     {
         private string _text = "";
@@ -505,6 +549,7 @@ namespace System.Windows.Controls
         internal override void Got(string what, JsonElement m) { if (what == "link" && _inlines.ElementAtOrDefault(m.GetProperty("n").GetInt32()) is Hyperlink h) h.Press(); }
     }
 
+    /// <summary>A button.</summary>
     public class Button : ContentControl
     {
         public event RoutedEventHandler? Click;
@@ -528,6 +573,7 @@ namespace System.Windows.Controls
         internal override void Got(string what, JsonElement m) { if (what == "file") Chosen?.Invoke(m.GetProperty("name").GetString()!, Convert.FromBase64String(m.GetProperty("data").GetString()!)); }
     }
 
+    /// <summary>A box to tick.</summary>
     public sealed class CheckBox : ContentControl
     {
         private bool? _on = false;
@@ -538,6 +584,7 @@ namespace System.Windows.Controls
         internal override void Got(string what, JsonElement m) { if (what == "set") { IsChecked = m.GetProperty("on").GetBoolean(); Click?.Invoke(this, new()); } }
     }
 
+    /// <summary>A slider.</summary>
     public sealed class Slider : FrameworkElement
     {
         private double _value, _min, _max = 10;
@@ -553,6 +600,7 @@ namespace System.Windows.Controls
         internal override void Got(string what, JsonElement m) { if (what == "set") Value = m.GetProperty("n").GetDouble(); }
     }
 
+    /// <summary>A bar that fills up.</summary>
     public sealed class ProgressBar : FrameworkElement
     {
         private double _value;
@@ -562,6 +610,7 @@ namespace System.Windows.Controls
         internal override void Describe(Json to) { base.Describe(to); to.Number("n", Maximum > 0 ? Math.Clamp(_value / Maximum, 0, 1) : 0); }
     }
 
+    /// <summary>A picture.</summary>
     public sealed class Image : FrameworkElement
     {
         private ImageSource? _source;
@@ -572,9 +621,11 @@ namespace System.Windows.Controls
 
     // ==================================================================== Fields
 
+    /// <summary>A text was changed.</summary>
     public sealed class TextChangedEventArgs : RoutedEventArgs;
     public delegate void TextChangedEventHandler(object sender, TextChangedEventArgs e);
 
+    /// <summary>A field to type in.</summary>
     public sealed class TextBox : FrameworkElement
     {
         private string _text = "";
@@ -630,9 +681,11 @@ namespace System.Windows.Controls
 
     // ==================================================================== Lists
 
+    /// <summary>Another line was chosen.</summary>
     public sealed class SelectionChangedEventArgs : RoutedEventArgs;
     public delegate void SelectionChangedEventHandler(object sender, SelectionChangedEventArgs e);
 
+    /// <summary>The lines of a list.</summary>
     public sealed class ItemCollection(Action changed) : IEnumerable
     {
         internal IList Source = new List<object>();
@@ -690,8 +743,10 @@ namespace System.Windows.Controls
         internal void Pick(int i) { if (i < Items.Count) SelectedItem = Items[i]; }
     }
 
+    /// <summary>A line of a list that is written out in code.</summary>
     public sealed class ComboBoxItem { public object? Content { get; init; } public object? Tag { get; init; } public override string ToString() => Content?.ToString() ?? ""; }
 
+    /// <summary>A list that opens to choose from.</summary>
     public sealed class ComboBox : ItemsControl
     {
         public bool IsDropDownOpen => false;
@@ -704,6 +759,7 @@ namespace System.Windows.Controls
         internal override void Got(string what, JsonElement m) { if (what == "pick") { Stale = true; Pick(m.GetProperty("n").GetInt32()); } }
     }
 
+    /// <summary>A list whose rows are always seen.</summary>
     public sealed class ListBox : ItemsControl
     {
         /// <summary>Says what a line looks like. The game sets it.</summary>

@@ -12,6 +12,7 @@ namespace BoltAction.Android;
 /// <summary>The only screen of the app: a web view that shows the page of the game. The game itself runs beside it in this process.</summary>
 [Activity(Label = "@string/app_name", MainLauncher = true, Exported = true, LaunchMode = LaunchMode.SingleTask, WindowSoftInputMode = SoftInput.AdjustResize,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.SmallestScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation | ConfigChanges.UiMode | ConfigChanges.Density | ConfigChanges.FontScale)]
+/// <summary>The Android app: one screen with a web view that fills it. The game runs in the same process, beside it.</summary>
 public sealed class MainActivity : Activity, IPhone
 {
     private const string Page = "file:///android_asset/web/index.html";
@@ -40,6 +41,7 @@ public sealed class MainActivity : Activity, IPhone
         ShowPage();
     }
 
+    /// <summary>Makes the web view and loads the page.</summary>
     private void ShowPage()
     {
         _port = null;
@@ -57,6 +59,7 @@ public sealed class MainActivity : Activity, IPhone
 
     // ==================================================================== The page
 
+    /// <summary>Gives the page its files out of the app, and lets nothing else be loaded.</summary>
     private sealed class Client(MainActivity owner) : WebViewClient
     {
         /// <summary>The page is there: it gets a line to the game.</summary>
@@ -80,11 +83,13 @@ public sealed class MainActivity : Activity, IPhone
         }
     }
 
+    /// <summary>Hears the messages of the page.</summary>
     private sealed class Ear : WebMessagePort.WebMessageCallback
     {
         public override void OnMessage(WebMessagePort? port, WebMessage? message) { if (message?.Data is { } text) Bridge.Receive(text); }
     }
 
+    /// <summary>Opens the phone's own window to choose a file.</summary>
     private sealed class Chrome(MainActivity owner) : WebChromeClient
     {
         public override bool OnShowFileChooser(WebView? view, IValueCallback? chosen, FileChooserParams? what)
@@ -107,9 +112,11 @@ public sealed class MainActivity : Activity, IPhone
         _chosen = null;
     }
 
+    /// <summary>Keeps the game clear of the camera, the bars and the keyboard.</summary>
     [System.Runtime.Versioning.SupportedOSPlatform("android30.0")]
     private sealed class Edges : Java.Lang.Object, View.IOnApplyWindowInsetsListener
     {
+        /// <summary>Tells how much room they take.</summary>
         public WindowInsets OnApplyWindowInsets(View v, WindowInsets insets)
         {
             var i = insets.GetInsets(WindowInsets.Type.SystemBars() | WindowInsets.Type.DisplayCutout() | WindowInsets.Type.Ime());
@@ -120,6 +127,7 @@ public sealed class MainActivity : Activity, IPhone
 
     // ==================================================================== The phone
 
+    /// <summary>The gesture to go back, on newer versions of Android.</summary>
     [System.Runtime.Versioning.SupportedOSPlatform("android33.0")]
     private sealed class BackGesture(Action back) : Java.Lang.Object, global::Android.Window.IOnBackInvokedCallback { public void OnBackInvoked() => back(); }
 
@@ -133,12 +141,14 @@ public sealed class MainActivity : Activity, IPhone
     protected override void OnResume() { base.OnResume(); _web.OnResume(); }
     protected override void OnDestroy() { _port = null; _web.Destroy(); base.OnDestroy(); }
 
+    /// <summary>Passes messages to the page.</summary>
     public void Post(string json) => RunOnUiThread(() =>
     {
         try { _port?.PostMessage(new WebMessage(json)); }
         catch (Java.Lang.IllegalStateException) { } // the page is just going away
     });
 
+    /// <summary>Opens the phone's list of apps to send a file to.</summary>
     public void Share(string path) => RunOnUiThread(() =>
     {
         var file = Uri.Parse($"content://{PackageName}.files/{Uri.Encode(FileLender.Lend(path))}")!;
@@ -150,6 +160,7 @@ public sealed class MainActivity : Activity, IPhone
         StartActivity(Intent.CreateChooser(send, System.IO.Path.GetFileName(path)));
     });
 
+    /// <summary>Opens a link in the browser.</summary>
     public void OpenLink(string address) => RunOnUiThread(() =>
     {
         if (!address.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) return;
@@ -157,7 +168,9 @@ public sealed class MainActivity : Activity, IPhone
         catch (ActivityNotFoundException) { }
     });
 
+    /// <summary>Copies a text.</summary>
     public void Copy(string text) => RunOnUiThread(() => ((ClipboardManager)GetSystemService(ClipboardService)!).PrimaryClip = ClipData.NewPlainText("Bolt Action", text));
+    /// <summary>Keeps the screen on, or lets it go dark again.</summary>
     public void KeepAwake(bool on) => RunOnUiThread(() => { if (on) Window!.AddFlags(WindowManagerFlags.KeepScreenOn); else Window!.ClearFlags(WindowManagerFlags.KeepScreenOn); });
     /// <summary>The app goes to the background, and the game stays as it is.</summary>
     public void Leave() => RunOnUiThread(() => MoveTaskToBack(true));

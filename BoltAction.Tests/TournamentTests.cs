@@ -2,6 +2,7 @@ using BoltAction.Core;
 
 namespace BoltAction.Tests;
 
+/// <summary>Tournaments: who plays whom, and the ranking.</summary>
 public class TournamentTests
 {
     private static string In(params string[] path) => Path.Combine([FullGameTests.Data, .. path]);

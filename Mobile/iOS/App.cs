@@ -6,19 +6,23 @@ using WebKit;
 
 namespace BoltAction.Apple;
 
+/// <summary>Where the iPhone app starts.</summary>
 internal static class Program { private static void Main(string[] args) => UIApplication.Main(args, null, typeof(AppDelegate)); }
 
+/// <summary>Tells iOS which class looks after the window.</summary>
 [Register("AppDelegate")]
 public sealed class AppDelegate : UIApplicationDelegate
 {
     public override bool FinishedLaunching(UIApplication application, NSDictionary? options) => true;
 }
 
+/// <summary>Makes the window with the web view.</summary>
 [Register("SceneDelegate")]
 public sealed class SceneDelegate : UIResponder, IUIWindowSceneDelegate
 {
     [Export("window")] public UIWindow? Window { get; set; }
 
+    /// <summary>The app is opened.</summary>
     [Export("scene:willConnectToSession:options:")]
     public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions options)
     {
@@ -71,12 +75,15 @@ public sealed class GameController : UIViewController, IPhone
 
     public override UIStatusBarStyle PreferredStatusBarStyle() => UIStatusBarStyle.LightContent;
 
+    /// <summary>Hears the messages of the page.</summary>
     private sealed class Ear : NSObject, IWKScriptMessageHandler
     {
+        /// <summary>Passes a message on to the game.</summary>
         [Export("userContentController:didReceiveScriptMessage:")]
         public void DidReceiveScriptMessage(WKUserContentController all, WKScriptMessage message) => Bridge.Receive(message.Body.ToString()!);
     }
 
+    /// <summary>Keeps the web view on the game's own page.</summary>
     private sealed class Guide : WKNavigationDelegate
     {
         /// <summary>The page is the only one that is ever shown.</summary>
@@ -89,8 +96,10 @@ public sealed class GameController : UIViewController, IPhone
 
     // ==================================================================== The phone
 
+    /// <summary>Passes messages to the page.</summary>
     public void Post(string json) => BeginInvokeOnMainThread(() => _web.EvaluateJavaScript($"receive({json})", null!));
 
+    /// <summary>Opens the phone's list of apps to send a file to.</summary>
     public void Share(string path) => BeginInvokeOnMainThread(() =>
     {
         var sheet = new UIActivityViewController([NSUrl.FromFilename(path)], null!);
@@ -104,13 +113,16 @@ public sealed class GameController : UIViewController, IPhone
         (PresentedViewController ?? this).PresentViewController(sheet, true, null);
     });
 
+    /// <summary>Opens a link in the browser.</summary>
     public void OpenLink(string address) => BeginInvokeOnMainThread(() =>
     {
         if (address.StartsWith("https://", StringComparison.OrdinalIgnoreCase) && NSUrl.FromString(address) is { } url)
             UIApplication.SharedApplication.OpenUrl(url, new UIApplicationOpenUrlOptions(), null);
     });
 
+    /// <summary>Copies a text.</summary>
     public void Copy(string text) => BeginInvokeOnMainThread(() => UIPasteboard.General.String = text);
+    /// <summary>Keeps the screen on, or lets it go dark again.</summary>
     public void KeepAwake(bool on) => BeginInvokeOnMainThread(() => UIApplication.SharedApplication.IdleTimerDisabled = on);
     /// <summary>An iPhone has no back button, and apps there do not close themselves.</summary>
     public void Leave() { }

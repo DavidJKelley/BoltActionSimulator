@@ -11,6 +11,7 @@ public sealed class Store(string folder, ILogger<Store> log)
 
     private string PathOf(string kind, string id) => Path.Combine(folder, kind, id + ".json");
 
+    /// <summary>Everything of one kind that was kept.</summary>
     public IEnumerable<T> Load<T>(string kind)
     {
         var dir = Directory.CreateDirectory(Path.Combine(folder, kind));
@@ -23,6 +24,7 @@ public sealed class Store(string folder, ILogger<Store> log)
         }
     }
 
+    /// <summary>Keeps an item, in place of an older one with the same id.</summary>
     public void Save<T>(string kind, string id, T item)
     {
         var path = PathOf(kind, id);
@@ -30,5 +32,6 @@ public sealed class Store(string folder, ILogger<Store> log)
         File.Move(path + ".new", path, true);
     }
 
+    /// <summary>Throws an item away.</summary>
     public void Delete(string kind, string id) => File.Delete(PathOf(kind, id));
 }

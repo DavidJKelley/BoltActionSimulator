@@ -38,6 +38,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(1) };
     private (string Name, int Delay) _speed = ("NORMAL", 450);
 
+    /// <summary>Builds the window and connects the table to it.</summary>
     public MainWindow()
     {
         InitializeComponent();
@@ -191,6 +192,7 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Shows an event of the game: the log, the effects, the sounds, and a pause to follow it.</summary>
     private async Task OnEvent(Game game, GameEvent e)
     {
         if (_game != game || _onlineEnd is not null) throw new OperationCanceledException();
@@ -267,6 +269,7 @@ public partial class MainWindow : Window
         ShowOnline();
     }
 
+    /// <summary>The line about the other player and the connection.</summary>
     private void ShowOnline()
     {
         OnlinePanel.Visibility = _online is null ? Visibility.Collapsed : Visibility.Visible;
@@ -298,6 +301,7 @@ public partial class MainWindow : Window
         catch (Exception ex) when (ex is OnlineException or HttpRequestException or TaskCanceledException) { StatusText.Text = ex is OnlineException ? ex.Message : "The server does not answer. Try again."; }
     }
 
+    /// <summary>Shows the state of the game everywhere.</summary>
     private void RefreshAll()
     {
         foreach (var r in _mine.Concat(_enemy))
@@ -312,6 +316,7 @@ public partial class MainWindow : Window
         ShowUnit(Table.Hovered ?? _selected);
     }
 
+    /// <summary>The panel with the turn, the victory points, the kills and the dice in the bag.</summary>
     private void ShowScore()
     {
         if (_game is not { } g)
@@ -340,6 +345,7 @@ public partial class MainWindow : Window
 
     // ======================================================================== Questions
 
+    /// <summary>Shows the game's question with its buttons, or how the game stands when there is none.</summary>
     private void ShowPrompt(Prompt? p)
     {
         _prompt = p;
@@ -440,6 +446,7 @@ public partial class MainWindow : Window
         RefreshAll();
     }
 
+    /// <summary>The buttons for the orders the selected unit can be given.</summary>
     private void ShowOrders(Prompt p)
     {
         Choices.Children.Clear();
@@ -509,6 +516,7 @@ public partial class MainWindow : Window
         RefreshAll();
     }
 
+    /// <summary>The panel with a unit's state, weapons and rules.</summary>
     private void ShowUnit(Unit? u)
     {
         _shown = u;
@@ -535,6 +543,7 @@ public partial class MainWindow : Window
 
     // ======================================================================== The table
 
+    /// <summary>What a click at this point would do, for the picture under the mouse.</summary>
     private Preview? PreviewAt(Vec2 p, double? facing)
     {
         if (_prompt is not { Unit: { } u } q || _game is not { } g) return null;
@@ -587,6 +596,7 @@ public partial class MainWindow : Window
         return null;
     }
 
+    /// <summary>Answers the question with a click on the table, or selects a unit.</summary>
     private void Table_Clicked(Vec2 p, double? facing)
     {
         if (_game is not { } g) return;

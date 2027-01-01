@@ -18,8 +18,10 @@ public sealed class Drift : Canvas
     /// <summary>How well it can be seen: 1 suits a background with controls on it.</summary>
     public double Strength { get; set; } = 1;
 
+    /// <summary>Windows is set to show animations.</summary>
     public static bool Allowed => SystemParameters.ClientAreaAnimation;
 
+    /// <summary>Starts when the window is shown and stops when it is closed.</summary>
     public Drift()
     {
         (IsHitTestVisible, ClipToBounds) = (false, true);

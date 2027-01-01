@@ -2,6 +2,7 @@ using System.Windows.Controls;
 
 namespace BoltAction.App;
 
+/// <summary>The screen for a new game on the phone. What it does is in the Windows version's NewGameWindow.xaml.cs.</summary>
 public partial class NewGameWindow
 {
     private readonly ListBox MineList = new() { Class = "grow" }, EnemyList = new() { Class = "grow" }, FieldList = new() { Class = "grow" };

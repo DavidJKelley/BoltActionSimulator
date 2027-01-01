@@ -3,38 +3,56 @@ namespace BoltAction.Core;
 /// <summary>A weapon's line in the third edition weapons chart.</summary>
 public sealed record Weapon
 {
+    /// <summary>The name that army files use.</summary>
     public required string Id { get; init; }
+    /// <summary>The name for people.</summary>
     public required string Name { get; init; }
+    /// <summary>How far it fires, in inches.</summary>
     public double Range { get; init; }
+    /// <summary>The distance below which it cannot fire, in inches.</summary>
     public double MinRange { get; init; }
+    /// <summary>Shots at the full rate of fire.</summary>
     public int Shots { get; init; } = 1;
+    /// <summary>Penetration: added to the roll to wound or to damage.</summary>
     public int Pen { get; init; }
     /// <summary>Diameter of the HE template in inches; 0 when the weapon has no HE shell.</summary>
     public int He { get; init; }
     /// <summary>Heavy weapons pin armour and take the armour modifiers for range and facing.</summary>
     public bool Heavy { get; init; }
+    /// <summary>Fires on the move without a penalty, and is good in an assault.</summary>
     public bool Assault { get; init; }
+    /// <summary>Needs a second man to serve it.</summary>
     public bool Team { get; init; }
+    /// <summary>Fires to the front only, and not after moving.</summary>
     public bool Fixed { get; init; }
+    /// <summary>Penetrates as well at long range as close by.</summary>
     public bool ShapedCharge { get; init; }
+    /// <summary>Is used up when it has fired.</summary>
     public bool OneShot { get; init; }
+    /// <summary>Ignores cover and frightens its target.</summary>
     public bool Flamethrower { get; init; }
     /// <summary>Mortars: indirect fire only.</summary>
     public bool Mortar { get; init; }
     /// <summary>Howitzers: direct fire, or indirect fire between IndirectMin and IndirectMax.</summary>
     public bool Howitzer { get; init; }
+    /// <summary>The shortest distance for indirect fire.</summary>
     public double IndirectMin { get; init; }
+    /// <summary>The longest distance for indirect fire.</summary>
     public double IndirectMax { get; init; }
     /// <summary>+1 to hit vehicles when the firer has not moved.</summary>
     public bool AntiTankGun { get; init; }
+    /// <summary>Picks its target: easier to hit with, and no saves from cover.</summary>
     public bool Sniper { get; init; }
+    /// <summary>Fires fewer shots from a vehicle.</summary>
     public bool MachineGun { get; init; }
+    /// <summary>Counts as a rifle for the national rules about them.</summary>
     public bool Rifle { get; init; }
     /// <summary>Heavy guns cannot be moved by their crew.</summary>
     public bool Immobile { get; init; }
 
     /// <summary>Pen added up to half range, and (in place of the usual -1) beyond it.</summary>
     public int ShortPen { get; init; }
+    /// <summary>Added to the penetration beyond half range.</summary>
     public int LongPen { get; init; } = -1;
     /// <summary>Where the ShortPen ends, when that is not at half range.</summary>
     public double ShortRange { get; init; }
@@ -49,6 +67,7 @@ public sealed record Weapon
     /// <summary>The kind of gun this counts as for towing.</summary>
     public string TowAs { get => field ?? Id; init; }
 
+    /// <summary>The longest distance it can fire at in any way.</summary>
     public double MaxRange => Math.Max(Range, IndirectMax);
     public override string ToString() => Name;
 }
@@ -119,17 +138,23 @@ public static class WeaponChart
         new() { Id = "DemolitionCharge", Name = "Demolition charge", Range = 3, He = 3, Heavy = true, OneShot = true },
     }.ToDictionary(w => w.Id, StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Every weapon of the chart.</summary>
     public static IEnumerable<Weapon> All => ById.Values;
 
+    /// <summary>The weapon with this id, or null.</summary>
     public static Weapon? Find(string id) => ById.GetValueOrDefault(id.Trim());
 }
 
 /// <summary>What an HE shell of a given template size does. Size 5 stands for the largest shells: a 4" template with more pins and hits.</summary>
 public static class HeTable
 {
+    /// <summary>Added to the roll to wound or damage.</summary>
     public static int Pen(int size) => Math.Min(size, 4);
+    /// <summary>Rolls for the pins that a hit puts on its target.</summary>
     public static int RollPins(int size, Dice d) => size > 4 ? d.D6() : size <= 2 ? d.D2() : d.D3();
+    /// <summary>The average of RollPins, for forecasts.</summary>
     public static double AveragePins(int size) => size > 4 ? 3.5 : size <= 2 ? 1.5 : 2;
+    /// <summary>Rolls for the hits on a unit inside a building.</summary>
     public static int RollBuildingHits(int size, Dice d) => size switch
     {
         1 => d.D3(),
@@ -138,6 +163,7 @@ public static class HeTable
         > 4 => d.D6() + d.D6() + d.D6() + d.D6(),
         _ => d.D6() + d.D6() + d.D6()
     };
+    /// <summary>The average of RollBuildingHits, for forecasts.</summary>
     public static double AverageBuildingHits(int size) => size switch { 1 => 2, 2 => 3.5, 3 => 7, > 4 => 14, _ => 10.5 };
 }
 
@@ -145,8 +171,12 @@ public static class HeTable
 public class Dice(int seed)
 {
     private readonly Random _random = new(seed);
+    /// <summary>A die with six sides.</summary>
     public virtual int D6() => _random.Next(1, 7);
+    /// <summary>A D6 halved.</summary>
     public int D3() => (D6() + 1) / 2;
+    /// <summary>A D6 that gives 1 or 2.</summary>
     public int D2() => (D6() + 2) / 3;
+    /// <summary>A number from 0 to one below count, for drawing dice and other choices.</summary>
     public virtual int Pick(int count) => _random.Next(count);
 }

@@ -8,9 +8,11 @@ public sealed record Product(string Title, Uri Page);
 /// <summary>Where the models of the army book units are sold, read from Data\Shop.xml. Units that are not sold have no product.</summary>
 public sealed class Shop
 {
+    /// <summary>Every link starts with this.</summary>
     public const string Site = "https://store.warlordgames.com/products/";
     private readonly Dictionary<string, Product> _products = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The products by the key of the unit.</summary>
     public IReadOnlyDictionary<string, Product> Products => _products;
 
     /// <param name="entry">The key of the unit in the army books, such as "germany/tiger-i".</param>
@@ -23,6 +25,7 @@ public sealed class Shop
         catch (Exception ex) when (ex is System.Xml.XmlException or IOException or UnauthorizedAccessException) { return new(); }
     }
 
+    /// <summary>Reads the links from XML.</summary>
     public static Shop Read(XElement root)
     {
         var shop = new Shop();

@@ -10,6 +10,7 @@ namespace BoltAction.App;
 /// <summary>Reads lists that army builders print as PDF, and writes such lists.</summary>
 internal static class ListFile
 {
+    /// <summary>Reads a list from a PDF, or tells the player why it cannot be read.</summary>
     public static ImportedList? Read(Window owner, string path)
     {
         // Some lists are pictures of pages; recognising their text takes a second or two
@@ -38,6 +39,7 @@ internal static class ListFile
         return dialog.ShowDialog(owner) == true && ExportTo(owner, army, dialog.FileName) ? $"Exported {dialog.FileName}" : null;
     }
 
+    /// <summary>Writes an army as a PDF.</summary>
     public static bool ExportTo(Window owner, XElement army, string path)
     {
         try
@@ -53,6 +55,7 @@ internal static class ListFile
         }
     }
 
+    /// <summary>Tells the player how the import went and what to check.</summary>
     public static void Tell(Window owner, ImportedList list) => HelmDialog.Show(owner, list.Summary, $"{(string?)list.Army.Attribute("name")} imported",
         MessageBoxButton.OK, list.Exact == list.Units ? MessageBoxImage.Information : MessageBoxImage.Warning);
 }

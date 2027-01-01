@@ -36,6 +36,7 @@ public sealed unsafe class VideoFile : IDisposable
     private static void Set(nint a, in Guid key, int high, int low) { fixed (Guid* k = &key) Check(((delegate* unmanaged<nint, Guid*, long, int>)Method(a, 22))(a, k, (long)high << 32 | (uint)low)); }
     private static void Set(nint a, in Guid key, in Guid value) { fixed (Guid* k = &key, v = &value) Check(((delegate* unmanaged<nint, Guid*, Guid*, int>)Method(a, 24))(a, k, v)); }
 
+    /// <summary>Starts a file with a picture and a sound track.</summary>
     public VideoFile(string path, int width, int height, int rate, int bitsPerSecond, int soundRate)
     {
         (_width, _height, _rate, _soundRate) = (width, height, rate, soundRate);
@@ -109,6 +110,7 @@ public sealed unsafe class VideoFile : IDisposable
         _heard += frames;
     }
 
+    /// <summary>Hands a picture or a piece of sound to Windows.</summary>
     private void Write(int stream, byte* data, int size, long start, long end)
     {
         Check(MFCreateMemoryBuffer(size, out var buffer));
@@ -132,6 +134,7 @@ public sealed unsafe class VideoFile : IDisposable
     /// <summary>Completes the file. Without it the video cannot be played.</summary>
     public void Finish() => Check(((delegate* unmanaged<nint, int>)Method(_writer, 11))(_writer));
 
+    /// <summary>Closes the file.</summary>
     public void Dispose()
     {
         Release(ref _writer);

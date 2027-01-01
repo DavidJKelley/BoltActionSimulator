@@ -10,6 +10,7 @@ public sealed record TournamentSetup(IReadOnlyList<string> Armies, IReadOnlyList
     /// <summary>The game type to play on all of the battlefields; null leaves each its own.</summary>
     public VictoryCondition? GameType { get; init; }
 
+    /// <summary>Every army against every other one once, by their places in the list.</summary>
     public IReadOnlyList<(int First, int Second)> Pairs { get; } =
         [.. from a in Enumerable.Range(0, Armies.Count) from b in Enumerable.Range(a + 1, Armies.Count - a - 1) select (a, b)];
 
@@ -26,6 +27,7 @@ public sealed record TournamentSetup(IReadOnlyList<string> Armies, IReadOnlyList
 /// <param name="Low">The true share is probably between Low and High.</param>
 public sealed record Standing(int Army, string Name, int Points, int Wins, int Draws, int Losses, double Score, double Low, double High, double Kills, double Lost)
 {
+    /// <summary>The games the army played.</summary>
     public int Games => Wins + Draws + Losses;
 }
 
@@ -40,6 +42,7 @@ public sealed class Tournament
     public IReadOnlyList<IReadOnlyList<GameResult>> Games { get; }
     /// <summary>Best first.</summary>
     public IReadOnlyList<Standing> Standings { get; }
+    /// <summary>The ranking and the findings, with charts.</summary>
     public Report Report { get; }
 
     /// <param name="finished">Called after every game with the number of its pairing, from any thread.</param>
@@ -51,6 +54,7 @@ public sealed class Tournament
         return games.All(g => g.Count == 0) ? null : new(setup, armies, games);
     }
 
+    /// <summary>Works out the ranking and the report from games that were played.</summary>
     public Tournament(TournamentSetup setup, IReadOnlyList<Army> armies, IReadOnlyList<IReadOnlyList<GameResult>> games)
     {
         (_setup, _armies, Games) = (setup, [.. armies], games);
@@ -59,6 +63,7 @@ public sealed class Tournament
         Report = Write();
     }
 
+    /// <summary>An army's name; a second army of the same name gets a number.</summary>
     public string Name(int army) => _names[army];
 
     /// <summary>An army's games, with its own number in each: 0 or 1.</summary>
@@ -72,6 +77,7 @@ public sealed class Tournament
         }
     }
 
+    /// <summary>Works out one army's place in the ranking.</summary>
     private Standing Stand(int army)
     {
         var all = Of(army).ToList();
@@ -81,12 +87,14 @@ public sealed class Tournament
             all.Count == 0 ? 0 : all.Average(x => x.Game.KillPoints[x.Me]), all.Count == 0 ? 0 : all.Average(x => x.Game.KillPoints[1 - x.Me]));
     }
 
+    /// <summary>The share of the points an army won: 1 for a win, a half for a draw.</summary>
     private static double Share(IReadOnlyCollection<(GameResult Game, int Me, int Other)> games) =>
         games.Count == 0 ? 0.5 : games.Average(x => x.Game.Winner is not { } w ? 0.5 : w == x.Me ? 1 : 0);
 
     /// <summary>The share of the points an army won against another; null when they have not played.</summary>
     public double? Against(int army, int other) => army == other || Of(army).Where(x => x.Other == other).ToList() is not { Count: > 0 } games ? null : Share(games);
 
+    /// <summary>The range in which the true share lies with 95% certainty (Wilson score interval).</summary>
     private static (double Low, double High) Range(double p, int n)
     {
         if (n == 0) return (0, 1);
@@ -100,8 +108,10 @@ public sealed class Tournament
 
     // ======================================================================== The report
 
+    /// <summary>A share in percent.</summary>
     private static string Percent(double share) => share.ToString("0%", CultureInfo.InvariantCulture);
 
+    /// <summary>Puts the report together.</summary>
     private Report Write()
     {
         var played = Games.Sum(g => g.Count);
@@ -125,6 +135,7 @@ public sealed class Tournament
         return new($"{Standings[0].Name} comes first", $"{_armies.Length} armies, {_setup.Pairs.Count} pairings, {played:#,0} games on {_setup.Fields.Count} battlefield{(_setup.Fields.Count == 1 ? "" : "s")}", blocks);
     }
 
+    /// <summary>What stands out, in sentences.</summary>
     private List<(string, string)> Findings()
     {
         var list = new List<(string, string)>();
@@ -153,6 +164,7 @@ public sealed class Tournament
 
     private const double Names = 214;
 
+    /// <summary>The chart of the scores with their ranges.</summary>
     private Chart Ranking()
     {
         const double row = 30, top = 26, left = Names, right = Chart.Width - 60;
@@ -178,6 +190,7 @@ public sealed class Tournament
         return new("Ranking: " + string.Join(", ", Standings.Select(s => $"{s.Name} {Percent(s.Score)}")), bottom + 6, marks);
     }
 
+    /// <summary>The chart of every army against every other.</summary>
     private Chart Cross()
     {
         var n = Standings.Count;

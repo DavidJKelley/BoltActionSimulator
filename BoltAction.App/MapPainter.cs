@@ -18,6 +18,7 @@ public static class MapPainter
     /// <summary>The size of the table that a ground picture shows, in inches.</summary>
     private const double PictureWidth = 72, PictureHeight = 48;
 
+    /// <summary>The colours of a map.</summary>
     internal sealed record Palette(string[] Trees, string[] Bushes, string Trunk, string Road, string Rut, string Water, string Shore, string Hill, string[] Roofs, string Stone, bool Snow = false, bool FlatRoofs = false);
 
     private static readonly string[] Roofs = ["#8C4A34", "#7A3F30", "#5B5E66", "#94604A"];
@@ -33,6 +34,7 @@ public static class MapPainter
         ["City"] = Green with { Hill = "#8C8878", Road = "#55565A", Rut = "#7A7B7E", Water = "#4A6470", Shore = "#8B8A84", Stone = "#A09A90" }
     };
 
+    /// <summary>The colours that go with a map, or those of green land.</summary>
     internal static Palette Colours(string map) => Palettes.GetValueOrDefault(map, Green);
 
     // ======================================================================== The ground
@@ -122,6 +124,7 @@ public static class MapPainter
 
     private static Pen Line(string colour, double width, double opacity = 1) => new(B(colour, opacity), width) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
 
+    /// <summary>An outline, with round corners if wanted.</summary>
     private static StreamGeometry Shape(IEnumerable<Vec2> points, bool smooth = false)
     {
         var p = points.Select(v => new Point(v.X, v.Y)).ToList();
@@ -182,6 +185,7 @@ public static class MapPainter
         return ((s[0] + s[3]) * 0.5, (s[1] + s[2]) * 0.5, Math.Min(first, second));
     }
 
+    /// <summary>Paints one piece of terrain.</summary>
     private static void Paint(DrawingContext dc, Terrain t, Palette c, bool flat)
     {
         if (flat && t.Type is (TerrainType.Hedge or TerrainType.Wall or TerrainType.AntiTankObstacle or TerrainType.Building or TerrainType.Hill))
@@ -328,6 +332,7 @@ public static class MapPainter
         dc.DrawGeometry(B(colour), null, g);
     }
 
+    /// <summary>Paints a tree from above, with its shadow.</summary>
     private static void Tree(DrawingContext dc, Vec2 p, double size, string colour, bool snow, Random r)
     {
         dc.DrawEllipse(B("#000000", 0.3), null, new(p.X + size * 0.32, p.Y + size * 0.38), size * 0.98, size * 0.92);
@@ -361,6 +366,7 @@ public static class MapPainter
         dc.DrawGeometry(B(Shade(colour, 1.12)), null, Shape(Points(0.55).Select(q => q - new Vec2(size * 0.18, size * 0.2))));
     }
 
+    /// <summary>Paints a building from above, with its roof and shadow.</summary>
     private static void Building(DrawingContext dc, Terrain t, Palette c, Random r)
     {
         var roof = c.Roofs[r.Next(c.Roofs.Length)];

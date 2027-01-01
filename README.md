@@ -5,6 +5,8 @@ A private testing tool; Bolt Action is a game by Warlord Games.
 
 There is a Windows version, which this file describes, and a [phone version](#on-a-phone) with the same rules, armies and battlefields.
 
+The folder `Wiki` holds a longer manual: every feature of the game, how-to guides, and how the program is made. [Its first page](Wiki/Home.md) lists the rest.
+
 ## Run it
 
 Open `BoltActionGame.sln` in Visual Studio 2026 (with the .NET desktop development workload), set **BoltAction.App** as the startup
@@ -154,6 +156,16 @@ matches are kept in memory and in files. `az group delete --name bolt-action` re
 | `BoltAction.App` | The WPF window. `Theming` holds ICOM's Helm theme, copied unchanged; `Film` makes the 3D film with Direct3D and Windows' own video encoder |
 | `Installer` | The installer and uninstaller, and the script that builds them |
 | `Mobile` | The game for Android phones and iPhones. It is not in the solution and is built by itself; see `Mobile\README.md` |
+| `Wiki`, `publish-wiki.ps1` | The pages of the GitHub wiki, and the script that copies them there |
 | `BoltAction.Tests` | Rule checks, and whole games of computer against computer. Run them with `dotnet test -c Release`: a Debug run takes minutes |
+
+Every type in the source, and nearly every member that other classes use, has a documentation comment. Visual Studio shows it when you point at the name.
+
+### Publish the wiki
+
+1. Once: open the *Wiki* tab of the repository on GitHub, press *Create the first page* and then *Save page*. GitHub only makes the place for the pages then.
+2. Run `.\publish-wiki.ps1`. It copies the pages from `Wiki`. Run it again after you change one.
+
+The links between the pages work in the wiki on GitHub, not while you look at the files in the repository.
 
 The movement on the table and behind the windows stops when animation effects are switched off in the Windows settings (Accessibility, Visual effects).

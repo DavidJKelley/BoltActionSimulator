@@ -21,6 +21,7 @@ public partial class OnlineWindow : Window
     /// <summary>The match that started; the window closes with it.</summary>
     public OnlineSession? Session { get; private set; }
 
+    /// <summary>Opens with the choices of the last game.</summary>
     public OnlineWindow(GameSetup? last)
     {
         InitializeComponent();
@@ -125,6 +126,7 @@ public partial class OnlineWindow : Window
         Follow(await client.Join(code, join));
     });
 
+    /// <summary>Lists the games on this server that can be taken up again.</summary>
     private async Task ShowOpenGames() => await Try("", async () =>
     {
         if (!_settings.Players.ContainsKey(OnlineClient.Address(ServerBox.Text).ToString())) return;
@@ -159,6 +161,7 @@ public partial class OnlineWindow : Window
 
     // ======================================================================== Waiting
 
+    /// <summary>Waits until the other player is there and the game can start.</summary>
     private async void Follow(Ticket t)
     {
         var s = _waiting = new OnlineSession(_client!, t);

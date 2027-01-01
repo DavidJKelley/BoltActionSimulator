@@ -3,11 +3,17 @@ using System.Xml.Linq;
 
 namespace BoltAction.Core;
 
+/// <summary>How well something protects against fire. Hard cover saves more often than soft cover.</summary>
 public enum Cover { None, Soft, Hard }
+/// <summary>The kinds of terrain a battlefield file can use. Wrecks and smoke only appear during a game.</summary>
 public enum TerrainType { Woods, Rough, Ruin, Building, Hedge, Wall, AntiTankObstacle, Road, Water, Hill, Wreck, Smoke }
+/// <summary>What terrain does to a line of sight: nothing, hide what is behind it but not what is inside, or block it.</summary>
 public enum Sight { Open, Dense, Blocks }
+/// <summary>What terrain does to movement. MoveOptions.Allows has the table.</summary>
 public enum Ground { Open, Rough, Obstacle, Building, Impassable, Road }
+/// <summary>Whether the armies are set up on the table, come on in the first turn, or start with half their units in reserve.</summary>
 public enum DeploymentType { PreparedPositions, MeetingEngagement, FogOfWar }
+/// <summary>The game types. GameTypes says what each one is called and how it is won.</summary>
 public enum VictoryCondition { SeekAndDestroy, KillPoints, KeyPositions, Breakthrough, TopSecret, Demolition, HoldUntilRelieved, GrandTactical, Envelopment, Manhunt, PointDefence, LandGrab, Surrounded }
 /// <summary>What an objective is: ground to take, documents to bring home, a base to blow up, or the one point that decides the battle.</summary>
 public enum ObjectiveKind { Position, Documents, Base, Strategic }
@@ -15,28 +21,39 @@ public enum ObjectiveKind { Position, Documents, Base, Strategic }
 /// <summary>A piece of terrain: an outline and what it does to movement, sight and saves.</summary>
 public sealed class Terrain
 {
+    /// <summary>What the log calls it.</summary>
     public required string Name { get; init; }
+    /// <summary>What kind of terrain it is. A building that collapses becomes a ruin.</summary>
     public TerrainType Type { get; set; }
+    /// <summary>The corners of its outline, in inches.</summary>
     public required IReadOnlyList<Vec2> Shape { get; init; }
+    /// <summary>The cover it gives to units in it or behind it.</summary>
     public Cover Cover { get; set; }
+    /// <summary>What it does to lines of sight.</summary>
     public Sight Sight { get; set; }
+    /// <summary>What it does to movement. A building that burns becomes impassable.</summary>
     public Ground Ground { get; set; }
     /// <summary>Stops tracked vehicles too (dragon's teeth, bocage).</summary>
     public bool AntiTank { get; init; }
+    /// <summary>The unit inside a building.</summary>
     public Unit? Garrison { get; set; }
 
     private (double MinX, double MinY, double MaxX, double MaxY)? _box;
+    /// <summary>The rectangle around the outline, for quick checks that something is nowhere near.</summary>
     public (double MinX, double MinY, double MaxX, double MaxY) Box =>
         _box ??= (Shape.Min(p => p.X), Shape.Min(p => p.Y), Shape.Max(p => p.X), Shape.Max(p => p.Y));
 
+    /// <summary>Whether a point lies inside the outline.</summary>
     public bool Contains(Vec2 p) => p.X >= Box.MinX && p.X <= Box.MaxX && p.Y >= Box.MinY && p.Y <= Box.MaxY && Geo.Contains(Shape, p);
 
+    /// <summary>Whether a line crosses the terrain or has an end in it.</summary>
     public bool Touches(Vec2 a, Vec2 b)
     {
         if (Math.Max(a.X, b.X) < Box.MinX || Math.Min(a.X, b.X) > Box.MaxX || Math.Max(a.Y, b.Y) < Box.MinY || Math.Min(a.Y, b.Y) > Box.MaxY) return false;
         return Geo.Intersects(Shape, a, b);
     }
 
+    /// <summary>What a kind of terrain does unless the file says otherwise.</summary>
     public static (Cover Cover, Sight Sight, Ground Ground) Defaults(TerrainType t) => t switch
     {
         TerrainType.Woods => (Cover.Soft, Sight.Dense, Ground.Rough),
@@ -54,23 +71,33 @@ public sealed class Terrain
     };
 }
 
+/// <summary>A marker on the table that the game type scores for.</summary>
 public sealed class Objective
 {
+    /// <summary>What the log and the table call it.</summary>
     public required string Name { get; init; }
+    /// <summary>What can be done with it.</summary>
     public ObjectiveKind Kind { get; init; }
+    /// <summary>Where it is now; documents move with their carrier.</summary>
     public Vec2 Position { get; set; }
     /// <summary>For Demolition: the side whose base this is.</summary>
     public int? Owner { get; init; }
+    /// <summary>The side that took it last, or that stands on it; null for nobody.</summary>
     public int? HeldBy { get; set; }
+    /// <summary>The unit that carries the documents.</summary>
     public Unit? Carrier { get; set; }
+    /// <summary>The base was blown up.</summary>
     public bool Destroyed { get; set; }
 }
 
 /// <summary>How the game is set up, how long it lasts and how it is scored. Every number can be set in the XML.</summary>
 public sealed class Scenario
 {
+    /// <summary>The game type.</summary>
     public VictoryCondition Victory { get; init; }
+    /// <summary>How the armies come onto the table.</summary>
     public DeploymentType Deployment { get; init; }
+    /// <summary>The turns that are played for certain.</summary>
     public int Turns { get; init; } = 6;
     /// <summary>D6 score for one extra turn; 7 for never.</summary>
     public int ExtraTurnOn { get; init; } = 4;
@@ -78,8 +105,11 @@ public sealed class Scenario
     public int WinMargin { get; init; } = 1;
     /// <summary>Victory by attrition: units score as many points as they cost, objectives share out the size of the game, and every point needed to win is a tenth of it.</summary>
     public bool Attrition { get; init; }
+    /// <summary>Victory points for each enemy unit destroyed.</summary>
     public int PointsPerUnitDestroyed { get; init; }
+    /// <summary>Victory points for each objective held at the end.</summary>
     public int PointsPerObjective { get; init; }
+    /// <summary>Victory points for each unit in the enemy's zone at the end.</summary>
     public int PointsPerUnitInEnemyZone { get; init; }
     /// <summary>For each unit that left the table over the enemy's edge.</summary>
     public int PointsPerUnitExited { get; init; }
@@ -95,7 +125,9 @@ public sealed class Scenario
     /// <summary>One side attacks a defender who is already in position.</summary>
     public bool OneSided => GameTypes.HasAttacker(Victory);
     private bool HalfAndHalf => Victory is VictoryCondition.Manhunt or VictoryCondition.Surrounded;
+    /// <summary>Units in reserve may come on from anywhere along the table's edge.</summary>
     public bool ReservesFromAnyEdge => HalfAndHalf;
+    /// <summary>Units in reserve may be sent round a flank.</summary>
     public bool AllowsOutflanking => !HalfAndHalf && Victory is not (VictoryCondition.Envelopment or VictoryCondition.LandGrab);
 
     /// <summary>Whether a side's units come on from the edge in the first turn rather than being set up.</summary>
@@ -111,22 +143,31 @@ public sealed class Scenario
 /// <summary>A table with its terrain, deployment zones and scenario, as defined in its XML file.</summary>
 public sealed class Battlefield
 {
+    /// <summary>The name shown in the lists.</summary>
     public required string Name { get; init; }
+    /// <summary>A few words on the battlefield for the player who chooses it.</summary>
     public string Description { get; init; } = "";
     /// <summary>The name of the ground picture, such as Desert. It only changes how the table looks.</summary>
     public string Map { get; init; } = "Grassland";
+    /// <summary>The length of the long edge, in inches.</summary>
     public double Width { get; init; } = 72;
+    /// <summary>The length of the short edge, in inches.</summary>
     public double Height { get; init; } = 48;
+    /// <summary>The pieces of terrain. Wrecks and smoke are added during the game.</summary>
     public List<Terrain> Terrain { get; init; } = [];
+    /// <summary>The markers the game is about.</summary>
     public List<Objective> Objectives { get; init; } = [];
     /// <summary>Deployment zones of side 0 (you) and side 1 (the computer).</summary>
     public required IReadOnlyList<Vec2>[][] Zones { get; init; }
     /// <summary>Radius around the table's centre where nobody deploys (table quarters).</summary>
     public double NeutralCentre { get; init; }
+    /// <summary>The game type and its numbers.</summary>
     public required Scenario Scenario { get; init; }
 
+    /// <summary>The middle of the table.</summary>
     public Vec2 Centre => new(Width / 2, Height / 2);
 
+    /// <summary>Whether a point lies in a side's deployment zone.</summary>
     public bool InZone(int side, Vec2 p) =>
         p.X >= 0 && p.Y >= 0 && p.X <= Width && p.Y <= Height &&
         p.DistanceTo(Centre) >= NeutralCentre && Zones[side].Any(z => Geo.Contains(z, p));
@@ -156,6 +197,7 @@ public sealed class Battlefield
         return home.X < Width / 2 != p.X < Width / 2 || home.Y < Height / 2 != p.Y < Height / 2;
     });
 
+    /// <summary>Reads a battlefield file. A mistake in it is reported with the file's name and the line.</summary>
     public static Battlefield Load(string path)
     {
         try { return Read(Xml.Load(path, "Battlefield")); }
@@ -201,6 +243,7 @@ public sealed class Battlefield
         return field;
     }
 
+    /// <summary>Checks that the battlefield has the objectives and zones that its game type needs.</summary>
     private static void Check(XElement root, Battlefield f)
     {
         var s = f.Scenario;
@@ -217,6 +260,7 @@ public sealed class Battlefield
             if (!f.EntryPoints(side).Any() && !(s.ReservesFromAnyEdge && side != s.Attacker)) throw Xml.Error(root, "each deployment zone must touch a table edge.");
     }
 
+    /// <summary>Reads the scenario. Points that the file leaves out are the usual ones for the game type.</summary>
     private static Scenario ReadScenario(XElement root)
     {
         var e = root.Element("Scenario") ?? throw Xml.Error(root, "a <Scenario> element is missing.");
@@ -251,6 +295,7 @@ public sealed class Battlefield
         return s;
     }
 
+    /// <summary>The deployment zones of both sides, and the radius in the middle where nobody deploys.</summary>
     private static (IReadOnlyList<Vec2>[][], double) ReadZones(XElement root, double w, double h)
     {
         static Vec2[] Rect(double x0, double y0, double x1, double y1) => [new(x0, y0), new(x1, y0), new(x1, y1), new(x0, y1)];
@@ -280,6 +325,7 @@ public sealed class Battlefield
         }
     }
 
+    /// <summary>One piece of terrain: its kind, its shape, and what the file changes about it.</summary>
     private static Terrain ReadTerrain(XElement e)
     {
         if (!Enum.TryParse<TerrainType>(e.Name.LocalName, true, out var type) || type is TerrainType.Wreck or TerrainType.Smoke)

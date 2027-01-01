@@ -9,19 +9,28 @@ public sealed partial class Game
     private readonly IPlayer[] _players;
     private readonly Func<GameEvent, Task>? _onEvent;
 
+    /// <summary>The table and its scenario.</summary>
     public Battlefield Field { get; }
+    /// <summary>The army at the bottom of the table, side 0, and the one at the top, side 1.</summary>
     public Army[] Armies { get; }
+    /// <summary>The rule values this game is played with.</summary>
     public RuleSettings Settings { get; }
+    /// <summary>Where every roll comes from.</summary>
     public Dice Dice { get; }
+    /// <summary>The units of both sides, those that are lost too.</summary>
     public List<Unit> Units { get; } = [];
+    /// <summary>The turn being played, from 1.</summary>
     public int Turn { get; private set; }
     /// <summary>The last turn; one more is played when the extra-turn roll succeeds.</summary>
     public int LastTurn { get; private set; }
+    /// <summary>The game has ended.</summary>
     public bool Over { get; private set; }
     /// <summary>The winning side, or null for a draw. Valid once the game is over.</summary>
     public int? Winner { get; private set; }
+    /// <summary>Everything that happened so far.</summary>
     public List<GameEvent> Log { get; } = [];
 
+    /// <summary>Sets up a game. An army and a battlefield can be used for one game only, because the game changes them.</summary>
     public Game(Battlefield field, Army player, Army computer, IPlayer playerSide, IPlayer computerSide,
         RuleSettings settings, Dice dice, Func<GameEvent, Task>? onEvent = null)
     {
@@ -39,9 +48,12 @@ public sealed partial class Game
             }
     }
 
+    /// <summary>A side's units; without those that are destroyed unless all are asked for.</summary>
     public IEnumerable<Unit> UnitsOf(int side, bool all = false) => Units.Where(u => u.Side == side && (all || !u.Destroyed));
+    /// <summary>The name of a side's army.</summary>
     public string SideName(int side) => Armies[side].Name;
 
+    /// <summary>Logs an event, and waits until whoever watches has shown it.</summary>
     private async Task Say(EventKind kind, string text, Unit? actor = null, Unit? target = null)
     {
         var e = new GameEvent(kind, text, actor, target);
@@ -76,15 +88,19 @@ public sealed partial class Game
 
     /// <summary>Whether an army's special rule applies to this unit.</summary>
     internal bool ArmyRule(Unit u, string rule) => !u.Has(Rules.NoNationalRules) && Armies[u.Side].Has(rule);
+    /// <summary>Whether a unit with a certain rule is on the table within range.</summary>
     private bool Near(Unit u, string rule, double range, bool friends = true) => UnitsOf(friends ? u.Side : 1 - u.Side).Any(o =>
         o != u && o.Has(rule) && (o.Transport ?? o).OnTable && (o.Transport ?? o).DistanceTo(u.Transport ?? u) <= range);
+    /// <summary>Whether a unit has the shirkers' rule and nobody is there to drive it on.</summary>
     internal bool IsShirker(Unit u) => u.Has(Rules.Shirkers) && !Near(u, Rules.ChainedDogs, 6);
 
     /// <summary>Whether a unit fights on whatever happens: a fanatic with two men or more.</summary>
     internal bool IsFanatic(Unit u) => !u.IsVehicle && (u.Strength >= 2 || u.Has(Rules.NeverYields) && u.Strength > 0) &&
         (u.Has(Rules.Fanatics) || ArmyRule(u, Rules.DeathBeforeDishonour) || ArmyRule(u, Rules.Dogged) && u.Strength <= 3 && u.Has(Rules.Stubborn));
 
+    /// <summary>Whether a unit ignores its pins in a morale check.</summary>
     private bool IsStubborn(Unit u) => u.Has(Rules.Stubborn) || IsFanatic(u) || !u.IsVehicle && (ArmyRule(u, Rules.FreeFrench) || ArmyRule(u, Rules.Dogged) && u.Strength <= 3);
+    /// <summary>What a unit's pins count for its morale. They weigh double on shirkers.</summary>
     internal int PinWeight(Unit u) => u.Pins * (IsShirker(u) ? 2 : 1);
 
     /// <summary>Puts pins on a unit and whoever rides in it.</summary>
@@ -99,6 +115,7 @@ public sealed partial class Game
         foreach (var r in u.Riders) AddPins(r, pins);
     }
 
+    /// <summary>Everything before the first turn: objectives, units in transports, reserves and deployment.</summary>
     private async Task Setup()
     {
         PlaceRandomObjectives();
@@ -178,6 +195,7 @@ public sealed partial class Game
 
     /// <summary>Units with Fieldcraft for the first turn only.</summary>
     private readonly HashSet<Unit> _guided = [];
+    /// <summary>Whether a unit may set up outside its zone.</summary>
     private bool MayInfiltrate(Unit u) => u.Has(Rules.Infiltrator) && u.Transport is null && !Armies[1 - u.Side].Has(Rules.RovingPatrols);
 
     /// <summary>Whether a point is in the unit's deployment zone or, for infiltrators, far enough from the enemy.</summary>
@@ -201,6 +219,7 @@ public sealed partial class Game
         return u.IsVehicle ? Geo.Rectangle(p.Position, u.HullLength, u.HullWidth, p.Facing).All(Allowed) : Allowed(p.Position);
     }
 
+    /// <summary>Places a unit on the table or in a building and forms it up, with whoever rides in it.</summary>
     internal void Put(Unit u, Vec2 at, double facing, Terrain? building = null, Func<Vec2, bool>? allowed = null)
     {
         if (u.Building is not null) u.Building.Garrison = null;
@@ -216,6 +235,7 @@ public sealed partial class Game
         foreach (var rider in u.Riders) rider.Position = u.Position;
     }
 
+    /// <summary>Whether one man can stand at a point.</summary>
     private bool SpotFree(Unit u, Vec2 p)
     {
         if (p.X < 0.5 || p.Y < 0.5 || p.X > Field.Width - 0.5 || p.Y > Field.Height - 0.5) return false;
@@ -255,6 +275,7 @@ public sealed partial class Game
         return true;
     }
 
+    /// <summary>Draws order dice one by one until nobody has one left or the game is decided.</summary>
     private async Task OrdersPhase()
     {
         foreach (var u in Units) { u.MovedThisTurn = u.ArrivedThisTurn = u.Boarded = false; u.Directed = null; }
@@ -443,6 +464,7 @@ public sealed partial class Game
         return Math.Clamp(u.BaseMorale + officer - (LeaderMissed(u) ? 1 : 0) - (ignorePins ? 0 : PinWeight(u)), 2, 11);
     }
 
+    /// <summary>Whether a unit's morale suffers from the loss of its leader.</summary>
     private bool LeaderMissed(Unit u) => u.LeaderLost && !(ArmyRule(u, Rules.InitiativeTraining) && u.Quality != Quality.Inexperienced);
 
     /// <summary>Whether the order needs a test, and the chance to pass it.</summary>
@@ -457,6 +479,7 @@ public sealed partial class Game
     private int TestNeeds(Unit u, Order order) => MoraleValue(u, order == Order.Rally) +
         (ArmyRule(u, Rules.HighlyMotivated) && u.OnTable && UnitsOf(1 - u.Side).Any(e => e.OnTable && e.DistanceTo(u) <= 12) ? 1 : 0);
 
+    /// <summary>How often a failed order test may be taken again.</summary>
     private int Rerolls(Unit u, Order order)
     {
         if (u.Type == UnitType.Infantry && u.FullSize && u.StartingStrength >= 10 && u.Strength == u.StartingStrength) return 1;
@@ -473,9 +496,11 @@ public sealed partial class Game
         return ways / 36.0;
     }
 
+    /// <summary>Whether an order has to be tested for.</summary>
     private bool NeedsTest(Unit u, Order order) => order != Order.Down && (u.OnTable || u.Place == Place.Aboard) &&
         (u.Pins > 0 || u.Has(Rules.FactoryCrew) || order == Order.Advance && u.Has(Rules.OneManTurret) || IsShirker(u));
 
+    /// <summary>Takes the order test. True when the order is carried out; otherwise whatever happens instead is done.</summary>
     private async Task<bool> PassesOrderTest(Unit u, Order order)
     {
         if (!NeedsTest(u, order)) return true;
@@ -589,9 +614,11 @@ public sealed partial class Game
         await Say(EventKind.Move, $"{u.Name} reverses {distance:0.#}\" at most, away from the enemy.", u);
     }
 
+    /// <summary>Whether the whole hull is on the table.</summary>
     private bool Inside(Vec2 p, Unit u) =>
         Geo.Rectangle(p, u.HullLength, u.HullWidth, u.Facing).All(c => c.X >= 0 && c.Y >= 0 && c.X <= Field.Width && c.Y <= Field.Height);
 
+    /// <summary>A double six: the unit fires at its own side or panics.</summary>
     private async Task Fubar(Unit u)
     {
         var roll = Dice.D6() - (UnitsOf(1 - u.Side).Any(e => e.Has(Rules.Paranoia)) ? 2 : 0);
@@ -647,6 +674,7 @@ public sealed partial class Game
         }
     }
 
+    /// <summary>The nearest point on each of the four table edges.</summary>
     private IEnumerable<Vec2> Edges(Vec2 p) => [new(0, p.Y), new(Field.Width, p.Y), new(p.X, 0), new(p.X, Field.Height)];
 
     /// <summary>A morale check: 2D6 against the unit's morale. A unit that fails is destroyed.</summary>
@@ -856,6 +884,7 @@ public sealed partial class Game
         return false;
     }
 
+    /// <summary>Takes a unit off the vehicle it rides in.</summary>
     private static void LeaveTransport(Unit u)
     {
         u.Transport?.Riders.Remove(u);
@@ -890,8 +919,10 @@ public sealed partial class Game
         return !u.Destroyed;
     }
 
+    /// <summary>Where a unit stopped on its way can stand: there, or else where it came from.</summary>
     private Vec2 SafeSpot(Unit u, Vec2 want, Vec2 fallback) => CanStand(u, want) ? want : fallback;
 
+    /// <summary>Points along a route, about an inch and a half apart.</summary>
     private static IEnumerable<Vec2> Sample(IReadOnlyList<Vec2> path)
     {
         for (var i = 1; i < path.Count; i++)
@@ -903,6 +934,7 @@ public sealed partial class Game
 
     // ======================================================================== Turn end
 
+    /// <summary>The end of a turn: units on Ambush, objectives, abandoned transports, and the order dice go back into the bag.</summary>
     private async Task TurnEnd()
     {
         // Ambushers may try to fire, or wait; units that stay Down shed their pins.
@@ -947,6 +979,7 @@ public sealed partial class Game
     /// <summary>Indirect weapons cannot fire from ambush.</summary>
     private List<TargetOption> AmbushTargets(Unit u) => Targets(u, false).Where(t => t.Forecast.Hits > 0).ToList();
 
+    /// <summary>Whether the game is over, with the roll for an extra turn.</summary>
     private async Task<bool> IsFinished()
     {
         if (!UnitsOf(0).Any(u => !u.Exited) || !UnitsOf(1).Any(u => !u.Exited)) return true;

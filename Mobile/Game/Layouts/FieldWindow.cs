@@ -2,6 +2,7 @@ using System.Windows.Controls;
 
 namespace BoltAction.App;
 
+/// <summary>The scenario builder's screen on the phone. What it does is in the Windows version's FieldWindow.xaml.cs.</summary>
 public partial class FieldWindow
 {
     private readonly TextBlock GoalText = Ui.Hint(""), StatusText = new() { Class = "status" }, HintText = new() { Class = "hintbar" }, ChecksText = Ui.Body();

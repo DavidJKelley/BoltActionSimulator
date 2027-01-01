@@ -15,7 +15,7 @@ The phone version plays by the same rules. It takes the values of `RuleSettings.
 - Assaults on infantry, guns, buildings and vehicles, and tank assaults
 - Artillery observers (barrage and smoke barrage), air observers, flak, preparatory bombardment
 - The rulebook's twelve scenarios, one sample battlefield for each, victory by attrition, and the tie-breaker for draws
-- The eight kinds of platoon, with their minimum and maximum units, transport limits, and points and order dice limits
+- The six kinds of platoon, with their minimum and maximum units, transport limits, and points and order dice limits
 - National rules and unit special rules. `Data\README.md` lists the names; the army builder explains each one
 
 ## 2. Simplified

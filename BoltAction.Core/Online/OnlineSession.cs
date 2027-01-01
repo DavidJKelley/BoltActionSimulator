@@ -13,6 +13,7 @@ public sealed class OutOfStepException(string message) : Exception(message);
 public sealed class SharedDice(int seed) : Dice(seed)
 {
     private Random _random = new(seed);
+    /// <summary>Starts the dice again from a seed.</summary>
     public void Reseed(int seed) => _random = new(seed);
     public override int D6() => _random.Next(1, 7);
     public override int Pick(int count) => _random.Next(count);
@@ -32,20 +33,27 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
     private int _next, _waitingFor = -1;
     private DateTime _stateAt;
 
+    /// <summary>The match and this player's place in it.</summary>
     public Ticket Ticket { get; } = ticket;
+    /// <summary>The side this player has.</summary>
     public int Side => Ticket.Side;
+    /// <summary>The files of the match; null until somebody has joined.</summary>
     public MatchSetup? Setup { get; private set; }
+    /// <summary>The last thing the API said about the match.</summary>
     public MatchState? State { get; private set; }
     /// <summary>False while the API cannot be reached; the session keeps trying.</summary>
     public bool Connected { get; private set; } = true;
+    /// <summary>The dice of the match; null until it starts.</summary>
     public SharedDice? Dice { get; private set; }
     /// <summary>The game is running through decisions made before it was opened here.</summary>
     public bool CatchingUp { get { lock (_lock) return _next < _caughtUpAt; } }
     private int _caughtUpAt;
 
+    /// <summary>The other player's name.</summary>
     public string Opponent => State?.Opponent ?? "your opponent";
     /// <summary>What is left of the time of the side that must decide, counted on from the last news.</summary>
     public TimeSpan? TimeLeft => State?.SecondsLeft is { } s ? TimeSpan.FromSeconds(Math.Max(0, s - (DateTime.UtcNow - _stateAt).TotalSeconds)) : null;
+    /// <summary>The other player has run out of time, so this one may claim the win.</summary>
     public bool CanClaim => State is { Phase: MatchPhase.Playing } s && s.Owes == 1 - Side && TimeLeft == TimeSpan.Zero;
 
     /// <summary>Something about the match or the connection changed. Raised on any thread.</summary>
@@ -54,6 +62,7 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
     /// <summary>Follows the match until the session is closed or the match is over.</summary>
     public void Open() => _ = Task.Run(Follow);
 
+    /// <summary>Asks the API for news again and again, and keeps trying when the connection is lost.</summary>
     private async Task Follow()
     {
         var pause = 1;
@@ -98,6 +107,7 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
         }
     }
 
+    /// <summary>Wakes up whoever waits for something to happen.</summary>
     private void News()
     {
         TaskCompletionSource old;
@@ -173,6 +183,7 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
         return move.Decision;
     }
 
+    /// <summary>A decision of the game, if it has arrived.</summary>
     private Move? Move(int index) { lock (_lock) return index < _moves.Count ? _moves[index] : null; }
 
     /// <summary>Sends a decision, for as long as it takes. Sending it twice does no harm.</summary>
@@ -218,7 +229,9 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
             catch (OperationCanceledException) { return; }
     }
 
+    /// <summary>Withdraws the offer, or resigns the game.</summary>
     public Task Leave() => client.Leave(Ticket.MatchId);
+    /// <summary>Claims the win on time.</summary>
     public Task Claim() => client.Claim(Ticket.MatchId);
 
     /// <summary>Stops following the match; it stays open on the API and can be resumed.</summary>
@@ -229,26 +242,35 @@ public sealed class OnlineSession(OnlineClient client, Ticket ticket) : IDisposa
 /// <param name="me">Who answers here; null for the other player's side.</param>
 internal sealed class OnlinePlayer(OnlineSession session, int side, IPlayer? me) : IPlayer
 {
+    /// <summary>Gets the next decision, which must be of the kind the engine asks for.</summary>
     private Task<Decision> Next(Game g, string kind, Func<IPlayer, Task<Decision>> ask) => Checked(session.Next(g, side, me is null ? null : () => ask(me)), kind);
 
+    /// <summary>Refuses a decision of another kind than expected.</summary>
     private static async Task<Decision> Checked(Task<Decision> next, string kind)
     {
         var d = await next;
         return d.Kind == kind ? d : throw Impossible();
     }
 
+    /// <summary>What is thrown when the other game sends something the rules do not allow.</summary>
     private static OutOfStepException Impossible() => new("The other game sent a decision that is not possible.");
+    /// <summary>The unit with a number in the game's list.</summary>
     private static Unit UnitAt(Game g, int i) => i >= 0 && i < g.Units.Count ? g.Units[i] : throw Impossible();
+    /// <summary>The piece of terrain with a number in the game's list.</summary>
     private static Terrain? TerrainAt(Game g, int? i) => i is not { } n ? null : n >= 0 && n < g.Field.Terrain.Count ? g.Field.Terrain[n] : throw Impossible();
+    /// <summary>The number of a piece of terrain.</summary>
     private static int? Index(Game g, Terrain? t) => t is null ? null : g.Field.Terrain.IndexOf(t);
+    /// <summary>The number of a unit, as the decision carries it.</summary>
     private static int[] Index(Game g, Unit u) => [g.Units.IndexOf(u)];
 
+    /// <summary>Sends the units held back as their numbers, in order.</summary>
     public async Task<IReadOnlyCollection<Unit>> ChooseReserves(Game g, int side, int min, int max)
     {
         var d = await Next(g, "Reserves", async p => new("Reserves", "", (await p.ChooseReserves(g, side, min, max)).Select(u => g.Units.IndexOf(u)).Order().ToArray()));
         return (d.Units ?? []).Select(i => UnitAt(g, i)).ToList();
     }
 
+    /// <summary>Sends where a unit is set up.</summary>
     public async Task<Placement> Deploy(Game g, Unit unit)
     {
         var d = await Next(g, "Deploy", async p =>
@@ -259,6 +281,7 @@ internal sealed class OnlinePlayer(OnlineSession session, int side, IPlayer? me)
         return new(new(d.X ?? throw Impossible(), d.Y ?? throw Impossible()), d.Facing ?? 0, TerrainAt(g, d.Terrain));
     }
 
+    /// <summary>Sends a unit and its order, or nothing when an officer passes on no more.</summary>
     public async Task<(Unit Unit, Order Order)?> ChooseOrder(Game g, int side, IReadOnlyList<Unit> units, bool optional)
     {
         var d = await Next(g, "Order", async p => await p.ChooseOrder(g, side, units, optional) is { } c ? new("Order", "", Index(g, c.Unit), Order: c.Order.ToString()) : new("Order", ""));
@@ -267,6 +290,7 @@ internal sealed class OnlinePlayer(OnlineSession session, int side, IPlayer? me)
         return units.Contains(unit) && Enum.TryParse<Order>(d.Order, out var order) && g.LegalOrders(unit).Contains(order) ? (unit, order) : throw Impossible();
     }
 
+    /// <summary>Sends where a unit goes, and what it enters, boards or assaults.</summary>
     public async Task<MoveChoice?> ChooseMove(Game g, Unit unit, MoveOptions options)
     {
         var d = await Next(g, "Move", async p => await p.ChooseMove(g, unit, options) is not { } m ? new("Move", "")
@@ -279,6 +303,7 @@ internal sealed class OnlinePlayer(OnlineSession session, int side, IPlayer? me)
         return d.Order == "Assault" ? new(to, d.Facing, Assault: other ?? throw Impossible()) : new(to, d.Facing, Enter: TerrainAt(g, d.Terrain), Embark: other);
     }
 
+    /// <summary>Sends the target, or nothing to hold fire.</summary>
     public async Task<Unit?> ChooseTarget(Game g, Unit unit, IReadOnlyList<TargetOption> targets)
     {
         var d = await Next(g, "Target", async p => new("Target", "", await p.ChooseTarget(g, unit, targets) is { } t ? Index(g, t) : null));
@@ -287,22 +312,28 @@ internal sealed class OnlinePlayer(OnlineSession session, int side, IPlayer? me)
         return targets.Any(t => t.Target == target) ? target : throw Impossible();
     }
 
+    /// <summary>Sends the answer to a question that is yes or no.</summary>
     private async Task<bool> Yes(Game g, string kind, Func<IPlayer, Task<bool>> ask) =>
         (await Next(g, kind, async p => new(kind, "", Yes: await ask(p)))).Yes ?? throw Impossible();
 
+    /// <summary>Sends whether the unit reacts to fire.</summary>
     public Task<bool> ReactToFire(Game g, Unit unit, Unit shooter) => Yes(g, "React", p => p.ReactToFire(g, unit, shooter));
+    /// <summary>Sends whether the unit fires from ambush or at a charge.</summary>
     public Task<bool> OpportunityFire(Game g, Unit unit, Unit enemy) => Yes(g, "Opportunity", p => p.OpportunityFire(g, unit, enemy));
+    /// <summary>Sends the number of the answer that was chosen.</summary>
     public async Task<int> Choose(Game g, Unit unit, Question question, IReadOnlyList<string> options)
     {
         var d = await Next(g, "Choose", async p => new("Choose", "", [await p.Choose(g, unit, question, options)]));
         return d.Units is [var n] && n >= 0 && n < options.Count ? n : throw Impossible();
     }
 
+    /// <summary>Sends where a barrage or smoke is called.</summary>
     public async Task<Vec2> ChoosePoint(Game g, Unit unit, bool smoke)
     {
         var d = await Next(g, "Point", async p => await p.ChoosePoint(g, unit, smoke) is var at ? new("Point", "", X: at.X, Y: at.Y) : throw Impossible());
         return new(d.X ?? throw Impossible(), d.Y ?? throw Impossible());
     }
 
+    /// <summary>Sends whether the unit keeps its order.</summary>
     public Task<bool> KeepOrder(Game g, Unit unit) => Yes(g, "Keep", p => p.KeepOrder(g, unit));
 }

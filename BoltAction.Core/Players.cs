@@ -12,6 +12,7 @@ public sealed record TargetOption(Unit Target, double Distance, Cover Cover, int
 /// <summary>The average result of an attack.</summary>
 public sealed record Forecast(double Hits, double Casualties, double Pins, double DestroyChance)
 {
+    /// <summary>An attack that does nothing.</summary>
     public static readonly Forecast None = new(0, 0, 0, 0);
 }
 
@@ -54,6 +55,7 @@ public interface IPlayer
     Task<Vec2> ChoosePoint(Game game, Unit unit, bool smoke);
 }
 
+/// <summary>What an event is about. The log and the sounds go by it.</summary>
 public enum EventKind { Info, Turn, Order, Move, Fire, Damage, Morale, Assault, Score }
 
 /// <summary>Something that happened, for the log and the table view.</summary>

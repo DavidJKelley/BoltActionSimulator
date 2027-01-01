@@ -17,10 +17,12 @@ public enum Camera { Action, Table }
 /// </summary>
 public sealed partial class GameFilm : IDisposable
 {
+    /// <summary>What an event looks like in the film.</summary>
     private enum Act { Other, Title, Move, Shoot, Result, Strike, Barrage, Fight, Hurt, End }
 
     /// <summary>One event on the screen.</summary>
     private sealed record Shot(int Index, Act Act, double Start, double Length, int Actor, int Target) { public double End => Start + Length; }
+    /// <summary>Something that is drawn for a while: tracers, a blast, smoke.</summary>
     private sealed record Happening(double Start, double End, Action<double> Draw);
 
     private readonly Moment[] _moments;
@@ -37,8 +39,10 @@ public sealed partial class GameFilm : IDisposable
 
     /// <summary>The turns of the film: 0 is the set-up.</summary>
     public IReadOnlyList<(int Turn, double Start, double End)> Turns { get; }
+    /// <summary>How long the film is, in seconds.</summary>
     public double Length { get; }
 
+    /// <summary>Plans the whole film of a recorded game, seen from one side.</summary>
     public GameFilm(Replay replay, int side)
     {
         _moments = [.. replay.Moments];
@@ -57,6 +61,7 @@ public sealed partial class GameFilm : IDisposable
         _gpu.SetModels(_box.M.Vertices, _box.M.Indices);
     }
 
+    /// <summary>Gives back what the graphics card holds.</summary>
     public void Dispose() => _gpu.Dispose();
 
     private UnitMoment[] Before(int moment) => moment > 0 ? _moments[moment - 1].Units : _nowhere;
@@ -67,6 +72,7 @@ public sealed partial class GameFilm : IDisposable
 
     // ======================================================================== The script
 
+    /// <summary>Works out where every unit and its gun point after every moment.</summary>
     private (double[][], double[][]) Headings()
     {
         var body = new double[_moments.Length][];
@@ -98,6 +104,7 @@ public sealed partial class GameFilm : IDisposable
         return (body, aim);
     }
 
+    /// <summary>Gives every event its time in the film.</summary>
     private void PlanShots()
     {
         var at = 0.0;
@@ -178,6 +185,7 @@ public sealed partial class GameFilm : IDisposable
         _effects.Add(new(when, when + 0.09, _ => { Puff(at, size, 1, 3, turn, 0.8); Puff(at, size * 1.8, 0.7, 4, 0, 1, new(1, 0.75f, 0.4f)); }));
     }
 
+    /// <summary>Plans an explosion.</summary>
     private void Blast(double when, Vec2 p, double size)
     {
         var at = Ground(p, 0.2);
@@ -226,6 +234,7 @@ public sealed partial class GameFilm : IDisposable
         _effects.Add(new(when, when + time, t => { var s = (t - when) / time; Bar(Mix(a, b, s * (1 - length)), Mix(a, b, s * (1 - length) + length * 0.8), 0.028f, new(1, 0.82f, 0.42f), 1); }));
     }
 
+    /// <summary>Plans everything that flies, burns or bursts.</summary>
     private void PlanEffects()
     {
         foreach (var s in _shots)
@@ -274,6 +283,7 @@ public sealed partial class GameFilm : IDisposable
         _cues.Sort((a, b) => a.At.CompareTo(b.At));
     }
 
+    /// <summary>Plans the fire of a unit: muzzle flashes, tracers, shells, and what they do to the target.</summary>
     private void Shoot(Shot s, UnitMoment[] old)
     {
         var (u, me, him) = (_units[s.Actor], old[s.Actor], old[s.Target]);
@@ -348,6 +358,7 @@ public sealed partial class GameFilm : IDisposable
         }
     }
 
+    /// <summary>Plans an aircraft that crosses the table.</summary>
     private void Fly(Shot s, Vec2 over, bool attack)
     {
         // Along the long side of the table, low over the target
@@ -383,6 +394,7 @@ public sealed partial class GameFilm : IDisposable
 
     private (Vector3 Eye, Vector3 Look) WholeTable(double turn = 0) => Seen(new(_width / 2, _height / 2 - Math.Sin(Ahead) * -2), Math.Max(_width * 0.86, _height * 1.2) + 8, turn, 0.82);
 
+    /// <summary>Plans where the camera is in every shot.</summary>
     private void PlanCamera()
     {
         static double Between(double a, double b) { var d = (b - a) % (2 * Math.PI); return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d; }
@@ -428,8 +440,10 @@ public sealed partial class GameFilm : IDisposable
 
     /// <summary>What the viewer adds with the mouse: turned, tilted, nearer or moved aside.</summary>
     public double Turned, Tilted, Nearer = 1;
+    /// <summary>How far the view was moved aside, in inches.</summary>
     public Vector2 Moved;
 
+    /// <summary>The view at a moment, with what the viewer added to it.</summary>
     private View See(double t, Camera camera)
     {
         Vector3 eye, look;

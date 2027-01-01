@@ -1,15 +1,19 @@
 namespace BoltAction.App.Sound;
 
+/// <summary>The sounds of the game.</summary>
 public enum Effect { Dice, Order, Whistle, Rifle, MachineGun, Cannon, Mortar, Explosion, Rocket, Flame, Engine, March, Clash, Plane, Hit, Victory, Defeat }
 
 /// <summary>The sounds of the game. They are worked out by the program when it starts, so there are no sound files.</summary>
 public static class SoundBank
 {
+    /// <summary>Samples per second.</summary>
     public const int Rate = 44100;
     private static readonly Lazy<float[][]> All = new(() => [.. Enum.GetValues<Effect>().AsParallel().AsOrdered().Select(Make)]);
 
+    /// <summary>The samples of a sound.</summary>
     public static float[] Of(Effect e) => All.Value[(int)e];
 
+    /// <summary>How each sound is made.</summary>
     private static float[] Make(Effect e)
     {
         var s = new Synth((int)e + 5);
@@ -81,13 +85,16 @@ public static class SoundBank
     /// <summary>Loudness that rises at the start and falls away at the end.</summary>
     private static double Shape(double t, double length, double rise, double fall) => Math.Clamp(t / rise, 0, 1) * Math.Clamp((length - t) / fall, 0, 1);
 
+    /// <summary>Makes a sound out of noise and tones.</summary>
     private sealed class Synth(int seed)
     {
         private readonly Random _random = new(seed);
         private float[] _data = new float[Rate / 4];
 
+        /// <summary>A random number between two others.</summary>
         public double Any(double a, double b) => a + _random.NextDouble() * (b - a);
 
+        /// <summary>Adds a wave to what is there.</summary>
         public void Add(double start, double length, Func<double, double> wave)
         {
             int from = (int)(start * Rate), n = (int)(length * Rate);
@@ -107,7 +114,9 @@ public static class SoundBank
             });
         }
 
+        /// <summary>A short knock with a clear pitch.</summary>
         public void Tap(double start, double pitch, double length, double loud) => Add(start, length * 5, t => loud * Math.Exp(-t / length) * Math.Sin(2 * Math.PI * pitch * t));
+        /// <summary>A tone that glides from one pitch to another.</summary>
         public void Tone(double start, double length, double from, double to, double loud, double decay)
         {
             var p = 0.0;
@@ -127,6 +136,7 @@ public static class SoundBank
             Boom(start, 190, 80, 0.09, loud * 0.5);
         }
 
+        /// <summary>Adds echoes, given as pairs of delay and loudness.</summary>
         public void Echo(params double[] pairs)
         {
             var dry = (float[])_data.Clone();
@@ -140,6 +150,7 @@ public static class SoundBank
             }
         }
 
+        /// <summary>The finished samples, at the same loudness as the other sounds.</summary>
         public float[] Done()
         {
             // No click where the sound ends

@@ -25,6 +25,7 @@ internal static partial class TouchWords
 
     [GeneratedRegex(@"\b([Cc])lick(ing|ed|s)?\b")] private static partial Regex Click();
 
+    /// <summary>A text with the words for a mouse changed to those for a finger.</summary>
     public static string Of(string text)
     {
         if (text.Length < 2) return text;

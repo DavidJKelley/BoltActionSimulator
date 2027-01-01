@@ -15,15 +15,18 @@ public static class ChartView
     private static Brush C(string hex) => SplashView.Frozen(new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)));
 
     // Cyan and rose a step darker than in the rest of the window: these two can be told apart with every kind of colour vision
+    /// <summary>The colours of the first army, the second army, and what belongs to neither.</summary>
     public static readonly Brush First = C("#2FA8C6"), Second = C("#E0566B"), Neutral = C("#566074");
     private static readonly Brush FirstTrack = C("#17404D"), SecondTrack = C("#55252E"), Grid = C("#1F2838"), Over = C("#12E7ECF5");
 
+    /// <summary>The brush for an ink of a chart.</summary>
     public static Brush Paint(Ink ink) => ink switch
     {
         Ink.First => First, Ink.Second => Second, Ink.Neutral => Neutral, Ink.FirstTrack => FirstTrack, Ink.SecondTrack => SecondTrack, Ink.Grid => Grid,
         Ink.Dim => UnitRow.Theme("DimBrush"), Ink.Surface => UnitRow.Theme("VoidBrush"), _ => UnitRow.Theme("TextBrush")
     };
 
+    /// <summary>A chart as a control, with its title.</summary>
     public static FrameworkElement Show(Chart chart)
     {
         var sheet = new Canvas { Width = Chart.Width, Height = chart.Height };

@@ -8,6 +8,7 @@ using UnitOrder = BoltAction.Core.Order;
 
 namespace BoltAction.App.Film;
 
+/// <summary>Draws the units, the effects, the titles and the map of the film.</summary>
 public sealed partial class GameFilm
 {
     private readonly Gpu _gpu = new();
@@ -49,6 +50,7 @@ public sealed partial class GameFilm
         return px;
     }
 
+    /// <summary>Makes the models of the battlefield: ground, houses, trees and the rest.</summary>
     private void BuildCountry(Battlefield f)
     {
         (_width, _height) = (f.Width, f.Height);
@@ -200,6 +202,7 @@ public sealed partial class GameFilm
         return least == l ? new(-3, p.Y) : least == r ? new(_width + 3, p.Y) : least == n ? new(p.X, -3) : new(p.X, _height + 3);
     }
 
+    /// <summary>Draws a unit at a moment of the film.</summary>
     private void DrawUnit(int i, Shot s, double t)
     {
         var (u, a, b) = (_units[i], Before(s.Index)[i], _moments[s.Index].Units[i]);

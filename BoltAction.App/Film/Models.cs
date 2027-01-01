@@ -11,7 +11,9 @@ public sealed class Modeller
     private int _firstVertex, _firstIndex;
     private Matrix4x4 _place = Matrix4x4.Identity;
 
+    /// <summary>The corners of all models together.</summary>
     public Vertex[] Vertices => [.. _vertices];
+    /// <summary>Three corners for each triangle.</summary>
     public int[] Indices => [.. _indices];
 
     /// <summary>What the build adds becomes one model.</summary>
@@ -22,6 +24,7 @@ public sealed class Modeller
         return new(_firstIndex, _indices.Count - _firstIndex, _firstVertex);
     }
 
+    /// <summary>Builds something at another place, turned or scaled.</summary>
     public void With(Matrix4x4 place, Action build)
     {
         var old = _place;
@@ -32,14 +35,18 @@ public sealed class Modeller
 
     /// <summary>A fixed colour, or with paint one that is multiplied with the colour of the instance.</summary>
     public static uint Rgb(double r, double g, double b, bool paint = false) => (uint)(Math.Clamp(r, 0, 1) * 255) | (uint)(Math.Clamp(g, 0, 1) * 255) << 8 | (uint)(Math.Clamp(b, 0, 1) * 255) << 16 | (paint ? 0xFF000000 : 0);
+    /// <summary>A shade that takes the colour of the instance.</summary>
     public static uint Paint(double light) => Rgb(light, light, light, true);
+    /// <summary>A colour from a code such as #A5A39C, darker or lighter.</summary>
     public static uint Hex(string c, double by = 1) => Rgb(Convert.ToInt32(c[1..3], 16) / 255.0 * by, Convert.ToInt32(c[3..5], 16) / 255.0 * by, Convert.ToInt32(c[5..7], 16) / 255.0 * by);
 
+    /// <summary>Adds a corner.</summary>
     public int Add(Vector3 at, Vector3 normal, uint colour)
     {
         _vertices.Add(new() { At = Vector3.Transform(at, _place), Normal = Vector3.Normalize(Vector3.TransformNormal(normal, _place)), Colour = colour });
         return _vertices.Count - 1 - _firstVertex;
     }
+    /// <summary>Adds a triangle.</summary>
     public void Triangle(int a, int b, int c) { _indices.Add(a); _indices.Add(b); _indices.Add(c); }
 
     /// <summary>A flat face with its light side away from a point inside the body.</summary>
@@ -52,6 +59,7 @@ public sealed class Modeller
         for (var i = 2; i < p.Length; i++) Triangle(first[0], first[i - 1], first[i]);
     }
 
+    /// <summary>A box with straight sides.</summary>
     public void Box(Vector3 middle, Vector3 size, uint colour) => Block(middle, size, size, colour);
 
     /// <summary>A box whose top is smaller or larger than its bottom.</summary>
@@ -103,6 +111,7 @@ public sealed class Modeller
         }
     }
 
+    /// <summary>A ball, squashed or cut off as needed.</summary>
     public void Ball(Vector3 at, Vector3 r, uint colour, int around = 7, int up = 4, float from = -1, Func<Vector3, uint>? paint = null)
     {
         int[]? below = null;
@@ -129,8 +138,11 @@ public sealed class Modeller
     }
 }
 
+/// <summary>What a man is doing.</summary>
 public enum Pose { Stand, Aim, Kneel, StepA, StepB, Prone }
+/// <summary>What he wears on his head.</summary>
 public enum Hat { Helmet, Dish, Cap, Medic }
+/// <summary>What he carries.</summary>
 public enum Arms { None, Rifle, Smg, MachineGun, Launcher, Pistol, Tripod, Mortar, Flamer }
 
 /// <summary>A vehicle or gun: the part that stands and the part that turns.</summary>
@@ -141,6 +153,7 @@ public sealed record Machine(Mesh Body, Mesh? Turret, Vector3 Pivot, Vector3 Muz
 public sealed class ModelBox
 {
     private readonly Dictionary<object, object> _made = [];
+    /// <summary>Builds the models.</summary>
     public Modeller M { get; } = new();
 
     private T Once<T>(object key, Func<T> make) where T : class { if (!_made.TryGetValue(key, out var m)) _made[key] = m = make(); return (T)m; }
@@ -151,6 +164,7 @@ public sealed class ModelBox
 
     /// <summary>The round base, in the colour of the side.</summary>
     public Mesh Base => Once("base", () => M.Make(() => { M.Tube(V(0, 0, 0), V(0, 0.07, 0), 0.47f, 0.44f, Modeller.Paint(1), 14); M.Tube(V(0, 0.07, 0), V(0, 0.085, 0), 0.38f, 0.38f, Modeller.Hex("#5B5138"), 12); }));
+    /// <summary>The ring under a unit that acts.</summary>
     public Mesh Ring => Once("ring", () => M.Make(() =>
     {
         for (var i = 0; i < 48; i++)
@@ -161,12 +175,14 @@ public sealed class ModelBox
     }));
     /// <summary>A stick of one inch along X: a tracer, or a piece of something that flies.</summary>
     public Mesh Stick => Once("stick", () => M.Make(() => M.Box(V(0.5, 0, 0), V(1, 1, 1), Modeller.Paint(1))));
+    /// <summary>A supply crate, for objectives.</summary>
     public Mesh Crate => Once("crate", () => M.Make(() =>
     {
         M.Box(V(0, 0.35, 0), V(1, 0.7, 0.7), Modeller.Hex("#7A6440")); M.Box(V(0, 0.72, 0), V(1.06, 0.06, 0.76), Modeller.Hex("#5B4A2F"));
         M.Tube(V(0, 0.7, 0), V(0, 3, 0), 0.04f, 0.03f, Steel); M.Slab(0.03f, Modeller.Paint(1), Modeller.Paint(1), 0, (0.03, 2.2), (1.1, 2.3), (1.1, 2.95), (0.03, 3));
     }));
 
+    /// <summary>A soldier.</summary>
     public Mesh Man(Pose pose, Hat hat, Arms arms) => Once((pose, hat, arms), () => M.Make(() =>
     {
         void Body()
@@ -244,6 +260,7 @@ public sealed class ModelBox
         foreach (var (x, z) in new[] { (0.4, 0.0), (-0.3, 0.27), (-0.3, -0.27) }) M.Tube(V(0.03, 0.42, 0), V(x, 0, z), 0.024f, 0.02f, Steel, 5);
     }));
 
+    /// <summary>A horse, standing or in its stride.</summary>
     public Mesh Horse(bool step) => Once(("horse", step), () => M.Make(() =>
     {
         uint coat = Modeller.Hex("#5E3F28"), dark = Modeller.Hex("#2E2018");
@@ -251,6 +268,7 @@ public sealed class ModelBox
         M.Tube(V(-0.4, 0.8, 0), V(-0.56, 0.4, 0), 0.05f, 0.02f, dark);
         foreach (var (x, z, s) in new[] { (0.26, 0.09, 1), (0.26, -0.09, -1), (-0.28, 0.09, -1), (-0.28, -0.09, 1) }) M.Tube(V(x, 0.62, z), V(x + (step ? 0.18 : -0.06) * s, 0, z), 0.065f, 0.035f, coat, 5);
     }));
+    /// <summary>A bicycle or motorcycle.</summary>
     public Mesh Bike(bool motor) => Once(("bike", motor), () => M.Make(() =>
     {
         foreach (var x in new[] { -0.42f, 0.42f }) M.Wheel(x, 0.22f, 0, 0.22f, motor ? 0.1f : 0.04f, Rubber, Steel);
@@ -259,6 +277,7 @@ public sealed class ModelBox
         if (motor) { M.Box(V(0, 0.27, 0), V(0.3, 0.24, 0.17), Modeller.Paint(0.9)); M.Ball(V(0.12, 0.48, 0), V(0.18, 0.09, 0.1), Modeller.Paint(1), 7, 4); }
     }));
 
+    /// <summary>An aircraft.</summary>
     public Mesh Plane => Once("plane", () => M.Make(() =>
     {
         uint c = Modeller.Paint(1), d = Modeller.Paint(0.75);
@@ -280,6 +299,7 @@ public sealed class ModelBox
         if (!w.MachineGun) M.Tube(at + way * (length - 0.02f), at + way * (length + 0.16f), r * 1.45f, r * 1.45f, Modeller.Paint(0.6), 8);
     }
 
+    /// <summary>A vehicle or gun made to a unit's measures, with its moving parts apart.</summary>
     public Machine Machine(Unit u) => Once(("machine", u.Kind, u.Drive, Math.Round(u.HullLength, 1), Math.Round(u.HullWidth, 1), u.Open, string.Join(",", u.Guns.Select(g => g.Weapon.Id + g.Mount))), () => u.IsVehicle ? Vehicle(u) : Piece(u));
 
     private Machine Vehicle(Unit u)
@@ -462,6 +482,7 @@ public sealed class ModelBox
 
     // ======================================================================== The country
 
+    /// <summary>One of several trees.</summary>
     public Mesh Tree(int kind) => Once(("tree", kind), () => M.Make(() =>
     {
         // 0 to 2 broad trees, 3 a fir, 4 a palm; the leaves take the colour of the instance
@@ -488,8 +509,11 @@ public sealed class ModelBox
             }
         }
     }));
+    /// <summary>A bush.</summary>
     public Mesh Bush => Once("bush", () => M.Make(() => { var r = new Random(8); for (var i = 0; i < 4; i++) M.Ball(V(r.NextDouble() * 0.7 - 0.35, 0.3, r.NextDouble() * 0.7 - 0.35), V(0.42, 0.42, 0.42), 0, 6, 4, -0.5f, n => Modeller.Paint(0.75 + 0.25 * n.Y + 0.12 * r.NextDouble())); }));
+    /// <summary>A rock.</summary>
     public Mesh Rock => Once("rock", () => M.Make(() => { var r = new Random(4); M.Ball(V(0, 0.1, 0), V(0.5, 0.42, 0.4), 0, 5, 3, -0.4f, _ => Modeller.Paint(0.7 + 0.3 * r.NextDouble())); }));
+    /// <summary>A concrete block against tanks.</summary>
     public Mesh Tooth => Once("tooth", () => M.Make(() => M.Block(V(0, 0.45, 0), V(0.8, 0.9, 0.8), V(0.2, 0.9, 0.2), Modeller.Hex("#A5A39C"))));
 
     /// <summary>Walls on an outline, with windows and a door, under a roof.</summary>
@@ -566,6 +590,7 @@ public sealed class ModelBox
         foreach (var p in rubble) M.With(Matrix4x4.CreateRotationY((float)r.NextDouble() * 6) * Matrix4x4.CreateTranslation(V(p.X, 0.04, p.Y)), () => M.Box(default, V(0.2 + 0.3 * r.NextDouble(), 0.15 + 0.2 * r.NextDouble(), 0.2 + 0.2 * r.NextDouble()), r.Next(3) == 0 ? brick : dark));
     });
 
+    /// <summary>A wall between two points that follows the ground.</summary>
     public Mesh StoneWall(Vec2 a, Vec2 b, double width, string stone, Func<Vec2, double> ground) => M.Make(() =>
     {
         var r = new Random(6);

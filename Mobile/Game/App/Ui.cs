@@ -7,6 +7,7 @@ namespace BoltAction.App;
 /// <summary>Short ways to put a window together.</summary>
 internal static class Ui
 {
+    /// <summary>Controls in a row or column; the style sheet says which.</summary>
     public static StackPanel Box(string css, params UIElement[] kids)
     {
         var p = new StackPanel { Class = css };
@@ -14,6 +15,7 @@ internal static class Ui
         return p;
     }
 
+    /// <summary>A page behind a tab.</summary>
     public static Tab Tab(string title, string css, params UIElement[] kids)
     {
         var t = new Tab { Title = title, Class = css };
@@ -21,6 +23,7 @@ internal static class Ui
         return t;
     }
 
+    /// <summary>Pages with a row of tabs.</summary>
     public static Tabs Tabs(string css, params Tab[] pages)
     {
         var t = new Tabs { Class = css };
@@ -28,10 +31,15 @@ internal static class Ui
         return t;
     }
 
+    /// <summary>The coloured heading of a section.</summary>
     public static ContentControl Header(string text, string brush) => new() { Content = text, Style = (Style)Application.Current.FindResource("SectionHeader"), Background = UnitRow.Theme(brush) };
+    /// <summary>The small heading above a field.</summary>
     public static TextBlock Label(string text) => new() { Text = text, Style = (Style)Application.Current.FindResource("Label") };
+    /// <summary>A remark in small letters.</summary>
     public static TextBlock Hint(string text) => new() { Text = text, Style = (Style)Application.Current.FindResource("Hint") };
+    /// <summary>Plain text.</summary>
     public static TextBlock Body(string text = "") => new() { Text = text, Style = (Style)Application.Current.FindResource("Body") };
+    /// <summary>Something that can be longer than the screen.</summary>
     public static ScrollViewer Scroll(UIElement what, string? css = null) => new() { Content = what, Class = css };
 
     /// <summary>A button with a picture over its word.</summary>
@@ -42,6 +50,7 @@ internal static class Ui
         return b;
     }
 
+    /// <summary>A button.</summary>
     public static Button Button(string text, RoutedEventHandler click, string? css = null, string? tip = null)
     {
         var b = new Button { Content = text, Class = css, ToolTip = tip };
@@ -49,6 +58,7 @@ internal static class Ui
         return b;
     }
 
+    /// <summary>A panel with a background.</summary>
     public static Border Card(string css, UIElement child) => new() { Child = child, Class = css };
 
     /// <summary>What the lines of the lists look like: n name, d detail, and what else there is.</summary>

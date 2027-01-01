@@ -16,6 +16,7 @@ public sealed record UnitResult(string Id, string Name, int Points, UnitRecord R
 public sealed record GameResult(int Number, string Field, bool FirstArmyAtBottom, int? Winner, int Turns, bool Wipeout,
     (int Kills, int Objectives, int Zone)[] Score, IReadOnlyList<UnitResult>[] Units, IReadOnlyList<double[]> ValueLeft)
 {
+    /// <summary>The game type it was played with.</summary>
     public VictoryCondition GameType { get; init; }
     /// <summary>How many enemy units each army destroyed, whatever the game type scores for.</summary>
     public int[] KillPoints { get; init; } = [0, 0];
@@ -71,14 +72,17 @@ public static class Simulation
         [File.ReadAllText(setup.FirstArmy), File.ReadAllText(setup.SecondArmy)], GameTypes.Set(File.ReadAllText(setup.Fields[(number - 1) / 2 % setup.Fields.Count]), setup.GameType),
         setup.RuleSettings, number - 1, SeedOf(setup, number - 1), onEvent);
 
+    /// <summary>Every game of a run has a seed of its own that only depends on the run's seed and its number.</summary>
     private static int SeedOf(SimulationSetup setup, int number) => unchecked(setup.Seed + number * 7919);
 
+    /// <summary>Sets up one game of a run from the texts of its files.</summary>
     private static Game Create(string[] armies, string field, string settings, int number, int seed, Func<GameEvent, Task> onEvent)
     {
         Army Read(int side) => ArmyFile.Read(XElement.Parse(armies[side ^ (number % 2)]));
         return new(Battlefield.Read(XElement.Parse(field)), Read(0), Read(1), new ComputerPlayer(seed), new ComputerPlayer(seed + 1), RuleSettings.Load(settings), new Dice(seed), onEvent);
     }
 
+    /// <summary>Plays one game and notes its result by army.</summary>
     private static async Task<GameResult> Play(string[] armies, string field, string settings, int number, int seed, CancellationToken cancel)
     {
         var flip = number % 2;

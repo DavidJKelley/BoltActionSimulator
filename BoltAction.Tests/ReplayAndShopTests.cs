@@ -3,6 +3,7 @@ using BoltAction.Core;
 
 namespace BoltAction.Tests;
 
+/// <summary>The recording of a game, and the links to the shop.</summary>
 public class ReplayAndShopTests
 {
     private static readonly string Data = Path.Combine(AppContext.BaseDirectory, "Data");

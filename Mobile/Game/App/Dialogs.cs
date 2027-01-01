@@ -5,9 +5,13 @@ using BoltAction.Mobile;
 
 namespace System.Windows
 {
+    /// <summary>The buttons of a question, as in WPF.</summary>
     public enum MessageBoxButton { OK, OKCancel, YesNo, YesNoCancel }
+    /// <summary>The sign on a question, as in WPF.</summary>
     public enum MessageBoxImage { None, Information, Question, Warning, Error }
+    /// <summary>The answer to a question, as in WPF.</summary>
     public enum MessageBoxResult { None, OK, Cancel, Yes, No }
+    /// <summary>Copies through the phone.</summary>
     public static class Clipboard { public static void SetText(string text) => Bridge.Phone.Copy(text); }
 }
 
@@ -16,6 +20,7 @@ namespace MfflManager.Theming
     /// <summary>A question or a message in a box over the screen.</summary>
     public static class HelmDialog
     {
+        /// <summary>Asks a question and waits for the answer.</summary>
         public static MessageBoxResult Show(Window? owner, string text, string caption, MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None)
         {
             MessageBoxResult[] choices = buttons switch
@@ -47,11 +52,16 @@ namespace Microsoft.Win32
     /// <summary>Chooses one of the game's own files, or any file on the phone.</summary>
     public sealed class OpenFileDialog
     {
+        /// <summary>The endings to choose from, as Windows writes them.</summary>
         public string Filter { get; set; } = "";
+        /// <summary>The heading.</summary>
         public string Title { get; set; } = "";
+        /// <summary>The folder that is listed.</summary>
         public string? InitialDirectory { get; set; }
+        /// <summary>The file that was chosen.</summary>
         public string FileName { get; private set; } = "";
 
+        /// <summary>Lists the files of the folder, and the phone's own files behind a button.</summary>
         public bool? ShowDialog(Window owner)
         {
             var w = new Window { Title = Title, Owner = owner, Class = "picker" };
@@ -83,11 +93,16 @@ namespace Microsoft.Win32
     /// <summary>Asks for a name; the file goes to the game's own files.</summary>
     public sealed class SaveFileDialog
     {
+        /// <summary>The ending of the file, as Windows writes it.</summary>
         public string Filter { get; set; } = "";
+        /// <summary>The heading.</summary>
         public string Title { get; set; } = "";
+        /// <summary>The folder to save in.</summary>
         public string InitialDirectory { get; set; } = "";
+        /// <summary>The name to start with, and then the one that was chosen.</summary>
         public string FileName { get; set; } = "";
 
+        /// <summary>Asks for a name.</summary>
         public bool? ShowDialog(Window owner)
         {
             var w = new Window { Box = true, Title = Title, Owner = owner };

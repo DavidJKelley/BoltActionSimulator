@@ -22,6 +22,7 @@ namespace System.Windows.Media
         }
     }
 
+    /// <summary>Something drawn that can be shown again without drawing it anew.</summary>
     public abstract class Drawing : Kept
     {
         internal string Commands = "";
@@ -38,6 +39,7 @@ namespace System.Windows.Media
         }
     }
 
+    /// <summary>A drawing that is made of instructions.</summary>
     public sealed class DrawingGroup : Drawing { public DrawingContext Open() => new(dc => (Commands, Uses) = (dc.Commands, dc.Uses)); }
 
     /// <summary>Takes drawing commands down as JSON for the canvas of the page.</summary>
@@ -88,6 +90,7 @@ namespace System.Windows.Media
         public void Dispose() => done(this);
     }
 
+    /// <summary>Draws into a picture instead of onto the screen.</summary>
     public sealed class DrawingVisual
     {
         internal string Commands = "";
@@ -95,6 +98,7 @@ namespace System.Windows.Media
         public DrawingContext RenderOpen() => new(dc => (Commands, Uses) = (dc.Commands, dc.Uses));
     }
 
+    /// <summary>A picture. The page is sent it once and then knows it by its number.</summary>
     public abstract class ImageSource : Kept
     {
         internal virtual void Send() { }
@@ -110,11 +114,17 @@ namespace System.Windows.Media
         internal override void Send() => Drawing.Send();
     }
 
+    /// <summary>How sharp the screen is.</summary>
     public readonly record struct DpiScale(double PixelsPerDip) { public double DpiScaleX => PixelsPerDip; }
+    /// <summary>Tells how sharp the screen is.</summary>
     public static class VisualTreeHelper { public static DpiScale GetDpi(object visual) => new(Bridge.Dpi); }
+    /// <summary>How pictures are scaled. The page decides that by itself.</summary>
     public enum BitmapScalingMode { HighQuality, LowQuality, Linear }
+    /// <summary>Without a meaning here.</summary>
     public static class RenderOptions { public static void SetBitmapScalingMode(object o, BitmapScalingMode m) { } }
+    /// <summary>The order of the colours in a picture.</summary>
     public enum PixelFormat { Pbgra32, Bgr32 }
+    /// <summary>The formats that the shared code names.</summary>
     public static class PixelFormats { public const PixelFormat Pbgra32 = PixelFormat.Pbgra32, Bgr32 = PixelFormat.Bgr32; }
 
     /// <summary>Raised for every picture the page is ready to show.</summary>
@@ -128,6 +138,7 @@ namespace System.Windows.Media
 
 namespace System.Windows.Media.Imaging
 {
+    /// <summary>A picture made of pixels.</summary>
     public abstract class BitmapSource : ImageSource
     {
         public virtual int PixelWidth => 1024;
@@ -151,8 +162,10 @@ namespace System.Windows.Media.Imaging
         public static BitmapSource? Find(int id) { lock (Marked) return Marked.TryGetValue(id, out var r) && r.TryGetTarget(out var b) ? b : null; }
     }
 
+    /// <summary>Without a meaning here: pictures are always read at once.</summary>
     public enum BitmapCacheOption { OnLoad }
 
+    /// <summary>A picture from a file.</summary>
     public sealed class BitmapImage : BitmapSource
     {
         private byte[]? _data;
@@ -174,12 +187,14 @@ namespace System.Windows.Media.Imaging
         }
     }
 
+    /// <summary>A picture in another format.</summary>
     public sealed class FormatConvertedBitmap(BitmapSource from, PixelFormat format, object? palette, double threshold) : BitmapSource
     {
         internal override BitmapSource Root => from.Root;
         internal override void Send() => from.Send();
     }
 
+    /// <summary>A picture that was scaled.</summary>
     public sealed class TransformedBitmap(BitmapSource from, Transform t) : BitmapSource
     {
         public override int PixelWidth => int.MaxValue;

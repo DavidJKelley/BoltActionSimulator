@@ -60,15 +60,24 @@ async Task Answer(HttpListenerContext c)
     }
 }
 
+/// <summary>Finds the folder of this project, wherever it was built to.</summary>
 internal static class Folder { public static string Here([CallerFilePath] string file = "") => Path.GetDirectoryName(file)!; }
 
+/// <summary>Stands in for the phone: messages go to the browser, and the rest is written to the console.</summary>
 internal sealed class Phone : IPhone
 {
+    /// <summary>The messages that wait for the page.</summary>
     public BlockingCollection<string> Out = [];
+    /// <summary>Passes messages to the page.</summary>
     public void Post(string json) => Out.Add(json);
+    /// <summary>Says which file would be shared.</summary>
     public void Share(string path) => Console.WriteLine($"share {path}");
+    /// <summary>Says which link would be opened.</summary>
     public void OpenLink(string address) => Console.WriteLine($"open {address}");
+    /// <summary>Says what would be copied.</summary>
     public void Copy(string text) => Console.WriteLine($"copy {text}");
+    /// <summary>Says whether the screen would stay on.</summary>
     public void KeepAwake(bool on) => Console.WriteLine($"awake {on}");
+    /// <summary>Says that the player left.</summary>
     public void Leave() => Console.WriteLine("leave");
 }

@@ -7,10 +7,13 @@ namespace BoltAction.App;
 /// <summary>What the player chose in the settings window, kept for the Windows user.</summary>
 public sealed class AppSettings
 {
+    /// <summary>Where the settings are kept. The tests use another file.</summary>
     public static string FilePath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BoltActionGame", "settings.json");
 
+    /// <summary>The settings in use.</summary>
     public static AppSettings Current { get; set; } = Load();
 
+    /// <summary>Play the sounds of the battle.</summary>
     public bool Sound { get; set; } = true;
     /// <summary>0 to 100.</summary>
     public double Volume { get; set; } = 60;
@@ -19,6 +22,7 @@ public sealed class AppSettings
     /// <summary>How well the computer opponent plays.</summary>
     public Skill Skill { get; set; } = Skill.Hard;
 
+    /// <summary>Reads the settings; a missing or damaged file gives the usual ones.</summary>
     public static AppSettings Load()
     {
         try

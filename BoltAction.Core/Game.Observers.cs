@@ -3,7 +3,9 @@ namespace BoltAction.Core;
 /// <summary>Barrages, smoke, air strikes and preparatory bombardments: what falls from the sky.</summary>
 public sealed partial class Game
 {
+    /// <summary>A barrage or smoke screen that was called and has not landed yet.</summary>
     private sealed class Barrage { public required Unit Caller; public Vec2 At; public bool Smoke; }
+    /// <summary>An air strike that was called and has not arrived yet.</summary>
     private sealed class Strike { public required Unit Caller; public required Unit Target; }
 
     private readonly List<Barrage> _barrages = [];
@@ -42,6 +44,7 @@ public sealed partial class Game
         return true;
     }
 
+    /// <summary>What happens before the first order of a turn: smoke drifts, intelligence is used, and barrages and aircraft may arrive.</summary>
     private async Task StartOfTurn()
     {
         // Smoke drifts and clears
@@ -91,6 +94,7 @@ public sealed partial class Game
         foreach (var s in _strikes.ToList()) await FlyIn(s);
     }
 
+    /// <summary>A new smoke screen.</summary>
     private static Terrain Cloud(Vec2 at)
     {
         var d = Terrain.Defaults(TerrainType.Smoke);
@@ -101,6 +105,7 @@ public sealed partial class Game
         };
     }
 
+    /// <summary>A barrage lands: every unit near the mark, friend or enemy, is pinned or hit.</summary>
     private async Task Shell(Barrage b)
     {
         await Say(EventKind.Fire, "The barrage lands.");
@@ -130,6 +135,7 @@ public sealed partial class Game
         await Resolve(caller, target, v, target.Strength);
     }
 
+    /// <summary>An air strike arrives, waits or goes wrong; flak may drive it off before it attacks.</summary>
     private async Task FlyIn(Strike s)
     {
         var side = s.Caller.Side;

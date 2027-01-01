@@ -77,6 +77,7 @@ public sealed class ListExport
         return page.File(source, army.Name);
     }
 
+    /// <summary>The models to take out of their boxes for some units: men by weapon, then guns and vehicles.</summary>
     private static IEnumerable<string[]> Picks(List<Unit> units)
     {
         var men = from u in units where !u.IsVehicle from f in u.Figures group f by Man(u, f) into g orderby g.Key select (g.Key, Count: g.Count());
@@ -87,6 +88,7 @@ public sealed class ListExport
             (u.Type == UnitType.Artillery && f.Weapon is null ? $" for {u.Name}" : "");
     }
 
+    /// <summary>One unit: its cost, its men and weapons, and its rules.</summary>
     private void Unit(XElement source, Unit u, BookEntry? entry, SortedDictionary<string, string> explained)
     {
         Need(80);
@@ -137,8 +139,10 @@ public sealed class ListExport
     /// <summary>"FrontLeft" as "front left".</summary>
     private static string Spaced(string s) => string.Concat(s.Select((c, i) => i > 0 && char.IsUpper(c) ? $" {char.ToLowerInvariant(c)}" : char.ToLowerInvariant(c).ToString()));
 
+    /// <summary>A weapon's range as the list shows it.</summary>
     private static string Range(Weapon w) => w.Mortar ? $"{Math.Max(w.MinRange, w.IndirectMin):0}-{w.MaxRange:0}\"" : w.MinRange > 0 ? $"{w.MinRange:0}-{w.Range:0}\"" : $"{w.Range:0}\"";
 
+    /// <summary>What a weapon can do beyond its numbers, as names with an explanation.</summary>
     private static IEnumerable<(string Name, string Text)> Of(Weapon w)
     {
         if (w.Assault) yield return ("Assault", "No penalty for firing on the move, and its bearer fights as a tough fighter in an assault.");
@@ -161,10 +165,14 @@ public sealed class ListExport
     private readonly List<StringBuilder> _pages = [new()];
     private double _y = Top;
 
+    /// <summary>Starts a new page.</summary>
     private void NewPage() { _pages.Add(new()); _y = Top; }
+    /// <summary>Leaves room, except at the top of a page.</summary>
     private void Space(double h) { if (_y > Top) _y += h; }
+    /// <summary>Starts a new page when there is not enough room left.</summary>
     private void Need(double h) { if (_y + h > Height - Bottom) NewPage(); }
 
+    /// <summary>A number as PDF files write it.</summary>
     private static string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
 
     /// <param name="font">1 upright, 2 bold, 3 slanted.</param>
@@ -181,6 +189,7 @@ public sealed class ListExport
         _pages[^1].Append(") Tj ET\n");
     }
 
+    /// <summary>Some text, over as many lines as it takes.</summary>
     private void Line(string text, double size, bool bold = false, bool slanted = false)
     {
         foreach (var l in Wrap(text, size, bold, Wide))
@@ -191,8 +200,10 @@ public sealed class ListExport
         }
     }
 
+    /// <summary>Plain text over the whole width.</summary>
     private void Flow(string text, double size) => Line(text, size);
 
+    /// <summary>Text in the middle of the page.</summary>
     private void Centred(string text, double size, bool bold, double advance)
     {
         foreach (var l in Wrap(text, size, bold, Wide * 0.8))
@@ -202,6 +213,7 @@ public sealed class ListExport
         }
     }
 
+    /// <summary>One text at the left and another at the right of the same line.</summary>
     private void Pair(string left, string right, double size, bool bold, bool slanted)
     {
         var free = Wide - Measure(right, size, false) - 14;
@@ -232,6 +244,7 @@ public sealed class ListExport
         }
     }
 
+    /// <summary>A table. Its head is repeated when it goes on over the page.</summary>
     private void Table(string[] head, double[] widths, IEnumerable<string[]> rows, double size, bool middle = false, bool bold = false)
     {
         const double pad = 4;
@@ -260,6 +273,7 @@ public sealed class ListExport
         foreach (var r in rows) Row(r, false);
     }
 
+    /// <summary>Breaks a text into lines that fit a width.</summary>
     private static List<string> Wrap(string text, double size, bool bold, double width, double start = 0)
     {
         var lines = new List<string>();
@@ -304,11 +318,13 @@ public sealed class ListExport
         return bare < '\u007f' && bare > ' ' ? bare : '?';
     }
 
+    /// <summary>How wide a text is, from the widths of the letters in Helvetica.</summary>
     private static double Measure(string text, double size, bool bold) =>
         text.Sum(c => Code(c) is >= 32 and var k ? (bold ? Bold : Plain)[k - 32] : 556) * size / 1000;
 
     // ======================================================================== The file
 
+    /// <summary>Writes the PDF file. The army itself goes along as an attachment, so that it can be imported without loss.</summary>
     private byte[] File(XElement source, string name)
     {
         var latin = Encoding.Latin1;

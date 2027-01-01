@@ -23,8 +23,11 @@ public static class Package
     public const string Name = "Bolt Action battle simulator", Program = "BoltActionGame.exe", Uninstaller = "Uninstall.exe";
     private const string ListFile = "installed.txt", Staging = ".new", Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BoltActionSimulator";
 
+    /// <summary>The version this setup program brings.</summary>
     public static Version Version { get; } = Assembly.GetExecutingAssembly().GetName().Version;
+    /// <summary>The game's files are inside this program. Without them it only removes the game.</summary>
     public static bool HasPayload => Assembly.GetExecutingAssembly().GetManifestResourceInfo("payload.zip") is not null;
+    /// <summary>Where the game is installed already, or else a folder that needs no administrator.</summary>
     public static string DefaultFolder => InstalledFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", Name);
 
     /// <summary>Where the game is installed now; null when it is not.</summary>
@@ -37,6 +40,7 @@ public static class Package
         }
     }
 
+    /// <summary>Whether a folder holds the game.</summary>
     public static bool IsInstalled(string folder) => File.Exists(Path.Combine(folder, ListFile));
 
     /// <summary>The folder to use when somebody picks one: a folder with other things in it gets a folder of its own for the game.</summary>
@@ -220,6 +224,7 @@ public static class Package
     private static dynamic Link(string path) => ((dynamic)Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"))).CreateShortcut(path);
     private static string TargetOf(string path) => Link(path).TargetPath;
 
+    /// <summary>Makes a shortcut to a program.</summary>
     private static void Shortcut(string path, string program)
     {
         // Without a shortcut the game still works

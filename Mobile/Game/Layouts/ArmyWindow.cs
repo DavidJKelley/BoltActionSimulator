@@ -2,6 +2,7 @@ using System.Windows.Controls;
 
 namespace BoltAction.App;
 
+/// <summary>The army builder's screen on the phone. What it does is in the Windows version's ArmyWindow.xaml.cs.</summary>
 public partial class ArmyWindow
 {
     private readonly TextBlock PointsText = new() { Class = "big" }, DiceText = new() { Class = "big" }, StatusText = new() { Class = "status" }, ChecksText = Ui.Body();
@@ -15,6 +16,7 @@ public partial class ArmyWindow
     private ScrollViewer FormScroll = null!;
     private Button UndoTile = null!, CopyButton = null!, UpButton = null!, DownButton = null!, RemoveButton = null!;
 
+    /// <summary>Builds the screen with the controls that the shared code looks for.</summary>
     private void InitializeComponent()
     {
         foreach (var box in new[] { PointsLimit, DiceLimit })

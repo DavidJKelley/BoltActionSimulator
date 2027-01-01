@@ -59,6 +59,7 @@ public static class App
         File.WriteAllText(list, JsonSerializer.Serialize(now));
     }
 
+    /// <summary>Opens the first window, on the game's own thread.</summary>
     internal static async void Launch()
     {
         await Task.Run(() => Load((status, progress) => { Bridge.Send($"[\"load\",{Num.Quote(status)},{Num.Text(progress)}]"); Bridge.Flush(); }));

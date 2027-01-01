@@ -7,51 +7,77 @@ namespace BoltAction.Api;
 /// <summary>A request that cannot be met; the status and the message go to the caller.</summary>
 public sealed class Refused(int status, string message) : Exception(message)
 {
+    /// <summary>The HTTP status of the answer.</summary>
     public int Status { get; } = status;
 }
 
+/// <summary>Somebody who uses the server. There are no accounts: the id and a secret key are all there is.</summary>
 public sealed class Player
 {
+    /// <summary>Names the player, and is part of every call.</summary>
     public required string Id { get; init; }
     /// <summary>The key itself is not kept.</summary>
     public required string KeyHash { get; init; }
+    /// <summary>When the player registered.</summary>
     public DateTimeOffset Created { get; init; }
 }
 
+/// <summary>One side of a match.</summary>
 public sealed class Seat
 {
+    /// <summary>The player on this side.</summary>
     public required string PlayerId { get; init; }
+    /// <summary>The name the other player sees.</summary>
     public required string Name { get; init; }
+    /// <summary>The army, as its file was sent.</summary>
     public required ArmyEntry Army { get; init; }
+    /// <summary>This player's game has reported its end.</summary>
     public bool Finished { get; set; }
 
     // Not kept over a restart: clocks then start again
+    /// <summary>When the player last asked for news. Not kept over a restart.</summary>
     internal DateTimeOffset? Seen;
+    /// <summary>The decision this player's game waits for; -1 while it waits for none.</summary>
     internal int WaitingFor = -1;
+    /// <summary>Since when it has been waiting, for the time limit.</summary>
     internal DateTimeOffset WaitingSince;
 }
 
+/// <summary>A game between two players, with every decision so far.</summary>
 public sealed class Match
 {
+    /// <summary>Names the match.</summary>
     public required string Id { get; init; }
     /// <summary>Null when the offer is for whoever is available.</summary>
     public string? Code { get; init; }
+    /// <summary>The version of the rules engine that both games must have.</summary>
     public required int Protocol { get; init; }
+    /// <summary>The battlefield's name.</summary>
     public required string FieldName { get; init; }
+    /// <summary>The battlefield file.</summary>
     public required string FieldXml { get; init; }
+    /// <summary>The rule values both games use.</summary>
     public required string RulesXml { get; init; }
+    /// <summary>The time limit for a decision, in seconds.</summary>
     public required int MoveSeconds { get; init; }
+    /// <summary>The first seed for the dice.</summary>
     public required int Seed { get; init; }
     /// <summary>The player who made the offer, then the one who joined.</summary>
     public required List<Seat> Seats { get; init; }
+    /// <summary>Every decision so far, each with the seed for the dice that follow it.</summary>
     public List<Move> Moves { get; init; } = [];
+    /// <summary>Whether the match waits for a player, is being played, or has ended.</summary>
     public MatchPhase Phase { get; set; }
+    /// <summary>How it ended.</summary>
     public MatchEnd? End { get; set; }
+    /// <summary>The side that won; null for a draw or a match that was called off.</summary>
     public int? Winner { get; set; }
     /// <summary>The last thing that happened: created, joined, a decision, or the end.</summary>
     public DateTimeOffset Last { get; set; }
 
+    /// <summary>Goes up with every change, so that a waiting call knows that there is news.</summary>
     internal int Version;
+    /// <summary>Wakes the calls that wait for news.</summary>
     internal TaskCompletionSource News = new(TaskCreationOptions.RunContinuationsAsynchronously);
 }
 
@@ -73,6 +99,7 @@ public sealed class Lobby
     private readonly Dictionary<string, Player> _players;
     private readonly Dictionary<string, Match> _matches;
 
+    /// <summary>Reads the players and matches that were kept from before.</summary>
     public Lobby(Store store, TimeProvider time)
     {
         (_store, _time) = (store, time);
@@ -89,6 +116,7 @@ public sealed class Lobby
 
     // ======================================================================== Players
 
+    /// <summary>Makes a new player. The key is only given out here.</summary>
     public PlayerKey Register()
     {
         lock (_lock)
@@ -115,6 +143,7 @@ public sealed class Lobby
 
     // ======================================================================== Offers
 
+    /// <summary>Offers a game and gives the code for it.</summary>
     public Ticket Invite(string player, GameOffer offer)
     {
         lock (_lock)
@@ -125,6 +154,7 @@ public sealed class Lobby
         }
     }
 
+    /// <summary>Puts a game on offer, with a code to join it.</summary>
     private Ticket Offer(string player, GameOffer o, string? code)
     {
         Tidy();
@@ -160,6 +190,7 @@ public sealed class Lobby
             ?? throw new Refused(404, "No game is waiting under this code. It may have been withdrawn or already used.");
     }
 
+    /// <summary>What a code stands for, before joining.</summary>
     public OfferInfo Look(string code)
     {
         lock (_lock)
@@ -170,6 +201,7 @@ public sealed class Lobby
         }
     }
 
+    /// <summary>Takes the free side of an offered game, which then starts.</summary>
     public Ticket Join(string player, string code, JoinRequest join)
     {
         lock (_lock)
@@ -211,6 +243,7 @@ public sealed class Lobby
     private (Match Match, int Side) Find(string player, string id) =>
         _matches.TryGetValue(id, out var m) && SideOf(m, player) is { } side ? (m, side) : throw new Refused(404, "This game is not on the server any more.");
 
+    /// <summary>A player's matches that are not over.</summary>
     public MatchInfo[] Matches(string player)
     {
         lock (_lock)
@@ -222,6 +255,7 @@ public sealed class Lobby
         }
     }
 
+    /// <summary>Everything both games need to set up the same battle.</summary>
     public MatchSetup Setup(string player, string id)
     {
         lock (_lock)
@@ -288,6 +322,7 @@ public sealed class Lobby
             clock?.Side, clock is { } c ? (int)Math.Ceiling(Math.Max(0, c.Left.TotalSeconds)) : null, m.End, m.Winner);
     }
 
+    /// <summary>Adds a player's decision to the match, with a new seed for the dice. Only the next decision in the order is accepted.</summary>
     public Move Decide(string player, string id, MovePost post)
     {
         lock (_lock)
@@ -309,6 +344,7 @@ public sealed class Lobby
         }
     }
 
+    /// <summary>Withdraws an offer, or resigns a game that is being played.</summary>
     public void Leave(string player, string id)
     {
         lock (_lock)
@@ -331,6 +367,7 @@ public sealed class Lobby
         }
     }
 
+    /// <summary>Notes the result one game reports. The match ends when both have.</summary>
     public void Finish(string player, string id, int? winner)
     {
         lock (_lock)

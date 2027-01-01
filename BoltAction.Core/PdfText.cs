@@ -10,6 +10,7 @@ public sealed record PdfPiece(double X, double Y, double Width, double Size, boo
 /// <summary>A line of a page, from left to right.</summary>
 public sealed record PdfLine(int Page, double Y, IReadOnlyList<PdfPiece> Pieces)
 {
+    /// <summary>The whole line, with two spaces between its pieces.</summary>
     public string Text => string.Join("  ", Pieces.Select(p => p.Text));
 }
 
@@ -27,9 +28,13 @@ public sealed class PdfText
 {
     private const int MostBytes = 60_000_000;
 
+    /// <summary>A name such as /Page.</summary>
     private sealed record Name(string Value);
+    /// <summary>Stands for another object of the file.</summary>
     private sealed record Ref(int Id);
+    /// <summary>An instruction for drawing, or a word of the file's structure.</summary>
     private sealed record Op(string Value);
+    /// <summary>An object with data behind it, and where the data starts.</summary>
     private sealed record Stream(Dictionary<string, object?> Dict, int Start);
 
     private readonly byte[] _data;
@@ -41,6 +46,7 @@ public sealed class PdfText
 
     private PdfText(byte[] data, Func<PdfPicture, IReadOnlyList<PictureWord>>? look) => (_data, _look) = (data, look);
 
+    /// <summary>The lines of a file, from top to bottom and page by page.</summary>
     public static IReadOnlyList<PdfLine> Read(string path, Func<PdfPicture, IReadOnlyList<PictureWord>>? look = null) => Read(File.ReadAllBytes(path), look);
 
     /// <param name="look">Recognises the words in a picture. It is asked about the large ones, on pages with hardly any text.</param>
@@ -57,6 +63,7 @@ public sealed class PdfText
 
     // ======================================================================== Objects
 
+    /// <summary>Finds the objects of the file, then its pages, then the lines on them.</summary>
     private List<PdfLine> Lines()
     {
         // Every object says its own number, so the table at the end of the file is not needed
@@ -105,17 +112,23 @@ public sealed class PdfText
         }
     }
 
+    /// <summary>The object that a reference stands for.</summary>
     private object? Resolve(object? o)
     {
         for (var i = 0; i < 20 && o is Ref r; i++) o = _objects.GetValueOrDefault(r.Id);
         return o;
     }
 
+    /// <summary>A value of a dictionary, followed to the object it stands for.</summary>
     private object? Get(Dictionary<string, object?>? d, string key) => d is null ? null : Resolve(d.GetValueOrDefault(key));
+    /// <summary>A number of a dictionary.</summary>
     private double Num(Dictionary<string, object?> d, string key, double otherwise = 0) => Get(d, key) is double v ? v : otherwise;
+    /// <summary>Whether a value of a dictionary is a certain name.</summary>
     private bool Is(Dictionary<string, object?> d, string key, string name) => Get(d, key) is Name n && n.Value == name;
+    /// <summary>The dictionary of an object, also when it has data.</summary>
     private static Dictionary<string, object?>? Dict(object? o) => o as Dictionary<string, object?> ?? (o as Stream)?.Dict;
 
+    /// <summary>The data of a stream with its compression undone. For a picture, JPEG data is left as it is.</summary>
     private byte[] Bytes(Stream s, bool picture = false)
     {
         var length = Get(s.Dict, "Length") is double l ? (int)l : -1;
@@ -140,6 +153,7 @@ public sealed class PdfText
         return body;
     }
 
+    /// <summary>Undoes Deflate compression, up to a limit so that a small file cannot fill the memory.</summary>
     private byte[] Inflate(byte[] body)
     {
         using var from = new ZLibStream(new MemoryStream(body), CompressionMode.Decompress);
@@ -158,6 +172,7 @@ public sealed class PdfText
         return to.ToArray();
     }
 
+    /// <summary>Undoes the step before compression that stores each row as the difference to others.</summary>
     private byte[] Predict(byte[] body, Dictionary<string, object?>? parms)
     {
         if (parms is null || Num(parms, "Predictor", 1) < 10) return body;
@@ -174,6 +189,7 @@ public sealed class PdfText
         return result;
     }
 
+    /// <summary>Undoes the encoding of data as printable letters, five for every four bytes.</summary>
     private static byte[] Ascii85(byte[] body)
     {
         var result = new List<byte>();
@@ -200,12 +216,16 @@ public sealed class PdfText
     /// <summary>Reads the values that PDF files are written in.</summary>
     private sealed class Reader(byte[] d, int at)
     {
+        /// <summary>Whether a byte counts as a space.</summary>
         public static bool White(byte b) => b is 0 or 9 or 10 or 12 or 13 or 32;
+        /// <summary>Whether a byte ends a word.</summary>
         private static bool Special(byte b) => White(b) || b is (byte)'(' or (byte)')' or (byte)'<' or (byte)'>' or (byte)'[' or (byte)']' or (byte)'/' or (byte)'%' or (byte)'{' or (byte)'}';
         private static readonly object End = new();
 
+        /// <summary>Nothing is left but spaces and comments.</summary>
         public bool Done { get { Skip(); return at >= d.Length; } }
 
+        /// <summary>Goes past spaces and comments.</summary>
         private void Skip()
         {
             while (at < d.Length)
@@ -232,6 +252,7 @@ public sealed class PdfText
             at = end < 0 ? d.Length : at + end + 3;
         }
 
+        /// <summary>The next value: a number, name, text, list, dictionary, reference or instruction.</summary>
         public object? Value(int depth = 0)
         {
             var v = Next(depth);
@@ -246,6 +267,7 @@ public sealed class PdfText
             return v;
         }
 
+        /// <summary>The next value, before looking whether a number starts a reference.</summary>
         private object? Next(int depth)
         {
             if (depth > 60) throw new FormatException();
@@ -296,6 +318,7 @@ public sealed class PdfText
             return double.TryParse(word, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : word switch { "true" => true, "false" => false, "null" => null, _ => new Op(word) };
         }
 
+        /// <summary>A text in brackets, with its escapes undone.</summary>
         private byte[] Text()
         {
             var s = new List<byte>();
@@ -324,16 +347,22 @@ public sealed class PdfText
 
     // ======================================================================== Letters
 
+    /// <summary>What is needed of a font: which letter a code means, and how wide it is.</summary>
     private sealed class Font
     {
+        /// <summary>Codes have two bytes, and the letters are bold.</summary>
         public bool Wide, Bold;
+        /// <summary>The letter or letters for each code.</summary>
         public Dictionary<int, string> Letters = [];
+        /// <summary>The width for each code.</summary>
         public Dictionary<int, double> Widths = [];
+        /// <summary>The width of every other code.</summary>
         public double Width = 500;
         /// <summary>Glyph space to text space; type 3 fonts have a scale of their own.</summary>
         public double Unit = 0.001;
     }
 
+    /// <summary>Reads a font of the file once.</summary>
     private Font ReadFont(Dictionary<string, object?> d)
     {
         if (_fonts.TryGetValue(d, out var f)) return f;
@@ -376,13 +405,19 @@ public sealed class PdfText
     /// <summary>The part of a page that shows; everything outside it is cut off.</summary>
     private readonly record struct Frame(double Left, double Bottom, double Right, double Top)
     {
+        /// <summary>A frame around everything.</summary>
         public static readonly Frame All = new(double.MinValue, double.MinValue, double.MaxValue, double.MaxValue);
+        /// <summary>What two frames have in common.</summary>
         public Frame And(Frame o) => new(Math.Max(Left, o.Left), Math.Max(Bottom, o.Bottom), Math.Min(Right, o.Right), Math.Min(Top, o.Top));
+        /// <summary>The frame made larger to take in a point.</summary>
         public Frame With(double x, double y) => this == None ? new(x, y, x, y) : new(Math.Min(Left, x), Math.Min(Bottom, y), Math.Max(Right, x), Math.Max(Top, y));
+        /// <summary>Whether a point is inside.</summary>
         public bool Has(double x, double y) => x >= Left - 1 && x <= Right + 1 && y >= Bottom && y < Top;
+        /// <summary>A frame around nothing, to start from.</summary>
         public static readonly Frame None = new(double.MaxValue, double.MaxValue, double.MinValue, double.MinValue);
     }
 
+    /// <summary>The letter that a glyph's name stands for.</summary>
     private static string Glyph(string name)
     {
         if (name.Length == 1) return name;
@@ -396,6 +431,7 @@ public sealed class PdfText
         return rest[..(rest.IndexOf(';', 1) is var end and > 0 ? end : rest.Length)];
     }
 
+    /// <summary>Reads a font's table of letters.</summary>
     private static void ReadMap(Font f, byte[] map)
     {
         var r = new Reader(map, 0);
@@ -430,16 +466,22 @@ public sealed class PdfText
 
     // ======================================================================== Pages
 
+    /// <summary>A transformation of the page: it moves, scales and turns what is drawn.</summary>
     private readonly record struct Matrix(double A, double B, double C, double D, double E, double F)
     {
+        /// <summary>The one that changes nothing.</summary>
         public static readonly Matrix One = new(1, 0, 0, 1, 0, 0);
+        /// <summary>The first transformation followed by the second.</summary>
         public static Matrix operator *(Matrix m, Matrix n) => new(m.A * n.A + m.B * n.C, m.A * n.B + m.B * n.D, m.C * n.A + m.D * n.C, m.C * n.B + m.D * n.D,
             m.E * n.A + m.F * n.C + n.E, m.E * n.B + m.F * n.D + n.F);
+        /// <summary>Takes the last six numbers of an instruction; null when they are not numbers.</summary>
         public static Matrix? From(IReadOnlyList<object?> v) => v.Count >= 6 && v.All(x => x is double) ? new((double)v[0]!, (double)v[1]!, (double)v[2]!, (double)v[3]!, (double)v[4]!, (double)v[5]!) : null;
     }
 
+    /// <summary>A letter where it stands on the page.</summary>
     private sealed record Letter(double X, double Y, double Width, double Size, bool Bold, string Text);
 
+    /// <summary>Draws a page in thought and puts its letters together to words, pieces and lines.</summary>
     private List<PdfLine> Layout(int page, Dictionary<string, object?> d)
     {
         var letters = new List<Letter>();
@@ -512,6 +554,7 @@ public sealed class PdfText
         }
     }
 
+    /// <summary>Follows the drawing instructions of a page or a part of it, and notes the letters and pictures that can be seen.</summary>
     private void Run(byte[] code, Dictionary<string, object?>? resources, Matrix start, Frame shown, List<Letter> letters, List<(Stream, Matrix)> pictures, int depth)
     {
         if (depth > 12) return;

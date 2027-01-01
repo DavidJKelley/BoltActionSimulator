@@ -9,6 +9,7 @@ namespace BoltAction.App;
 /// <summary>Explains the symbols on the table.</summary>
 public sealed class SymbolsWindow : Window
 {
+    /// <summary>Builds the window.</summary>
     public SymbolsWindow()
     {
         (Title, Width, SizeToContent, ShowInTaskbar, WindowStartupLocation, ResizeMode) = ("Unit symbols", 780, SizeToContent.Height, false, WindowStartupLocation.CenterOwner, ResizeMode.NoResize);

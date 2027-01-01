@@ -12,6 +12,7 @@ public partial class AboutWindow : Window
     private readonly SplashView _view = new(framed: false) { Light = 0 };
     private readonly Stopwatch _clock = Stopwatch.StartNew();
 
+    /// <summary>Builds the window.</summary>
     public AboutWindow()
     {
         InitializeComponent();

@@ -1,7 +1,9 @@
 namespace BoltAction.Core;
 
+/// <summary>Whether something can be seen, and the cover it has.</summary>
 public readonly record struct SightLine(bool Visible, Cover Cover);
 
+/// <summary>Line of sight, cover, shooting, and what hits do to men and vehicles.</summary>
 public sealed partial class Game
 {
     /// <summary>A weapon about to fire: a man's, or a gun.</summary>
@@ -41,10 +43,12 @@ public sealed partial class Game
     private List<Unit> InTheWay(Unit u, Unit target) => UnitsOf(u.Side).Where(f => f != u && f != target && f.OnTable && f.Building is null &&
         Geo.DistanceToSegment(f.Position, u.Position, target.Position) <= f.Radius + u.Radius + 1).ToList();
 
+    /// <summary>Whether a friend stands so close to the line that this weapon cannot fire past.</summary>
     private static bool Blocked(Vec2 from, Vec2 to, List<Unit> friends, Weapon w) => friends.Any(f =>
         !(f.Closed && !w.Heavy) && (f.IsVehicle ? Geo.Intersects(f.Hull, from, to) || f.Hull.Any(c => Geo.DistanceToSegment(c, from, to) < 1)
             : Enumerable.Range(0, f.Figures.Count).Any(i => Geo.DistanceToSegment(f.FigureAt(i), from, to) < 1)));
 
+    /// <summary>Follows a line over the table: terrain can block it or give cover, and so can units in between.</summary>
     private SightLine Line(Vec2 a, Vec2 b, Unit from, Unit to)
     {
         var cover = to.Building?.Cover ?? Cover.None;
@@ -78,12 +82,14 @@ public sealed partial class Game
         return new(true, cover);
     }
 
+    /// <summary>Whether a point inside terrain is close enough to its edge to look out.</summary>
     private static bool NearEdge(Terrain t, Vec2 inside, Vec2 towards)
     {
         var d = towards - inside;
         return d.Length <= 1.5 || !t.Contains(inside + d * (1.5 / d.Length));
     }
 
+    /// <summary>The better of two kinds of cover.</summary>
     private static Cover Max(Cover a, Cover b) => a > b ? a : b;
 
     /// <summary>Whether a target lies within 45 degrees either side of a heading relative to the unit's front.</summary>
@@ -111,8 +117,11 @@ public sealed partial class Game
     }
 
     private static readonly Weapon Rifle = WeaponChart.Find("Rifle")!, Pistol = WeaponChart.Find("Pistol")!, LightHowitzer = WeaponChart.Find("LightHowitzer")!;
+    /// <summary>Anti-tank guns with the Littlejohn adaptor: more penetration and no shell.</summary>
     private static readonly Dictionary<Weapon, Weapon> Tapered = WeaponChart.All.Where(w => w.AntiTankGun).ToDictionary(w => w, w => w with { Pen = 5, He = 0 });
+    /// <summary>Anti-tank guns with a stick grenade: a shaped charge at half the range.</summary>
     private static readonly Dictionary<Weapon, Weapon> Stick = WeaponChart.All.Where(w => w.AntiTankGun).ToDictionary(w => w, w => w with { Pen = 6, He = 0, ShapedCharge = true, Range = w.Range / 2, AntiTankGun = false });
+    /// <summary>Anti-tank rounds that some howitzers carry, by the rule that gives them.</summary>
     private static readonly (string Rule, Weapon Shell)[] Shells =
     [
         (Rules.AntiTankShellSuperHeavy, WeaponChart.Find("SuperHeavyAntiTankGun")!), (Rules.AntiTankShellHeavy, WeaponChart.Find("HeavyAntiTankGun")!),
@@ -120,6 +129,7 @@ public sealed partial class Game
         (Rules.AntiTankShellLowVelocity, WeaponChart.Find("LowVelocityAntiTankGun")!)
     ];
 
+    /// <summary>The round a gun fires at this target. Some guns have a better one against armour or against men.</summary>
     private static Weapon Load(Unit u, Gun g, Unit target)
     {
         var w = g.Weapon;
@@ -202,6 +212,7 @@ public sealed partial class Game
         return chosen;
     }
 
+    /// <summary>Whether the weapon's mount lets it point at the target.</summary>
     private static bool InMountArc(Unit u, Source s, Unit target)
     {
         if (u.Building is not null) return true;
@@ -214,6 +225,7 @@ public sealed partial class Game
     /// <summary>The unit's possible targets with the expected result of firing at each.</summary>
     public List<TargetOption> Targets(Unit u, bool advancing) => Targets(u, advancing, null);
 
+    /// <summary>The targets left for the weapons of a vehicle that have not fired yet.</summary>
     private List<TargetOption> Targets(Unit u, bool advancing, HashSet<Gun>? fired)
     {
         var list = new List<TargetOption>();
@@ -244,6 +256,7 @@ public sealed partial class Game
 
     // ======================================================================== The numbers
 
+    /// <summary>The D6 score a weapon needs to hit, with everything that makes it harder or easier. 7 or more takes a six and another six.</summary>
     private int ScoreToHit(Unit u, Source s, Unit target, Aim aim, bool advancing)
     {
         var w = s.Weapon;
@@ -263,9 +276,11 @@ public sealed partial class Game
         return Math.Max(2, needs);
     }
 
+    /// <summary>The score an indirect weapon has worked its way down to; null when it starts anew.</summary>
     private static int? RangedInScore(Unit u, Unit target, Aim aim) =>
         u.RangedIn is { } r && r.Target == target && r.TargetAt.DistanceTo(target.Position) < 2 && r.From == u.Position && r.Spotter == aim.Spotter ? r.Needs : null;
 
+    /// <summary>The chance to roll a score on a D6.</summary>
     private static double Chance(int needs) => needs > 6 ? 1 / 36.0 : (7 - Math.Max(2, needs)) / 6.0;
 
     /// <summary>Rolls to hit; a score of 7 or more takes a six followed by another six.</summary>
@@ -275,6 +290,7 @@ public sealed partial class Game
         return d != 1 && (needs <= 6 ? d >= needs : d == 6 && Dice.D6() == 6);
     }
 
+    /// <summary>How often a weapon fires. Machine guns on vehicles fire half their shots.</summary>
     private int Shots(Unit u, Weapon w)
     {
         var shots = u.IsVehicle && w.MachineGun ? (w.Shots + 1) / 2 : w.Shots;
@@ -304,6 +320,7 @@ public sealed partial class Game
     /// <summary>Whether a unit hugs the ground. Riders cannot, and a spotter always does.</summary>
     private static bool IsDown(Unit u) => !u.IsVehicle && !u.OnHorses && !u.OnMotorcycles && (u.Order == Order.Down || u.Has(Rules.Spotter));
 
+    /// <summary>The cover a target has against one weapon: a gun shield helps against small arms from the front.</summary>
     private Cover CoverFrom(Unit u, Unit target, SightLine look, Weapon w) =>
         target.Type == UnitType.Artillery && !w.Heavy && target.Has(Rules.GunShield) && InArc(target, 0, u) ? Max(look.Cover, Settings.GunShieldCover) : look.Cover;
 
@@ -603,14 +620,19 @@ public sealed partial class Game
     /// <summary>The hits scored in one round of shooting, before they are resolved.</summary>
     private sealed class Volley
     {
+        /// <summary>How often was fired, and how often that hit.</summary>
         public int Shots, Hits;
         /// <summary>Wounds waiting for a save: the score needed, and whether they came from small arms (a medic can help).</summary>
         public readonly List<(int Save, bool SmallArms, bool Sniper)> Wounds = [];
+        /// <summary>Hits on a vehicle.</summary>
         public readonly List<ArmourHit> ArmourHits = [];
+        /// <summary>Other units that a template touched.</summary>
         public readonly List<(Unit Unit, int Size, int Hits, bool Indirect)> Clipped = [];
         /// <summary>Men under the templates, still to be capped at the size of the unit.</summary>
         public readonly List<(int Size, int Hits, int Save)> Blasts = [];
+        /// <summary>The largest shell, the most hits one shell scored in a building, and the mine dogs that ran the wrong way.</summary>
         public int ShellSize, BuildingHits, StrayDogs;
+        /// <summary>A flamethrower hit, a heavy weapon hit, and a hit that could have gone through the armour.</summary>
         public bool Flame, HeavyHit, CanHurt;
     }
 
@@ -693,6 +715,7 @@ public sealed partial class Game
         }
     }
 
+    /// <summary>Works out a volley: pins first, then damage, saves and casualties, then morale.</summary>
     private async Task Resolve(Unit u, Unit target, Volley v, int before)
     {
         Records[u].Shots += v.Shots;
@@ -774,8 +797,10 @@ public sealed partial class Game
         await Say(EventKind.Move, $"{unit.Name} gets out of the burning building.", unit);
     }
 
+    /// <summary>Stands for the shell when a unit beside the target is saved by its cover.</summary>
     private static readonly Weapon ClipShell = new() { Id = "Shell", Name = "Shell" };
 
+    /// <summary>A number with its noun, as in "1 hit" and "2 hits".</summary>
     private static string Count(int n, string one, string? many = null) => $"{n} {(n == 1 ? one : many ?? one + "s")}";
 
     /// <summary>The building becomes a ruin, and whoever is inside is lost.</summary>
@@ -864,6 +889,7 @@ public sealed partial class Game
 
     // ======================================================================== Vehicles
 
+    /// <summary>Rolls for damage for every hit on a vehicle: nothing, superficial, or full damage.</summary>
     internal async Task DamageVehicle(Unit t, List<ArmourHit> hits, bool superficialOnly)
     {
         foreach (var hit in hits)
@@ -886,6 +912,7 @@ public sealed partial class Game
         }
     }
 
+    /// <summary>A result on the table for superficial damage.</summary>
     private async Task Superficial(Unit t, int roll)
     {
         switch (roll)
@@ -913,6 +940,7 @@ public sealed partial class Game
         }
     }
 
+    /// <summary>A result on the table for full damage.</summary>
     private async Task FullDamage(Unit t, int roll)
     {
         switch (roll)
@@ -924,6 +952,7 @@ public sealed partial class Game
         }
     }
 
+    /// <summary>The crew is stunned: a pin, and the vehicle goes Down.</summary>
     private async Task Stunned(Unit t)
     {
         AddPins(t, 1);
@@ -931,6 +960,7 @@ public sealed partial class Game
         await Say(EventKind.Damage, $"{t.Name}: crew stunned.", t);
     }
 
+    /// <summary>The steering is hit, so the vehicle can turn less often.</summary>
     private async Task Steering(Unit t)
     {
         AddPins(t, 1);
@@ -939,6 +969,7 @@ public sealed partial class Game
         if (t.SteeringHits > 2) await Immobilise(t);
     }
 
+    /// <summary>The vehicle cannot move any more. A second time, its crew gives it up.</summary>
     private async Task Immobilise(Unit t)
     {
         if (t.Immobilised) { await Destroy(t, $"{t.Name} is hit again while immobilised; the crew abandons it and it is destroyed."); return; }
@@ -949,6 +980,7 @@ public sealed partial class Game
         await Dismount(t);
     }
 
+    /// <summary>The vehicle burns: its crew keeps its nerve, or leaves it for good.</summary>
     private async Task OnFire(Unit t)
     {
         AddPins(t, t.Has(Rules.EasilyCatchesFire) ? Dice.D3() : 1);

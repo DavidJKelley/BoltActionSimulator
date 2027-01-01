@@ -3,6 +3,7 @@ using BoltAction.Core;
 
 namespace BoltAction.Tests;
 
+/// <summary>Army lists as PDF files, written and read again.</summary>
 public class ListExportTests
 {
     private static readonly string Data = Path.Combine(AppContext.BaseDirectory, "Data");

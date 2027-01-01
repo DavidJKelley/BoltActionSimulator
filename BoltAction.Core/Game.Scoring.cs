@@ -1,5 +1,6 @@
 namespace BoltAction.Core;
 
+/// <summary>Objectives, victory points, and how the game ends.</summary>
 public sealed partial class Game
 {
     private int? _suddenWinner;
@@ -39,6 +40,7 @@ public sealed partial class Game
     private static bool Holds(Unit u, Objective o) =>
         u.OnTable && u.Counts && (!u.IsVehicle || u.Riders.Any(r => r.Counts)) && u.DistanceTo(o.Position) <= 3;
 
+    /// <summary>The side that holds an objective: the only one near it, with a unit that can take it.</summary>
     private int? Controller(Objective o)
     {
         var sides = Units.Where(u => u.OnTable && u.DistanceTo(o.Position) <= 3 && !(u.IsTransport && u.Riders.Count == 0)).Select(u => u.Side).Distinct().ToList();
@@ -55,6 +57,7 @@ public sealed partial class Game
     /// <summary>How many victory points a side must be ahead to win.</summary>
     public int LeadToWin => Field.Scenario.Attrition ? Math.Max(1, Field.Scenario.WinMargin * Size / 10) : Field.Scenario.WinMargin;
 
+    /// <summary>The enemy units that count as destroyed by a side.</summary>
     private IEnumerable<Unit> KilledBy(int side) => Units.Where(u => u.Side != side && u.Destroyed && u.Counts);
 
     /// <summary>What the enemy units that were destroyed cost, whatever the scenario scores for.</summary>
@@ -98,6 +101,7 @@ public sealed partial class Game
     }
     private readonly HashSet<Objective> _home = [];
 
+    /// <summary>What the game type does at the end of a turn: objectives change hands and bases blow up.</summary>
     private async Task ScoreTurnEnd()
     {
         foreach (var o in Field.Objectives.Where(o => o.Kind is ObjectiveKind.Position or ObjectiveKind.Strategic))
@@ -157,6 +161,7 @@ public sealed partial class Game
         return (kill * KilledBy(side).Sum(Each), points, zone);
     }
 
+    /// <summary>The winning side when the game is over, or null for a draw.</summary>
     private int? DecideWinner()
     {
         if (_suddenWinner is not null) return _suddenWinner;

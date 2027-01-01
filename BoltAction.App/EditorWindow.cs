@@ -11,21 +11,28 @@ namespace BoltAction.App;
 /// <summary>What the army builder and the scenario builder share: new, open, save, undo and the question about unsaved work.</summary>
 public abstract class EditorWindow : Window
 {
+    /// <summary>The document that is open.</summary>
     protected EditDocument Doc { get; private set; } = null!;
 
     /// <summary>The last file saved in this window; null when nothing was.</summary>
     public string? SavedPath { get; private set; }
 
+    /// <summary>What is edited, as a word for the player: army or battlefield.</summary>
     protected abstract string Kind { get; }
+    /// <summary>The folder its files are usually in.</summary>
     protected abstract string Folder { get; }
+    /// <summary>The outermost element of its files.</summary>
     protected abstract string RootName { get; }
+    /// <summary>A document to start from.</summary>
     protected abstract EditDocument NewDocument();
     /// <summary>Shows the document. Replaced is true when elements were added, removed or read again.</summary>
     protected abstract void ShowDocument(bool replaced);
     /// <summary>Another document was opened.</summary>
     protected abstract void DocumentOpened();
+    /// <summary>Shows a line in the status bar.</summary>
     protected abstract void Say(string text);
 
+    /// <summary>Opens the file the window was called with, or a new document.</summary>
     protected void Begin(string? path)
     {
         if (path is null || !TryLoad(path)) Use(NewDocument());
@@ -54,6 +61,7 @@ public abstract class EditorWindow : Window
 
     private static bool FileTrouble(Exception ex) => ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException;
 
+    /// <summary>Opens a file, or tells the player what is wrong with it.</summary>
     public bool TryLoad(string path)
     {
         try
@@ -68,6 +76,7 @@ public abstract class EditorWindow : Window
         }
     }
 
+    /// <summary>Saves to a file, or tells the player why that is not possible.</summary>
     public bool SaveTo(string path)
     {
         try { Doc.Save(path); }
@@ -83,6 +92,7 @@ public abstract class EditorWindow : Window
         return true;
     }
 
+    /// <summary>Saves, and asks for a name when there is none yet or when told to.</summary>
     private bool Save(bool ask)
     {
         var path = Doc.FilePath;
@@ -111,11 +121,13 @@ public abstract class EditorWindow : Window
             _ => false
         };
 
+    /// <summary>The button for a new document.</summary>
     protected void New_Click(object sender, RoutedEventArgs e)
     {
         if (MayLeave()) Use(NewDocument());
     }
 
+    /// <summary>The button to open a file.</summary>
     protected void Open_Click(object sender, RoutedEventArgs e)
     {
         if (!MayLeave()) return;
@@ -124,8 +136,11 @@ public abstract class EditorWindow : Window
         if (dialog.ShowDialog(this) == true) TryLoad(dialog.FileName);
     }
 
+    /// <summary>The button to save.</summary>
     protected void Save_Click(object sender, RoutedEventArgs e) => Save(false);
+    /// <summary>The button to save under another name.</summary>
     protected void SaveAs_Click(object sender, RoutedEventArgs e) => Save(true);
+    /// <summary>The button to take back the last change.</summary>
     protected void Undo_Click(object sender, RoutedEventArgs e) => Doc.Undo();
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)

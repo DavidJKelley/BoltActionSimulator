@@ -28,7 +28,9 @@ public sealed class RuleSettings
     public Cover GunShieldCover { get; set; } = Cover.Soft;
     /// <summary>D6 needed to hit a stationary vehicle in an assault, one that advanced, and one that ran.</summary>
     public int AssaultHitStationaryVehicle { get; set; } = 4;
+    /// <summary>The same for a vehicle that advanced.</summary>
     public int AssaultHitAdvancedVehicle { get; set; } = 6;
+    /// <summary>The same for a vehicle that ran.</summary>
     public int AssaultHitRunningVehicle { get; set; } = 6;
     /// <summary>A building comes down when one HE shell scores this many hits.</summary>
     public int BuildingCollapseHits { get; set; } = 10;
@@ -45,6 +47,7 @@ public sealed class RuleSettings
         catch (InvalidDataException ex) { throw new InvalidDataException($"{Path.GetFileName(path)}: {ex.Message}", ex); }
     }
 
+    /// <summary>Reads settings from XML. Every element has the name of one of the properties here.</summary>
     public static RuleSettings Read(XElement root)
     {
         var settings = new RuleSettings();

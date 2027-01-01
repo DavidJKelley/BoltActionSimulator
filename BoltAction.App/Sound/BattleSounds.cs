@@ -9,9 +9,12 @@ public static class BattleSounds
     public static bool Firing(GameEvent e) => e.Kind == EventKind.Fire && e.Actor is not null && e.Target is not null &&
         (e.Text.Contains(" fires at ") || e.Text.Contains("springs its ambush") || e.Text.Contains("fires from ambush"));
 
+    /// <summary>Whether an event is an attack from the air.</summary>
     public static bool Strike(GameEvent e) => e.Kind == EventKind.Fire && (e.Text.StartsWith("Aircraft attack") || e.Text.StartsWith("The aircraft"));
+    /// <summary>Whether an event is a barrage.</summary>
     public static bool Barrage(GameEvent e) => e.Kind == EventKind.Fire && (e.Text.StartsWith("The barrage") || e.Text.Contains("bombardment falls"));
 
+    /// <summary>The sound of a weapon.</summary>
     public static Effect Of(Weapon w) => w.Flamethrower ? Effect.Flame : w.MultipleLauncher ? Effect.Rocket : w.Mortar ? Effect.Mortar : w.MachineGun ? Effect.MachineGun
         : w.Pen > 0 && w.Heavy || w.AntiTankGun || w.Howitzer ? w.ShapedCharge && !w.AntiTankGun && !w.Howitzer ? Effect.Rocket : Effect.Cannon : Effect.Rifle;
 

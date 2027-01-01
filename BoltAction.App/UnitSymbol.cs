@@ -10,6 +10,7 @@ public static class UnitSymbol
     /// <summary>The size of a plate before scaling.</summary>
     public const double Width = 32, Height = 20;
 
+    /// <summary>The outline of each symbol, and the lines over it.</summary>
     private static readonly Dictionary<UnitKind, (Geometry Fill, Geometry? Lines)> Shapes = new()
     {
         // Filled outlines, then lines, in a box of 32 by 20 that faces right

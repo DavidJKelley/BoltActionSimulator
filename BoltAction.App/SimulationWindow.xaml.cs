@@ -21,6 +21,7 @@ public partial class SimulationWindow : Window
     private bool _saved = true, _closing;
     private string? _savedPath;
 
+    /// <summary>Opens with the choices of the last game.</summary>
     public SimulationWindow(GameSetup? last)
     {
         InitializeComponent();
@@ -55,6 +56,7 @@ public partial class SimulationWindow : Window
         ProgressText.Text = ready ? "" : Ticked.Count == 0 ? "Tick at least one battlefield." : "There are no armies to choose from.";
     }
 
+    /// <summary>Starts the run, or stops the one that is going on.</summary>
     private async void Run_Click(object sender, RoutedEventArgs e)
     {
         if (_stop is not null)
@@ -75,6 +77,7 @@ public partial class SimulationWindow : Window
             Path.Combine(App.DataFolder, "RuleSettings.xml"), (int)GamesBox.SelectedItem, seed) { GameType = GameTypeChoice.Of(TypeBox) });
     }
 
+    /// <summary>Plays the games in the background and shows the analysis.</summary>
     public async Task Simulate(SimulationSetup setup)
     {
         using var stop = _stop = new CancellationTokenSource();
@@ -220,6 +223,7 @@ public partial class SimulationWindow : Window
 
     private void Save_Click(object sender, RoutedEventArgs e) => Save();
 
+    /// <summary>Asks for a name and saves the report.</summary>
     private bool Save()
     {
         if (_analysis is null) return true;
@@ -234,6 +238,7 @@ public partial class SimulationWindow : Window
         return dialog.ShowDialog(this) == true && SaveTo(dialog.FileName);
     }
 
+    /// <summary>Saves the report as a web page.</summary>
     public bool SaveTo(string path)
     {
         if (_analysis is null) return false;

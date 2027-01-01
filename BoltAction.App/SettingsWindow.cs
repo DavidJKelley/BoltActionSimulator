@@ -9,6 +9,7 @@ namespace BoltAction.App;
 /// <summary>What the player can switch: sound, the computer opponent and the stop after every turn. Every change counts at once and is kept.</summary>
 public sealed class SettingsWindow : Window
 {
+    /// <summary>Builds the window.</summary>
     public SettingsWindow()
     {
         var s = AppSettings.Current;

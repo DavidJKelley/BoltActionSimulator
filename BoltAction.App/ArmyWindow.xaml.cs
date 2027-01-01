@@ -11,6 +11,7 @@ namespace BoltAction.App;
 /// <summary>A line in the army list or in the list of units to add.</summary>
 public sealed record ArmyLine(XElement Element, string Name, string Detail, string Points, double Left, Brush Brush, BookEntry? Entry = null)
 {
+    /// <summary>How far the line is set in.</summary>
     public Thickness Indent => new(Left, 0, 0, 0);
 
     /// <summary>What a slot of the platoon selectors is called.</summary>
@@ -28,6 +29,7 @@ public sealed record ArmyLine(XElement Element, string Name, string Detail, stri
             (e.Period is { } p ? $" · {p}" : ""), (e.Costs[(int)e.DefaultQuality] ?? 0).ToString(), 0, UnitRow.Theme("TextBrush"), e);
     }
 
+    /// <summary>The line for a unit.</summary>
     public static ArmyLine Unit(XElement u, double left)
     {
         var men = u.Elements("Model").Sum(m => ArmyWindow.Number(m, "count", 1));
@@ -55,6 +57,7 @@ public partial class ArmyWindow : EditorWindow
     protected override EditDocument NewDocument() => new("""<Army name="New army" pointsLimit="1250"><Platoon type="Rifle" name="Rifle Platoon"/></Army>""");
     protected override void Say(string text) => StatusText.Text = text;
 
+    /// <summary>Opens the army builder with a file, or with a new army.</summary>
     public ArmyWindow(string? path)
     {
         InitializeComponent();
@@ -62,8 +65,10 @@ public partial class ArmyWindow : EditorWindow
         Begin(path);
     }
 
+    /// <summary>A whole number from an attribute, or the fallback when it is none.</summary>
     internal static int Number(XElement e, string name, int fallback) => int.TryParse((string?)e.Attribute(name), out var n) ? n : fallback;
 
+    /// <summary>The army books, read once.</summary>
     internal static IReadOnlyList<Book> Books => AllBooks.Value;
     /// <summary>The army book this army is built from.</summary>
     private Book? OwnBook => Books.FirstOrDefault(b => b.Nation == (string?)Doc.Root.Attribute("book"));
@@ -90,6 +95,7 @@ public partial class ArmyWindow : EditorWindow
         UndoTile.IsEnabled = Doc.CanUndo;
     }
 
+    /// <summary>The platoons and units at the left, with their points.</summary>
     private void ShowList()
     {
         var lines = new List<ArmyLine>
@@ -233,6 +239,7 @@ public partial class ArmyWindow : EditorWindow
         return panel;
     }
 
+    /// <summary>Takes another army list of a nation, and keeps the units.</summary>
     private void ChooseForce(string? key)
     {
         if (key?.Split('/', 2) is not [var nation, var name] || Books.FirstOrDefault(b => b.Nation == nation) is not { } book || book.Forces.FirstOrDefault(f => f.Name == name) is not { } force) return;
@@ -256,6 +263,7 @@ public partial class ArmyWindow : EditorWindow
         w.Remove();
     }, replaced: true);
 
+    /// <summary>The fields of a platoon.</summary>
     private void PlatoonForm(XElement e)
     {
         FormHeader.Content = "PLATOON";
@@ -287,6 +295,7 @@ public partial class ArmyWindow : EditorWindow
         foreach (var w in WeaponChart.All) yield return new(w.Id, w.Name);
     }
 
+    /// <summary>The fields of a unit.</summary>
     private void UnitForm(XElement e)
     {
         var type = Enum.TryParse<UnitType>((string?)e.Attribute("type"), true, out var t) ? t : UnitType.Infantry;
@@ -421,6 +430,7 @@ public partial class ArmyWindow : EditorWindow
     private bool IsOneShot(string id) => (WeaponChart.Find(id) ??
         WeaponChart.Find((string?)Doc.Root.Elements("Weapons").Elements("Weapon").FirstOrDefault(w => (string?)w.Attribute("id") == id)?.Attribute("basedOn") ?? ""))?.OneShot == true;
 
+    /// <summary>The fields that only vehicles have.</summary>
     private void VehicleFields(XElement e)
     {
         Option[] armour = [new("6", "6+ soft-skin"), new("7", "7+ armoured car or carrier"), new("8", "8+ light tank"), new("9", "9+ medium tank"), new("10", "10+ heavy tank"), new("11", "11+ super-heavy tank"), new("3", "3+ skiff or cart"), new("4", "4+"), new("5", "5+"), new("12", "12+")];
@@ -479,6 +489,7 @@ public partial class ArmyWindow : EditorWindow
     private void Up_Click(object sender, RoutedEventArgs e) => Shift(-1);
     private void Down_Click(object sender, RoutedEventArgs e) => Shift(1);
 
+    /// <summary>Moves the selected platoon or unit up or down.</summary>
     private void Shift(int by)
     {
         var e = _selected;
@@ -495,6 +506,7 @@ public partial class ArmyWindow : EditorWindow
         }, replaced: true);
     }
 
+    /// <summary>Removes what is selected.</summary>
     private void Remove_Click(object sender, RoutedEventArgs e)
     {
         var gone = _selected;
@@ -537,6 +549,7 @@ public partial class ArmyWindow : EditorWindow
     private void Slot_Changed(object sender, SelectionChangedEventArgs e) => ShowSources();
     private void Find_Changed(object sender, TextChangedEventArgs e) => ShowSources();
 
+    /// <summary>The places a new unit can come from: the army book and the other army files.</summary>
     private void ShowSources()
     {
         if (SourceBox.SelectedItem is not Option { Value: { } from } || Doc is null) return;

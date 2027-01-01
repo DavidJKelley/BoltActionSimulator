@@ -2,6 +2,7 @@ using System.Windows.Controls;
 
 namespace BoltAction.App;
 
+/// <summary>The screen for play over the internet on the phone. What it does is in the Windows version's OnlineWindow.xaml.cs.</summary>
 public partial class OnlineWindow
 {
     private readonly TextBox NameBox = new() { MaxLength = 40, Tag = "What the other player sees" }, ServerBox = new() { Tag = "https://…", ToolTip = "The address of the Bolt Action API. Both players need the same one" };
@@ -11,6 +12,7 @@ public partial class OnlineWindow
     private StackPanel Choices = null!, Ways = null!, ResumePanel = null!, Resumes = null!, Waiting = null!;
     private Button CopyButton = null!;
 
+    /// <summary>Builds the screen with the controls that the shared code looks for.</summary>
     private void InitializeComponent()
     {
         Title = "Play a person";

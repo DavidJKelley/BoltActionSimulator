@@ -5,12 +5,15 @@ namespace BoltAction.App.Sound;
 /// <summary>Adds sounds up: 16 bit stereo. Used for the loudspeakers and for the sound of a saved film.</summary>
 public sealed class Mixer
 {
+    /// <summary>A sound that is being played, and how far it is.</summary>
     private sealed class Voice { public required float[] Data; public double At; public double Step; public float Left, Right; }
     private const int Most = 28;
     private readonly List<Voice> _voices = [];
     private float[] _sum = [];
 
+    /// <summary>Nothing is being played.</summary>
     public bool Silent { get { lock (_voices) return _voices.Count == 0; } }
+    /// <summary>Stops everything.</summary>
     public void Clear() { lock (_voices) _voices.Clear(); }
 
     /// <param name="loud">0 to 1.</param>
@@ -55,8 +58,10 @@ public sealed class Mixer
 /// <summary>Plays the sounds of the game, if the player wants them.</summary>
 public static unsafe class Speaker
 {
+    /// <summary>The format of the samples, as Windows wants it.</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     private struct Format { public short Tag, Channels; public int Rate, BytesPerSecond; public short Block, Bits, Extra; }
+    /// <summary>A piece of sound that is handed to Windows.</summary>
     [StructLayout(LayoutKind.Sequential)]
     private struct Header { public nint Data; public int Length, Recorded; public nint User; public int Flags, Loops; public nint Next, Reserved; }
 
@@ -79,8 +84,10 @@ public static unsafe class Speaker
     /// <summary>Works the sounds out while the splash screen shows.</summary>
     public static void Prepare() => SoundBank.Of(Effect.Dice);
 
+    /// <summary>Stops all sounds.</summary>
     public static void Stop() => Mixer.Clear();
 
+    /// <summary>Plays a sound: how loud, how far to the left or right, and after how many seconds.</summary>
     public static void Play(Effect e, double loud = 1, double side = 0, double wait = 0)
     {
         var s = AppSettings.Current;

@@ -7,6 +7,7 @@ using BoltAction.Core;
 
 namespace BoltAction.App;
 
+/// <summary>A piece of the battlefield as a line in the list.</summary>
 public sealed record PieceLine(XElement Element, string Name, string Detail, Brush Brush);
 
 /// <summary>Designs a battlefield: terrain, objectives and deployment zones drawn on the table, and the scenario played on it.</summary>
@@ -26,6 +27,7 @@ public partial class FieldWindow : EditorWindow
     protected override EditDocument NewDocument() => Templates.NewBattlefield();
     protected override void Say(string text) => StatusText.Text = text;
 
+    /// <summary>Opens the scenario builder with a file, or with an empty table.</summary>
     public FieldWindow(string? path)
     {
         InitializeComponent();
@@ -68,6 +70,7 @@ public partial class FieldWindow : EditorWindow
         Palette.Children.Add(b);
     }
 
+    /// <summary>Marks the tool in hand and says how to use it.</summary>
     private void ShowTool()
     {
         var tool = Table.Tool;
@@ -97,6 +100,7 @@ public partial class FieldWindow : EditorWindow
 
     private void Snap_Changed(object sender, SelectionChangedEventArgs e) => Table.Snap = ((Option)SnapBox.SelectedItem).Value switch { "1" => 1, "0.5" => 0.5, _ => 0 };
 
+    /// <summary>Puts a newly drawn piece into the document, with a name and what its kind needs.</summary>
     private void AddPiece(XElement piece) => Doc.Change(() =>
     {
         switch (piece.Name.LocalName)
@@ -193,6 +197,7 @@ public partial class FieldWindow : EditorWindow
         UndoTile.IsEnabled = Doc.CanUndo;
     }
 
+    /// <summary>Shows whether the battlefield can be played, or what is missing.</summary>
     private void Check()
     {
         var (text, brush) = ("The battlefield is ready to play on.", "MintBrush");
@@ -211,6 +216,7 @@ public partial class FieldWindow : EditorWindow
         ChecksHeader.Background = UnitRow.Theme(brush);
     }
 
+    /// <summary>Shows the table, the game type and the list of pieces.</summary>
     private void ShowTable()
     {
         Table.Show(Doc, _field, Piece);

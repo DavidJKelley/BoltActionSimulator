@@ -8,9 +8,11 @@ public sealed record Article(string Title, Uri Page);
 /// <summary>The history behind the army book units, read from Data\Wiki.xml.</summary>
 public sealed class Wiki
 {
+    /// <summary>Every link starts with this.</summary>
     public const string Site = "https://en.wikipedia.org/wiki/";
     private readonly Dictionary<string, Article> _articles = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The articles by the key of the unit.</summary>
     public IReadOnlyDictionary<string, Article> Articles => _articles;
 
     /// <param name="entry">The key of the unit in the army books, such as "germany/tiger-i".</param>
@@ -23,6 +25,7 @@ public sealed class Wiki
         catch (Exception ex) when (ex is System.Xml.XmlException or IOException or UnauthorizedAccessException) { return new(); }
     }
 
+    /// <summary>Reads the links from XML.</summary>
     public static Wiki Read(XElement root)
     {
         var wiki = new Wiki();

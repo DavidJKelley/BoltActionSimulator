@@ -6,9 +6,12 @@ public static class Selector
     /// <summary>One line of a selector. Slots that belong together share a line.</summary>
     public sealed record Line(string Name, string[] Slots, int Min, int Max);
 
+    /// <summary>The kinds of platoon.</summary>
     public static readonly string[] Types = ["Rifle", "Engineer", "Heavy Weapons", "Artillery", "Armoured", "Recce"];
 
+    /// <summary>The officer that nearly every platoon needs.</summary>
     private static readonly Line Commander = new("platoon commander", ["Commander"], 1, 1);
+    /// <summary>The lines of each kind of platoon.</summary>
     private static readonly Dictionary<string, Line[]> ByType = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Rifle"] =

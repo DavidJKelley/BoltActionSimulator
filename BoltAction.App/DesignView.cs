@@ -6,6 +6,7 @@ using BoltAction.Core;
 
 namespace BoltAction.App;
 
+/// <summary>How a piece is drawn with the mouse.</summary>
 public enum DrawShape { Rectangle, Circle, Outline }
 
 /// <summary>What the next drag on the table draws: a kind of terrain, an Objective, or a Zone of one side.</summary>
@@ -13,7 +14,9 @@ public sealed record Tool(string Element, DrawShape Shape = DrawShape.Rectangle,
 {
     /// <summary>Pieces that are drawn as a line from end to end.</summary>
     public static bool IsLine(string element) => element is "Hedge" or "Wall" or "AntiTankObstacle" or "Road";
+    /// <summary>How wide a piece that is drawn as a line gets, in inches.</summary>
     public static double Thickness(string element) => element switch { "Road" => 3, "AntiTankObstacle" => 1, _ => 0.5 };
+    /// <summary>The size of a piece that is placed with a single click, in inches.</summary>
     public static (double Width, double Height) Size(string element) => element switch
     {
         "Building" => (6, 5), "Ruin" => (6, 5), "Hill" => (10, 8), "Zone" => (24, 12), _ => (8, 6)
@@ -23,6 +26,7 @@ public sealed record Tool(string Element, DrawShape Shape = DrawShape.Rectangle,
 /// <summary>The table in the scenario builder: draws, picks, moves and reshapes the pieces in the XML.</summary>
 public sealed class DesignView : TableView
 {
+    /// <summary>What the mouse has hold of.</summary>
     private enum Grip { None, Draw, Move, Corner, Turn, Radius, End, Point }
 
     private const double Near = 9; // pixels
@@ -41,14 +45,19 @@ public sealed class DesignView : TableView
     public double Snap { get; set; } = 1;
     /// <summary>Draws a new piece where the player drew it. The view only knows its shape.</summary>
     public event Action<XElement>? Drawn;
+    /// <summary>Another piece was picked, or none.</summary>
     public event Action<XElement?>? Picked;
     /// <summary>A drag ended, so fields that show positions are out of date.</summary>
     public event Action? Reshaped;
+    /// <summary>A tool was taken or put away.</summary>
     public event Action? ToolChanged;
+    /// <summary>The player pressed Delete.</summary>
     public event Action? DeleteAsked;
 
+    /// <summary>An empty table.</summary>
     public DesignView() => (Focusable, FocusVisualStyle) = (true, null);
 
+    /// <summary>The tool in hand; null to pick and move pieces.</summary>
     public Tool? Tool
     {
         get => _tool;
@@ -63,6 +72,7 @@ public sealed class DesignView : TableView
         }
     }
 
+    /// <summary>Shows the document. A field of null means that it has a mistake, and the last good picture stays.</summary>
     public void Show(EditDocument doc, Battlefield? field, XElement? selected)
     {
         _doc = doc;
@@ -85,6 +95,7 @@ public sealed class DesignView : TableView
 
     private static bool IsLine(XElement e) => Tool.IsLine(e.Name.LocalName);
 
+    /// <summary>The points of a piece that the mouse can take hold of.</summary>
     private IEnumerable<(Grip Grip, int Index, Vec2 At)> Grips(XElement e)
     {
         if (ShapeEdit.IsPoint(e) || ShapeEdit.Outline(e) is not { } points) yield break;
@@ -148,6 +159,7 @@ public sealed class DesignView : TableView
 
     protected override void OnMouseRightButtonUp(MouseButtonEventArgs e) => Tool = null;
 
+    /// <summary>The mouse goes down: draw with the tool, take hold of a grip, or pick a piece.</summary>
     public void Down(Vec2 at, bool twice = false)
     {
         (_mouse, _pressed, _moved, _step) = (at, at, false, new object());
@@ -173,6 +185,7 @@ public sealed class DesignView : TableView
         (_grip, _anchor) = (Grip.Move, ShapeEdit.Anchor(piece));
     }
 
+    /// <summary>The mouse moves: reshape or move what it has hold of.</summary>
     public void Drag(Vec2 at)
     {
         _mouse = at;
@@ -182,6 +195,7 @@ public sealed class DesignView : TableView
         InvalidateVisual();
     }
 
+    /// <summary>Changes the piece as the grip is dragged to a point.</summary>
     private void Reshape(XElement e, Vec2 at)
     {
         switch (_grip)
@@ -218,6 +232,7 @@ public sealed class DesignView : TableView
         }
     }
 
+    /// <summary>The mouse is let go: the new piece or the changed shape is done.</summary>
     public void Up(Vec2 at)
     {
         _mouse = at;

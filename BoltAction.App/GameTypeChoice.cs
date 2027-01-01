@@ -17,6 +17,7 @@ public static class GameTypeChoice
         return list;
     }
 
+    /// <summary>The dice shall choose the game type.</summary>
     public static bool IsDice(ComboBox box) => (box.SelectedItem as Option)?.Value == Dice;
 
     /// <summary>The chosen type; null for the battlefield's own, and for the die that is not rolled yet.</summary>

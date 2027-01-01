@@ -5,6 +5,7 @@ using MfflManager.Theming;
 
 namespace BoltAction.App;
 
+/// <summary>The program: shows the opening picture, then the main window.</summary>
 public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)

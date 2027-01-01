@@ -10,6 +10,7 @@ namespace BoltAction.App;
 /// <summary>Reads lists that army builders print as PDF, and hands lists to other apps.</summary>
 internal static class ListFile
 {
+    /// <summary>Reads a list from a PDF, or tells the player why it cannot be read.</summary>
     public static ImportedList? Read(Window owner, string path)
     {
         Mouse.OverrideCursor = Cursors.Wait;
@@ -50,6 +51,7 @@ internal static class ListFile
         return $"Made {Path.GetFileName(path)}";
     }
 
+    /// <summary>Tells the player how the import went and what to check.</summary>
     public static void Tell(Window owner, ImportedList list) => HelmDialog.Show(owner, list.Summary, $"{(string?)list.Army.Attribute("name")} imported",
         MessageBoxButton.OK, list.Exact == list.Units ? MessageBoxImage.Information : MessageBoxImage.Warning);
 }
