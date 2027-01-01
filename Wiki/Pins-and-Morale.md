@@ -20,4 +20,4 @@ A platoon commander within 6" adds 2, and a company commander within 12" adds 4.
 
 - A passed order test takes one pin away. Two ones take all of them.
 - A Rally order takes away all of them, and its test ignores the pins.
-- Medics, chaplains and some officers have rules of their own. See [Special rules](Special-Rules).
+- Medics, chaplains and some officers have rules of their own. See [Special rules](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Special-Rules).

@@ -21,4 +21,4 @@ The computer plays two armies against each other, up to 200 times, and shows whi
 
 ## Mind
 
-Both armies are played by the same player. A list that needs a clever plan can do better in your hands. To compare more than two armies, [run a tournament](Run-a-Tournament). How the figures are worked out is in [Simulation and statistics](Simulation-and-Statistics).
+Both armies are played by the same player. A list that needs a clever plan can do better in your hands. To compare more than two armies, [run a tournament](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Run-a-Tournament). How the figures are worked out is in [Simulation and statistics](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulation-and-Statistics).

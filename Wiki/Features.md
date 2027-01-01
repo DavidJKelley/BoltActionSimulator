@@ -18,7 +18,7 @@
 
 ## Playing
 
-- The whole third edition turn: the order bag, six orders, order tests, pins, officers, reactions, ambush, reserves and outflanking. See [Turns and orders](Turns-and-Orders).
+- The whole third edition turn: the order bag, six orders, order tests, pins, officers, reactions, ambush, reserves and outflanking. See [Turns and orders](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Turns-and-Orders).
 - The game always asks one question at a time, above the table, and shows the possible answers. Any question can be handed to the computer.
 - Chances are shown before you decide: the chance to obey an order, and for each target the average hits, pins and the chance to destroy it.
 - Line of sight, cover, ranges and reachable spots are worked out for you and shown on the table.
@@ -27,15 +27,15 @@
 
 ## Armies
 
-- Units, options and prices come from army books that the program reads from files. Points and order dice count themselves, and every breach of the list is named. See [Build an army](Build-an-Army).
-- Lists from Warlord's army builder and Easy Army can be read from their PDFs. See [Import and export lists](Import-and-Export-Lists).
+- Units, options and prices come from army books that the program reads from files. Points and order dice count themselves, and every breach of the list is named. See [Build an army](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-an-Army).
+- Lists from Warlord's army builder and Easy Army can be read from their PDFs. See [Import and export lists](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Import-and-Export-Lists).
 - Units link to Wikipedia, and to the models in Warlord's store, where a page was found.
 
 ## Finding out which army is better
 
-- [Simulate two armies](Simulate-Two-Armies): one pairing many times, with the reasons for the result.
-- [Run a tournament](Run-a-Tournament): every army against every other one, with a ranking.
+- [Simulate two armies](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulate-Two-Armies): one pairing many times, with the reasons for the result.
+- [Run a tournament](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Run-a-Tournament): every army against every other one, with a ranking.
 
 ## Watching
 
-- [Watch and save a battle](Watch-and-Save-a-Battle) in 3D, after each turn or at the end.
+- [Watch and save a battle](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Watch-and-Save-a-Battle) in 3D, after each turn or at the end.

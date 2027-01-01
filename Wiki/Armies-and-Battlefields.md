@@ -54,7 +54,7 @@ Each has 1250 points.
 
 ## Battlefields
 
-All of them are 72" by 48". The game type is the one the battlefield starts with; you can put [any other](Game-Types-and-Scoring) on it.
+All of them are 72" by 48". The game type is the one the battlefield starts with; you can put [any other](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Game-Types-and-Scoring) on it.
 
 | Battlefield | Ground | Game type |
 |---|---|---|
@@ -71,4 +71,4 @@ All of them are 72" by 48". The game type is the one the battlefield starts with
 | City Ruins | City | Land Grab |
 | Manhunt | Farmland | Manhunt |
 
-To make more: [Build an army](Build-an-Army) and [Design a scenario](Design-a-Scenario).
+To make more: [Build an army](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-an-Army) and [Design a scenario](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Design-a-Scenario).

@@ -60,7 +60,7 @@ A shape is a rectangle (`x`, `y`, `width`, `height`, `rotation`), a circle (`x`,
 </Book>
 ```
 
-The prices here are made up. `slot` is the unit's place in a [platoon](Build-an-Army). An option has a price for all qualities (`cost`) or one for each, and can count `per="model"`. Inside it are its effects, which `BookEntry.Build` carries out in order:
+The prices here are made up. `slot` is the unit's place in a [platoon](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-an-Army). An option has a price for all qualities (`cost`) or one for each, and can count `per="model"`. Inside it are its effects, which `BookEntry.Build` carries out in order:
 
 | Effect | What it does |
 |---|---|

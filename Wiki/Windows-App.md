@@ -14,7 +14,7 @@
 | `DesignView`, `Form` | The table that can be drawn on, and the fields of the builders |
 | `SimulationWindow`, `TournamentWindow`, `ReportView`, `ChartView` | Many games and their reports |
 | `Help/` | The help: one text file with pages and links |
-| `Film/`, `Sound/` | See [Film and sound](Film-and-Sound) |
+| `Film/`, `Sound/` | See [Film and sound](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Film-and-Sound) |
 | `Theming/` | The look of the windows, taken over from another project and not to be changed here |
 
 ## How a question reaches the player

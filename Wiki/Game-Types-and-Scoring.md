@@ -32,4 +32,4 @@ The die in New game rolls for one of six: Seek and Destroy, Key Positions, Break
 
 An objective is taken by infantry or artillery within 3" of it, with no enemy that close.
 
-Any game type can also be scored by *attrition*: units then count what they cost. The [scenario builder](Design-a-Scenario) has the setting.
+Any game type can also be scored by *attrition*: units then count what they cost. The [scenario builder](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Design-a-Scenario) has the setting.

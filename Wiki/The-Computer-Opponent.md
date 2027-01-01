@@ -18,4 +18,4 @@ It plays by the same rules as you. It sees the whole table, as you do, but does 
 
 It plans each unit's turn, not combined moves far ahead, and it does not change which units ride in which transport before a game. A list that needs a clever plan can do better in your hands.
 
-How it works inside: [Computer player](Computer-Player).
+How it works inside: [Computer player](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Computer-Player).

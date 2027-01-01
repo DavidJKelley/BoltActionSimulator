@@ -62,13 +62,13 @@ flowchart LR
 
 | Subject | Page |
 |---|---|
-| Turns, moving, shooting | [Rules engine](Rules-Engine) |
-| How the computer decides | [Computer player](Computer-Player) |
-| Many games and what they prove | [Simulation and statistics](Simulation-and-Statistics) |
-| Two computers, one game | [Online play](Online-Play) |
-| Windows and drawing | [Windows app](Windows-App), [Film and sound](Film-and-Sound) |
-| How WPF code runs on a phone | [Phone app](Phone-App) |
-| The XML files | [Data files](Data-Files) |
-| Why it is made this way | [Design decisions](Design-Decisions) |
+| Turns, moving, shooting | [Rules engine](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Rules-Engine) |
+| How the computer decides | [Computer player](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Computer-Player) |
+| Many games and what they prove | [Simulation and statistics](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulation-and-Statistics) |
+| Two computers, one game | [Online play](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Online-Play) |
+| Windows and drawing | [Windows app](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Windows-App), [Film and sound](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Film-and-Sound) |
+| How WPF code runs on a phone | [Phone app](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Phone-App) |
+| The XML files | [Data files](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Data-Files) |
+| Why it is made this way | [Design decisions](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Design-Decisions) |
 
 The source has a documentation comment on every type and on nearly every member that other classes can use. Visual Studio shows them when you point at a name.

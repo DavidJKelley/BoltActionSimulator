@@ -6,10 +6,10 @@ This wiki has three parts. The sidebar lists every page.
 
 | If you want to | Start with |
 |---|---|
-| know what the game can do | [Features](Features) |
-| play | [Install on Windows](Install-on-Windows), then [Your first game](Your-First-Game) |
-| do one particular thing | the how-to guides, for example [Build an army](Build-an-Army) or [Play another person](Play-Another-Person) |
-| understand or change the program | [Architecture](Architecture), then [Build and test](Build-and-Test) |
+| know what the game can do | [Features](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Features) |
+| play | [Install on Windows](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Install-on-Windows), then [Your first game](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Your-First-Game) |
+| do one particular thing | the how-to guides, for example [Build an army](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-an-Army) or [Play another person](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Play-Another-Person) |
+| understand or change the program | [Architecture](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Architecture), then [Build and test](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-and-Test) |
 
 ## In short
 

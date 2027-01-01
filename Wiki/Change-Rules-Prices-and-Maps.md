@@ -8,7 +8,7 @@
 
 ## A price or a unit in an army book
 
-`Books` has one file for each book. Correct a price or an option, or add a unit: the existing entries show how, and [Data files](Data-Files) explains the format. Units already in an army keep the points they were saved with, and the army builder reports the difference.
+`Books` has one file for each book. Correct a price or an option, or add a unit: the existing entries show how, and [Data files](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Data-Files) explains the format. Units already in an army keep the points they were saved with, and the army builder reports the difference.
 
 ## A ground picture of your own
 

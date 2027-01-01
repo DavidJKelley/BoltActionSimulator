@@ -21,6 +21,6 @@ The program follows the third edition rules with their errata. A few things are 
 - The optional rules chapter, with winter rules, minefields and hidden deployment
 - Smoke shells from guns and mortars. Smoke barrages are in the game
 - Taking over an abandoned gun. A gun without a crew is destroyed
-- A few special rules that count for points but do nothing. [Special rules](Special-Rules) marks them, and the army builder says so
+- A few special rules that count for points but do nothing. [Special rules](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Special-Rules) marks them, and the army builder says so
 
 `RULES.md` in the repository has the complete list.

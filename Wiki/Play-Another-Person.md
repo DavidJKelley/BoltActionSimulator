@@ -1,6 +1,6 @@
 # Play another person
 
-Two people play each other through a server. At least one of them has to [set one up](Host-a-Server). Both enter the same server address, and both need the same version of the game.
+Two people play each other through a server. At least one of them has to [set one up](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Host-a-Server). Both enter the same server address, and both need the same version of the game.
 
 ## Somebody you know
 
@@ -27,6 +27,6 @@ There are no accounts. The first time you use a server it gives you a player ID 
 
 ## Fair dice
 
-The server makes new dice after every decision, so nobody can know them beforehand. Both computers follow the whole game and stop it when they do not agree. [Online play](Online-Play) explains how.
+The server makes new dice after every decision, so nobody can know them beforehand. Both computers follow the whole game and stop it when they do not agree. [Online play](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Online-Play) explains how.
 
 > Whole games are played through the server by the automatic tests, and one was played between two copies of the phone version. A phone against a Windows computer is meant to work, but has not been tried yet.

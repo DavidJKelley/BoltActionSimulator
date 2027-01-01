@@ -47,4 +47,4 @@ It is made for Azure App Service: one small web app, without a database. You nee
 
 Finished matches are deleted after an hour, offers after a day, and games that nobody plays after 14 days.
 
-After a change to the rules engine, deploy the server again. See [Release](Release).
+After a change to the rules engine, deploy the server again. See [Release](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Release).

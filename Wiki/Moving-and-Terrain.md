@@ -6,7 +6,7 @@ The spots a unit can reach are shaded. Click one to go there.
 - **Turning on the spot**: drag from the vehicle or gun itself.
 - **Buildings** with a bright outline can be entered.
 - **Transports** with a ring can be boarded. Men get off with an Advance or Run order of their own.
-- **Enemies** with a ring can be [assaulted](Assaults) with a Run order.
+- **Enemies** with a ring can be [assaulted](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Assaults) with a Run order.
 
 ## Distances
 

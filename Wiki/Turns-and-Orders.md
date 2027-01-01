@@ -15,14 +15,14 @@ Nobody knows who acts next, so use your most urgent unit first. Most battlefield
 |---|---|
 | **Fire** | Stays, and shoots at full effect |
 | **Advance** | Moves, then shoots with -1 to hit. Fixed weapons such as machine gun teams can only turn and fire |
-| **Run** | Moves at double pace or [assaults](Assaults). It does not shoot |
+| **Run** | Moves at double pace or [assaults](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Assaults). It does not shoot |
 | **Ambush** | Waits, and shoots at an enemy that moves in front of it |
 | **Rally** | Does nothing else, and loses all its pins |
 | **Down** | Takes cover. It is much harder to kill, and needs no test |
 
 ## The order test
 
-A unit with pins rolls two dice and must not roll higher than its morale. Every pin takes one off, and an officer nearby adds to it. A unit that fails goes Down and does nothing this turn. Two sixes are worse: the unit panics, and may run away or shoot at its own side. See [Pins and morale](Pins-and-Morale).
+A unit with pins rolls two dice and must not roll higher than its morale. Every pin takes one off, and an officer nearby adds to it. A unit that fails goes Down and does nothing this turn. Two sixes are worse: the unit panics, and may run away or shoot at its own side. See [Pins and morale](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Pins-and-Morale).
 
 ## Officers
 

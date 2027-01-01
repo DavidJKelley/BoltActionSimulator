@@ -52,7 +52,7 @@ The engine can work out the average result of an attack without rolling. The scr
 Every roll comes from one `Dice` object with a seed. The same files, the same answers and the same seed always give the same game. Simulations, replays and online play depend on this, so:
 
 - never use another source of chance, the time, or the order of a hash table inside the engine;
-- after any change to the engine, raise `Protocol.Version`. See [Release](Release).
+- after any change to the engine, raise `Protocol.Version`. See [Release](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Release).
 
 ## Events
 
@@ -60,4 +60,4 @@ Every roll comes from one `Dice` object with a seed. The same files, the same an
 
 ## Special rules
 
-A unit and an army hold the names of their rules. The engine asks `unit.Has(Rules.X)` or `ArmyRule(unit, Rules.X)` at the place where a rule makes a difference. Names and descriptions are in `RuleText.cs`. See [Add something new](Add-Something-New).
+A unit and an army hold the names of their rules. The engine asks `unit.Has(Rules.X)` or `ArmyRule(unit, Rules.X)` at the place where a rule makes a difference. Names and descriptions are in `RuleText.cs`. See [Add something new](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Add-Something-New).

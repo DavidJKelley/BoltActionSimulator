@@ -166,6 +166,6 @@ Every type in the source, and nearly every member that other classes use, has a 
 1. Once: open the *Wiki* tab of the repository on GitHub, press *Create the first page* and then *Save page*. GitHub only makes the place for the pages then.
 2. Run `.\publish-wiki.ps1`. It copies the pages from `Wiki`. Run it again after you change one.
 
-The links between the pages work in the wiki on GitHub, not while you look at the files in the repository.
+The links between the pages lead to the wiki on GitHub, so they work once it is published.
 
 The movement on the table and behind the windows stops when animation effects are switched off in the Windows settings (Accessibility, Visual effects).

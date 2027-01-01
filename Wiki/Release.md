@@ -2,7 +2,7 @@
 
 ## Before you release
 
-1. Run the [tests](Build-and-Test).
+1. Run the [tests](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-and-Test).
 2. Did anything change in the rules engine, the computer player's answers, or the online messages? Then raise `Protocol.Version` in `BoltAction.Core/Online/Contracts.cs`. Copies with different numbers cannot play each other.
 3. Raise `<Version>` in `BoltAction.App/BoltAction.App.csproj`. For Android, raise `ApplicationVersion` and `ApplicationDisplayVersion` in `Mobile/Android/Android.csproj`.
 4. If a button or window is new, describe it in `BoltAction.App/Help/Help.txt`, in `Mobile/Game/App/Help.txt` and in this wiki.
@@ -27,11 +27,11 @@ This makes `Mobile\Output\BoltAction-1.0.apk`. Keep a copy of `Mobile\Android\ph
 
 ## Server
 
-In the folder `BoltAction.Api` run `deploy.ps1` with the name of the server that is there. Do this together with a new version of the game when `Protocol.Version` changed. See [Host a server](Host-a-Server).
+In the folder `BoltAction.Api` run `deploy.ps1` with the name of the server that is there. Do this together with a new version of the game when `Protocol.Version` changed. See [Host a server](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Host-a-Server).
 
 ## iPhone
 
-Not possible yet. See [Make the iPhone app](Make-the-iPhone-App).
+Not possible yet. See [Make the iPhone app](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Make-the-iPhone-App).
 
 ## This wiki
 

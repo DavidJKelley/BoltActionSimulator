@@ -32,4 +32,4 @@ Type any points limit at the top. A new army starts at 1250, and an empty field 
 - Ctrl+S saves, Ctrl+Z takes back the last change.
 - An army that breaks the rules of its list can still be played, except where CHECKS says that the file cannot be used.
 
-See also [Import and export lists](Import-and-Export-Lists). To find out how good the army is, [simulate it](Simulate-Two-Armies).
+See also [Import and export lists](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Import-and-Export-Lists). To find out how good the army is, [simulate it](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulate-Two-Armies).

@@ -1,6 +1,6 @@
 # Your first game
 
-This takes about half an hour. If you have not installed the game yet, see [Install on Windows](Install-on-Windows) or [Install on Android](Install-on-Android).
+This takes about half an hour. If you have not installed the game yet, see [Install on Windows](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Install-on-Windows) or [Install on Android](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Install-on-Android).
 
 1. Press **NEW GAME**.
 2. Choose your army, the computer's army and a battlefield. The sample armies have 1250 points each. *Crossroads* is a good first table.
@@ -25,4 +25,4 @@ This takes about half an hour. If you have not installed the game yet, see [Inst
 - Rally at three pins or more.
 - On a table with objectives, take them late. A unit that sits on one from turn 1 draws all the fire.
 
-Next: [The main window](The-Main-Window) and [Turns and orders](Turns-and-Orders).
+Next: [The main window](https://github.com/DavidJKelley/BoltActionSimulator/wiki/The-Main-Window) and [Turns and orders](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Turns-and-Orders).

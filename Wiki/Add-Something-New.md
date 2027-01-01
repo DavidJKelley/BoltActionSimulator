@@ -2,7 +2,7 @@
 
 ## A unit or an option
 
-Add an `<Entry>` or `<Option>` to the nation's file in `Data/Books`. No program code is needed. See [Data files](Data-Files).
+Add an `<Entry>` or `<Option>` to the nation's file in `Data/Books`. No program code is needed. See [Data files](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Data-Files).
 
 ## A weapon
 

@@ -30,7 +30,7 @@ All numbers that shape its judgement are in the record `Judgement`.
 | Normal | 3 | 12 | |
 | Hard | 3 | 12 | Weighs everything in victory points, and waits with objectives that only count at the end |
 
-To try out other numbers, make a `Judgement` of your own and let it play against `Judgement.Best` many times. `OpponentTests` checks that Hard beats Easy. One game says nothing: use the test in [Simulation and statistics](Simulation-and-Statistics).
+To try out other numbers, make a `Judgement` of your own and let it play against `Judgement.Best` many times. `OpponentTests` checks that Hard beats Easy. One game says nothing: use the test in [Simulation and statistics](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulation-and-Statistics).
 
 ## Limits
 
