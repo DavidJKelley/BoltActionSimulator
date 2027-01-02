@@ -39,6 +39,13 @@ public sealed class RuleSettings
     /// <summary>Distance beyond which infiltrators may deploy from the enemy, in inches.</summary>
     public double InfiltratorDistance { get; set; } = 12;
 
+    /// <summary>Every value is the usual one: no house rules.</summary>
+    public bool AreUsual()
+    {
+        var usual = new RuleSettings();
+        return typeof(RuleSettings).GetProperties(BindingFlags.Public | BindingFlags.Instance).All(p => Equals(p.GetValue(this), p.GetValue(usual)));
+    }
+
     /// <summary>Reads settings; elements that are missing keep their default.</summary>
     public static RuleSettings Load(string path)
     {

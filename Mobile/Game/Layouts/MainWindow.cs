@@ -67,7 +67,7 @@ public partial class MainWindow
         var board = Ui.Box("board", Backdrop, Table, Ui.Box("over", unit, ask));
 
         var menu = Ui.Box("menu",
-            Ui.Header("GAME", "AmberBrush"), Ui.Box("tiles", Ui.Tile("play", "NEW GAME", "AmberBrush", New_Click), Ui.Tile("people", "PLAY A PERSON", "AmberBrush", Online_Click), AgainTile),
+            Ui.Header("GAME", "AmberBrush"), Ui.Box("tiles", Ui.Tile("play", "NEW GAME", "AmberBrush", New_Click), Ui.Tile("people", "PLAY A PERSON", "AmberBrush", Online_Click), AgainTile, Ui.Tile("film", "OPEN MATCH", "AmberBrush", Match_Click)),
             Ui.Header("DESIGN", "MintBrush"), Ui.Box("tiles", Ui.Tile("army", "ARMY BUILDER", "MintBrush", Armies_Click), Ui.Tile("map", "SCENARIOS", "MintBrush", Fields_Click)),
             Ui.Header("REFERENCE", "VioletBrush"), Ui.Box("tiles", Ui.Tile("help", "HELP", "VioletBrush", (_, _) => Help.HelpWindow.Open(this)), Ui.Tile("symbols", "SYMBOLS", "VioletBrush", Symbols_Click),
                 Ui.Tile("settings", "SETTINGS", "VioletBrush", Settings_Click), Ui.Tile("files", "FILES", "VioletBrush", Files_Click), Ui.Tile("about", "ABOUT", "VioletBrush", About_Click)),

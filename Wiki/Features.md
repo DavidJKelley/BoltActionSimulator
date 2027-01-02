@@ -10,6 +10,9 @@
 | Import a list printed as PDF | yes | yes, but not a PDF that holds only pictures |
 | Export a list as PDF or as an army file | yes | yes |
 | The battle as a 3D film | yes, and saved as a video | yes, to watch |
+| Save a whole match as a file, and open those of others | yes | yes |
+| Share results, if you agree | yes | yes |
+| Play without the internet | yes | yes |
 | Sounds | yes | yes |
 | Help for what you are doing | yes, with F1 | yes |
 | Simulate two armies up to 200 times | yes | no |
@@ -39,3 +42,4 @@
 ## Watching
 
 - [Watch and save a battle](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Watch-and-Save-a-Battle) in 3D, after each turn or at the end.
+- [Save and trade a match](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match): one file with the whole game, which others can watch and analyze.

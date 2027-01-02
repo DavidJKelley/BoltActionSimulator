@@ -79,7 +79,7 @@ internal static class Xml
 public static class ArmyFile
 {
     /// <summary>Rules that go by another name since the rulebook was put in.</summary>
-    private static string Current(string rule) => rule switch
+    internal static string Current(string rule) => rule switch
     {
         "Observer" => Rules.ArtilleryObserver, "AntiTankGrenades" => Rules.TankHunters, "ToughAsOldBoots" => Rules.FixBayonets, "RapidFire" => Rules.ArtillerySupport, _ => rule
     };

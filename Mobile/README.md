@@ -1,6 +1,7 @@
 # Bolt Action on a phone
 
-The same game as on Windows, for Android phones and iPhones: the rules, the computer opponent, the army books, the armies and the battlefields are the same files.
+The same game as on Windows, for Android phones and iPhones: the rules, the computer opponent, the army books, the armies, the battlefields and the match files are the same.
+It needs no server, except to play a person or to share results.
 Not in it: SIMULATE and TOURNAMENT, which play many games at once. One game that the computer plays alone can be watched with AUTO-PLAY.
 
 Also not in it:
@@ -59,7 +60,7 @@ These facts were looked up on 29 December 2026, and none of the steps has been t
 
 - In a browser on this PC, at the sizes of small and large phones, a phone on its side and a tablet: a whole game, the builders, the 3D film, settings and help, and a whole online game between two copies.
 - The Android file was built and its signature checked. It has not been installed on a phone yet.
-- Not tried: choosing a file from the phone (Upload and IMPORT), sending a file to another app, sound on a phone, a phone against a Windows computer, and everything on an iPhone.
+- Not tried: choosing a file from the phone (Upload, IMPORT and OPEN MATCH), sending a file to another app, sound on a phone, a phone against a Windows computer, and everything on an iPhone.
 
 ## App stores
 

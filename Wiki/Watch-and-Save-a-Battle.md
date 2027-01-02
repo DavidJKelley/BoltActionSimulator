@@ -23,3 +23,5 @@ The game waits after every turn, so that you can watch it in 3D. **3D REPLAY** o
 2. Press **Save as video**.
 
 It writes an MP4 file in full HD, with sound if sound is switched on. A turn of a minute and a half takes about 40 seconds to save, and about 100 MB. Editions of Windows without media features, such as N, cannot do it. The phone version only shows the film.
+
+A [match file](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match) is much smaller, and whoever has the game can watch it from every side.

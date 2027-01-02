@@ -94,6 +94,8 @@
                                     ToolTip="Let the computer play two armies against each other many times, and see which is stronger and why"/>
                             <Button Style="{StaticResource Tile}" Width="96" Background="{StaticResource RoseBrush}" Tag="&#xE80A;" Content="TOURNAMENT" Click="Tournament_Click"
                                     ToolTip="Let several armies all play each other, and rank them"/>
+                            <Button Style="{StaticResource Tile}" Width="96" Background="{StaticResource RoseBrush}" Tag="&#xE8E5;" Content="OPEN MATCH" Click="Match_Click"
+                                    ToolTip="Look at a match that somebody saved: the result, what every unit did, and the battle in 3D"/>
                         </StackPanel>
                     </StackPanel>
                     <Border Width="1" Background="{StaticResource LineBrush}" Margin="12,18,16,0"/>

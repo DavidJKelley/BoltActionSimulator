@@ -51,6 +51,20 @@ internal static class ListFile
         return $"Made {Path.GetFileName(path)}";
     }
 
+    /// <summary>Makes a match file and offers it to other apps. Says what was made, or null.</summary>
+    public static string? SaveMatch(Window owner, XDocument match, string name)
+    {
+        var path = Path.Combine(App.PassingFolder, name);
+        try { match.Save(path); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            HelmDialog.Show(owner, ex.Message, "The match could not be saved", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return null;
+        }
+        Bridge.Phone.Share(path);
+        return $"Made {name}";
+    }
+
     /// <summary>Tells the player how the import went and what to check.</summary>
     public static void Tell(Window owner, ImportedList list) => HelmDialog.Show(owner, list.Summary, $"{(string?)list.Army.Attribute("name")} imported",
         MessageBoxButton.OK, list.Exact == list.Units ? MessageBoxImage.Information : MessageBoxImage.Warning);

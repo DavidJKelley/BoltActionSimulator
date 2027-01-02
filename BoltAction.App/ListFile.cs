@@ -55,6 +55,20 @@ internal static class ListFile
         }
     }
 
+    /// <summary>Asks where, and writes a match file. Says what was written, or null.</summary>
+    public static string? SaveMatch(Window owner, XDocument match, string name)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog { Title = "Save the match", FileName = name, InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Filter = "Match file (*.xml)|*.xml" };
+        if (dialog.ShowDialog(owner) != true) return null;
+        try { match.Save(dialog.FileName); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            HelmDialog.Show(owner, ex.Message, "The match could not be saved", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return null;
+        }
+        return $"Saved {dialog.FileName}";
+    }
+
     /// <summary>Tells the player how the import went and what to check.</summary>
     public static void Tell(Window owner, ImportedList list) => HelmDialog.Show(owner, list.Summary, $"{(string?)list.Army.Attribute("name")} imported",
         MessageBoxButton.OK, list.Exact == list.Units ? MessageBoxImage.Information : MessageBoxImage.Warning);

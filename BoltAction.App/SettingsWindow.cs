@@ -2,11 +2,12 @@ using System.Windows;
 using System.Windows.Controls;
 using BoltAction.App.Sound;
 using BoltAction.Core;
+using MfflManager.Theming;
 using Noise = BoltAction.App.Sound.Effect;
 
 namespace BoltAction.App;
 
-/// <summary>What the player can switch: sound, the computer opponent and the stop after every turn. Every change counts at once and is kept.</summary>
+/// <summary>What the player can switch: sound, the computer opponent, the stop after every turn and sharing results. Every change counts at once and is kept.</summary>
 public sealed class SettingsWindow : Window
 {
     /// <summary>Builds the window.</summary>
@@ -53,6 +54,9 @@ public sealed class SettingsWindow : Window
         all.Children.Add(Form.Check("Stop after every turn", s.StopAfterTurns, on => s.StopAfterTurns = on));
         all.Children.Add(Hint("The game waits until you go on, so that you can watch the turn again in 3D."));
 
+        Header("SHARED RESULTS", 20);
+        AddSharing(all, Hint);
+
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new(0, 18, 0, 0) };
         var help = new Button { Content = "Help", ToolTip = "F1" };
         help.Click += (_, _) => Help.HelpWindow.Open(this);
@@ -63,6 +67,65 @@ public sealed class SettingsWindow : Window
         all.Children.Add(buttons);
         Content = all;
         Closed += (_, _) => s.Save();
+    }
+
+    private readonly TextBox _server = new() { Text = AppSettings.Current.SharingServer is { Length: > 0 } s ? s : ResultSharing.UsualServer, Tag = "https://…", MinHeight = 30 };
+    private CheckBox _sharing = null!;
+
+    /// <summary>The part about sharing results: the server, the box that switches it on, and what it means.</summary>
+    private void AddSharing(StackPanel all, Func<string, TextBlock> hint)
+    {
+        System.Windows.Automation.AutomationProperties.SetName(_server, "Server for shared results");
+        var row = new DockPanel { Margin = new(0, 2, 0, 4) };
+        var word = new TextBlock { Text = "Server", Width = 70, VerticalAlignment = VerticalAlignment.Center };
+        DockPanel.SetDock(word, Dock.Left);
+        row.Children.Add(word);
+        row.Children.Add(_server);
+        _sharing = Form.Check("Share the results of my games", ResultSharing.On, on =>
+        {
+            if (!on) ResultSharing.Stop();
+            else if (Server() is { } server && HelmDialog.Show(this, $"Your results go to {server.Host}.\n\n{ResultSharing.Explanation}", "Share your results?", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes) ResultSharing.Agree(server);
+            _sharing.IsChecked = ResultSharing.On;
+        });
+        // The player agreed to one server, not to any other
+        _server.TextChanged += (_, _) => { if (ResultSharing.On) { ResultSharing.Stop(); _sharing.IsChecked = false; } };
+        all.Children.Add(row);
+        all.Children.Add(_sharing);
+        all.Children.Add(hint("Off unless you switch it on. Pools your results with those of other players, to see which armies do well. The game needs no server for anything but this and PLAY A PERSON."));
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new(0, 8, 0, 0) };
+        var what = new Button { Content = "What is shared?" };
+        what.Click += (_, _) => ShowShared();
+        var totals = new Button { Content = "See the totals", Margin = new(8, 0, 0, 0) };
+        totals.Click += (_, _) => { if (Server() is { } server) new TotalsWindow(server) { Owner = this }.ShowDialog(); };
+        buttons.Children.Add(what);
+        buttons.Children.Add(totals);
+        all.Children.Add(buttons);
+    }
+
+    /// <summary>The server in the field, or null after telling the player what is wrong with it.</summary>
+    private Uri? Server()
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(_server.Text)) return Core.Online.OnlineClient.Address(_server.Text);
+            HelmDialog.Show(this, "Type the address of the server that collects the results first. Ask the person who runs it.", "No server", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (FormatException ex) { HelmDialog.Show(this, ex.Message, "The server", MessageBoxButton.OK, MessageBoxImage.Warning); }
+        return null;
+    }
+
+    /// <summary>Explains what is shared, and shows the newest result that waits, word for word.</summary>
+    private void ShowShared()
+    {
+        var text = ResultSharing.Explanation;
+        var waiting = ResultSharing.Waiting();
+        try { text += waiting.Count == 0 ? "\n\nNo result waits to be sent." : $"\n\nResults that wait to be sent: {waiting.Count}. The newest one, word for word:\n\n{System.IO.File.ReadAllText(waiting[0])}"; }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { }
+        new Window
+        {
+            Title = "What is shared", Width = 560, Height = 620, ShowInTaskbar = false, WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this, Style = (Style)FindResource("HelmWindow"),
+            Content = new ScrollViewer { Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new(24, 18, 24, 18) } }
+        }.ShowDialog();
     }
 
     /// <summary>A list to choose how well the computer plays, with a line that explains the choice. It keeps what is chosen.</summary>

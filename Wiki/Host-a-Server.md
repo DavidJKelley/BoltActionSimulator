@@ -1,6 +1,6 @@
 # Host a server
 
-The server is the small web API in `BoltAction.Api`. It connects two players, keeps their decisions and makes the dice. It does not know the rules.
+The server is the small web API in `BoltAction.Api`. It connects two players, keeps their decisions and makes the dice. It also collects shared results from players who agreed. The game works without it. It does not know the rules.
 
 ## On your own computer
 
@@ -43,8 +43,11 @@ It is made for Azure App Service: one small web app, without a database. You nee
 |---|---|---|
 | `StoreFolder` | Where players and matches are kept | beside the program, or the app's own storage on Azure |
 | `HoldSeconds` | How long a call may wait for news | 20 |
+| `ResultsKey` | Opens the single shared results. Choose a long one and keep it to yourself | none: nobody can read them |
 | `RequestsPerMinute` | The most calls from one address | 1200 |
 
-Finished matches are deleted after an hour, offers after a day, and games that nobody plays after 14 days.
+Finished matches are deleted after an hour, offers after a day, and games that nobody plays after 14 days. Shared results are kept until you delete them, 50,000 at most.
+
+On Azure, set the key with `.\deploy.ps1 -Name a-name-of-your-own -ResultsKey a-long-secret`. Later calls without it keep the key. See [Share results](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Share-Results) for reading them.
 
 After a change to the rules engine, deploy the server again. See [Release](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Release).

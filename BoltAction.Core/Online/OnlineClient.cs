@@ -88,6 +88,15 @@ public sealed class OnlineClient : IDisposable
     /// <summary>Reports how the game ended.</summary>
     public Task Finish(string match, int? winner, CancellationToken cancel = default) => Post<JsonElement>($"api/matches/{match}/finish", new FinishPost(winner), cancel);
 
+    /// <summary>Sends a result that the player agreed to share, just as it is kept. Use a client without a player, so that no id goes with it.</summary>
+    public async Task Share(string result, CancellationToken cancel = default)
+    {
+        using var r = await _http.PostAsync("api/results", new StringContent(result, System.Text.Encoding.UTF8, "application/json"), cancel).ConfigureAwait(false);
+        await Read<JsonElement>(r, cancel).ConfigureAwait(false);
+    }
+    /// <summary>What everybody can see of the shared results.</summary>
+    public Task<ResultTotals> Totals(CancellationToken cancel = default) => Get<ResultTotals>("api/results/totals", cancel);
+
     /// <summary>Asks the API for something.</summary>
     private async Task<T> Get<T>(string path, CancellationToken cancel)
     {

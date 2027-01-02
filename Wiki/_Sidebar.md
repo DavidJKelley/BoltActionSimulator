@@ -25,6 +25,8 @@
 - [Import and export lists](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Import-and-Export-Lists)
 - [Design a scenario](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Design-a-Scenario)
 - [Watch and save a battle](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Watch-and-Save-a-Battle)
+- [Save and trade a match](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match)
+- [Share results](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Share-Results)
 - [Simulate two armies](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulate-Two-Armies)
 - [Run a tournament](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Run-a-Tournament)
 - [Play another person](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Play-Another-Person)

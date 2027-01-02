@@ -82,7 +82,7 @@ namespace BoltAction.App.Help
         public static string TopicOf(Window? w) => w switch
         {
             MainWindow m => m.HelpTopic,
-            NewGameWindow => "setup", OnlineWindow => "online", ArmyWindow => "army", FieldWindow => "scenario", Film.FilmWindow => "film", SymbolsWindow => "symbols", SettingsWindow => "settings", FilesWindow => "files",
+            NewGameWindow => "setup", OnlineWindow => "online", ArmyWindow => "army", FieldWindow => "scenario", Film.FilmWindow => "film", SymbolsWindow => "symbols", SettingsWindow => "settings", FilesWindow => "files", MatchWindow => "match", TotalsWindow => "sharing",
             { Owner: { } o } => TopicOf(o),
             _ => "start"
         };

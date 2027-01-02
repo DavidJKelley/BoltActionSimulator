@@ -21,6 +21,10 @@ public sealed class AppSettings
     public bool StopAfterTurns { get; set; } = true;
     /// <summary>How well the computer opponent plays.</summary>
     public Skill Skill { get; set; } = Skill.Hard;
+    /// <summary>The version of the text about sharing results that the player agreed to; 0 for none. See ResultSharing.</summary>
+    public int SharingTerms { get; set; }
+    /// <summary>The server for shared results, as the player agreed to it; empty for none.</summary>
+    public string SharingServer { get; set; } = "";
 
     /// <summary>Reads the settings; a missing or damaged file gives the usual ones.</summary>
     public static AppSettings Load()
@@ -29,6 +33,7 @@ public sealed class AppSettings
         {
             var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new();
             s.Volume = double.IsFinite(s.Volume) ? Math.Clamp(s.Volume, 0, 100) : 60;
+            s.SharingServer ??= "";
             if (!Enum.IsDefined(s.Skill)) s.Skill = Skill.Hard;
             return s;
         }

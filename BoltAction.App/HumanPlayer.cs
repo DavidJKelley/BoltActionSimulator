@@ -58,11 +58,14 @@ public sealed class HumanPlayer(int seed, Action<Prompt?> show) : IPlayer
 
     /// <summary>The computer plays this side too.</summary>
     public bool Auto { get; private set; }
+    /// <summary>The computer played this side in at least a part of the game.</summary>
+    public bool WasAuto { get; private set; }
 
     /// <summary>Lets the computer take over, with the question that is open, or gives the side back.</summary>
     public async Task SetAuto(bool on)
     {
         Auto = on;
+        WasAuto |= on;
         if (on && _open is { } p) await p.LetComputerAnswer();
     }
 

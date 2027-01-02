@@ -13,6 +13,7 @@ Bolt Action is a game of two small Second World War forces on a table. You comma
 - [[army|Army builder]] and [[scenario|Scenario builder]]: make your own lists, tables and game types
 - [[online|Play a person]]: a game against somebody on another phone or computer
 - [[film|3D replay]]: watch the battle as a film
+- [[match|Match files]]: save a whole game for others, and open theirs
 - [[settings|Settings]]: sound, and how well the computer plays
 
 === screen | The battle screen | FIRST STEPS
@@ -28,6 +29,8 @@ Hold a button for a moment to see what it does.
 # The tiles over the table
 - AUTO-PLAY lets the computer play your side. NORMAL, FAST and SLOW set the pace.
 - 3D REPLAY shows the battle so far as a [[film|film]].
+# In the Menu
+OPEN MATCH opens a game that was saved as a [[match|match file]].
 # Going away
 A game lives as long as the app is open. The phone may close an app that was left for a long time, and then the game is gone. A game against a person can be continued under YOUR OPEN GAMES.
 
@@ -184,6 +187,24 @@ Your battle as a film. It can be opened between two turns, at the end of a game,
 Drag to look around, drag with two fingers to move, and pinch to come nearer. *Camera back* undoes it.
 Turn the phone on its side for a larger picture. Films can be saved as a video in the Windows game only.
 
+=== match | Match files | MORE
+A match file holds one whole game, so that others can watch it and work out why it ended as it did. It needs no server.
+# Saving one
+When a game is over, tap *Save the match*.
+Choose what to do with the file, for example mail it.
+# Opening one
+OPEN MATCH shows the result, what every unit did, and the log.
+- *Watch in 3D* shows the whole match as a [[film|film]].
+- *Export* saves either army, to play it yourself.
+# What is in it
+- Both armies with all their units, the table, the rule values and the scores.
+- Everything that happened, and where every unit stood after it.
+- The day, and whether a person or the computer played each side.
+# What is left out
+Your name and player id, and the names you typed for armies, platoons, units, weapons and the battlefield. Units have their names from the army book instead.
+The names of places on the table stay, because the log speaks of them. Do not name a house in your own scenario after somebody if you want to pass the match on.
+After a game against a person, the file shows that person's whole army too.
+
 === army | Army builder | MORE
 Make an army list, or change one.
 1. Tap NEW and choose an army book, or OPEN a list you have.
@@ -237,8 +258,29 @@ The server makes new dice after every decision, so nobody can know them beforeha
 - **Sound effects**: on or off, and how loud. They play in the game and in the 3D film. *Try it* plays a few. The volume of the phone counts as well.
 - **The computer opponent**: easy, normal or hard. See [[computer|The computer opponent]].
 - **Stop after every turn**: the game waits, so that you can watch the turn in 3D.
+- **Share the results of my games**: off unless you switch it on. See [[sharing|Sharing results]].
 # Movement on the screen
 The movement on the table stops when you ask the phone for less movement: under Accessibility, Motion on an iPhone, or Remove animations on Android.
+
+=== sharing | Sharing results | MORE
+You can agree to share the results of your games, so that they are pooled with those of other players to see which armies do well. It is off until you switch it on in [[settings|Settings]].
+1. Type the address of the server that collects the results. Somebody has to have set one up; README.md in the folder of the Windows game says how.
+2. Tick *Share the results of my games*, read what is shared, and answer Yes.
+The game never needs this. Without a server everything else works, apart from [[online|Play a person]].
+# What is shared
+- The day, the game type, the number of turns, your side of the table, which side attacked, who won and the scores.
+- Whether you played a person or the computer and on which level, whether the computer played for you, the version of the game, and whether the rule values were changed.
+- For each army: its nation, points and order dice. For each unit: its entry in the army book, its kind, quality and points, what it lost and what it destroyed.
+- A code that stands for the game.
+# What is not shared
+- Your name, your player id, and every name you typed for an army, a unit or a battlefield.
+- The units of another person's army.
+- Games you break off.
+# Who sees it
+Everybody can see the totals: *See the totals* shows them. Single results can only be read by whoever runs the server.
+Results are sent after a game. When the server cannot be reached they wait on this device for the next game. *What is shared?* shows the newest one that waits, word for word.
+# Stopping
+Switch it off at any time. Results that wait are deleted. Those that were sent cannot be taken back, because nothing in them says that they are yours. Another server needs a new yes.
 
 === files | Files | MORE
 Your armies and battlefields are kept in the app, and go with it when you remove the app from the phone.

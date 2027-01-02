@@ -34,7 +34,7 @@ sequenceDiagram
 
 ## The API
 
-Every call except registration carries the player's id and key in the `Authorization` header. Messages are JSON; the records are in `BoltAction.Core/Online/Contracts.cs`.
+Every call except registration and those for shared results carries the player's id and key in the `Authorization` header. Messages are JSON; the records are in `BoltAction.Core/Online/Contracts.cs`.
 
 | Call | What it does |
 |---|---|
@@ -51,6 +51,11 @@ Every call except registration carries the player's id and key in the `Authoriza
 | `POST /api/matches/{id}/leave` | Withdraws an offer, or resigns |
 | `POST /api/matches/{id}/claim` | Claims the win when the other player's time is up |
 | `POST /api/matches/{id}/finish` | Reports the result |
+| `POST /api/results` | Takes the result of a game. No id and no key: it is not linked to a player |
+| `GET /api/results/totals` | The totals of all shared results, for everybody |
+| `GET /api/results` | Every single result, with the server's `ResultsKey` in place of a player's key |
+
+[Share results](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Share-Results) explains the last three.
 
 When the API refuses something, the answer has a fitting status code and a sentence for the player.
 
@@ -58,6 +63,7 @@ When the API refuses something, the answer has a fitting status code and a sente
 
 - `Program.cs` maps the addresses and limits how many calls one address can make.
 - `Lobby.cs` has all the logic, behind one lock. It limits the number of players, matches and decisions.
+- `ResultPool.cs` keeps shared results, and adds them up. It only takes values that the game can make, so no free text gets in.
 - `Store.cs` keeps each player and match as a JSON file, written to a new file first and then renamed, so that a crash leaves no half file.
 
 Because everything is in the memory of one process, the API must run as **one** instance.

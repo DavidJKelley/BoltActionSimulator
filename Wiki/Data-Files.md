@@ -11,6 +11,8 @@ The game reads everything it needs from `Data`. `Data/README.md` has the complet
 | `RuleSettings.xml` | Rule values | `RuleSettings` |
 | `Shop.xml`, `Wiki.xml` | Links for units | `Shop`, `Wiki` |
 
+The game also writes and reads [match files](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match): a whole game in one XML file. `MatchFile` does both, and the parts are described in `Data/README.md`.
+
 A mistake is reported as an `XmlMistakeException` with the element, and shown with the file's name and line.
 
 ## An army

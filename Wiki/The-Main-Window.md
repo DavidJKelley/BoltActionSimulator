@@ -19,7 +19,8 @@
 | ARMY BUILDER, SCENARIOS | [Army builder](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Build-an-Army) and [scenario builder](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Design-a-Scenario) |
 | SIMULATE, TOURNAMENT | [Many games](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Simulate-Two-Armies) played by the computer |
 | SYMBOLS | What the unit symbols mean |
-| SETTINGS | Sound, the computer's skill, and whether the game stops after every turn |
+| SETTINGS | Sound, the computer's skill, whether the game stops after every turn, and whether your results are shared |
+| OPEN MATCH | Opens a [match file](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match) |
 | XML FILES | The folder with armies, battlefields and rule values |
 | HELP, ABOUT | The help, and the opening picture |
 
@@ -34,6 +35,6 @@
 
 ## Settings
 
-Sound effects can be switched off or made quieter. *The computer opponent* sets its skill, which New game can also change. *Stop after every turn* gives you time to watch the turn in 3D. Movement on the table stops when animation effects are switched off in Windows, under Accessibility, Visual effects.
+Sound effects can be switched off or made quieter. *The computer opponent* sets its skill, which New game can also change. *Stop after every turn* gives you time to watch the turn in 3D. *Share the results of my games* is off until you switch it on; see [Share results](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Share-Results). Movement on the table stops when animation effects are switched off in Windows, under Accessibility, Visual effects.
 
 The phone arranges the same things for a small screen. See [Play on a phone](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Play-on-a-Phone).

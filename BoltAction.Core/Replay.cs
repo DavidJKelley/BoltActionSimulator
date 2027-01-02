@@ -27,6 +27,13 @@ public sealed class Replay(Game game)
     public Game Game { get; } = game;
     /// <summary>Every moment so far, one for each event.</summary>
     public IReadOnlyList<Moment> Moments => _moments;
+    /// <summary>The men every unit had at the start, in the order of Game.Units. A match file names them by their place here.</summary>
+    public Figure[][] Men { get; } = [.. game.Units.Select(u => u.Figures.ToArray())];
+    /// <summary>The terrain at the start.</summary>
+    public Terrain[] Terrain { get; } = [.. game.Field.Terrain];
+
+    /// <summary>Adds a moment that was read from a file.</summary>
+    internal void Add(Moment m) => _moments.Add(m);
 
     /// <summary>The turns that were played to their end.</summary>
     public int TurnsDone => Game.Over ? Game.Turn : Math.Max(0, Game.Turn - 1);

@@ -30,6 +30,10 @@ public partial class MainWindow : Window
     /// <summary>The unit in the unit box: it stays there on the way to its link.</summary>
     private Unit? _shown;
     private bool _placeAll, _syncing;
+    /// <summary>The code that stands for the game in a shared result and a match file, the day it began, and who plays each side.</summary>
+    private string _code = "";
+    private DateOnly _day;
+    private Skill? _computer;
     private OnlineSession? _online;
     /// <summary>Why an online game ended before its last turn.</summary>
     private string? _onlineEnd;
@@ -90,6 +94,22 @@ public partial class MainWindow : Window
         if (_replay is { Moments.Count: > 0 } r) Film.FilmWindow.Open(this, r, _side, lastTurn);
     }
 
+    /// <summary>Saves the game that ended as a match file.</summary>
+    private void SaveMatch()
+    {
+        if (_replay is not { Moments.Count: > 0 } r) return;
+        var played = new string[2];
+        played[_side] = _me?.WasAuto == true ? "person with AUTO-PLAY" : "person";
+        played[1 - _side] = _computer is { } skill ? $"computer ({skill})" : "person";
+        try
+        {
+            var file = MatchFile.Write(r, _side, played, _code, _day, ArmyWindow.Books);
+            if (ListFile.SaveMatch(this, file, $"Match {_day:yyyy-MM-dd} {GameTypes.Name(r.Game.Field.Scenario.Victory)}.xml") is { } done) StatusText.Text = done;
+        }
+        catch (InvalidDataException ex) { HelmDialog.Show(this, ex.Message, "The match could not be saved", MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private void Match_Click(object sender, RoutedEventArgs e) => MatchWindow.Choose(this);
     private void Simulate_Click(object sender, RoutedEventArgs e) => new SimulationWindow(_setup) { Owner = this }.ShowDialog();
     private void Tournament_Click(object sender, RoutedEventArgs e) => new TournamentWindow(_setup) { Owner = this }.ShowDialog();
     private void Armies_Click(object sender, RoutedEventArgs e) => new ArmyWindow(_setup?.Mine) { Owner = this }.ShowDialog();
@@ -128,15 +148,16 @@ public partial class MainWindow : Window
     {
         _setup = setup;
         var seed = setup.Seed ?? Random.Shared.Next();
+        var skill = AppSettings.Current.Skill;
         await Run(new HumanPlayer(seed, ShowPrompt), 0, null, (me, onEvent) => new Game(setup.LoadField(), ArmyFile.Load(setup.Mine), ArmyFile.Load(setup.Enemy),
-            me, new ComputerPlayer(seed + 1, AppSettings.Current.Skill), RuleSettings.Load(Path.Combine(App.DataFolder, "RuleSettings.xml")), new Dice(seed), onEvent));
+            me, new ComputerPlayer(seed + 1, skill), RuleSettings.Load(Path.Combine(App.DataFolder, "RuleSettings.xml")), new Dice(seed), onEvent), skill);
     }
 
     /// <summary>Plays an online match that has started.</summary>
     public Task Start(OnlineSession session) =>
         Run(new HumanPlayer(Random.Shared.Next(), ShowPrompt), session.Side, session, (me, onEvent) => session.NewGame(me, onEvent));
 
-    private async Task Run(HumanPlayer me, int side, OnlineSession? online, Func<IPlayer, Func<GameEvent, Task>, Game> create)
+    private async Task Run(HumanPlayer me, int side, OnlineSession? online, Func<IPlayer, Func<GameEvent, Task>, Game> create, Skill? computer = null)
     {
         Game game = null!;
         try { game = create(me, e => OnEvent(game, e)); }
@@ -151,6 +172,7 @@ public partial class MainWindow : Window
         _online?.Dispose();
         (_game, _me, _selected, _shown, _placeAll) = (game, me, null, null, false);
         (_side, _online, _onlineEnd, Table.Viewpoint) = (side, online, null, side);
+        (_code, _day, _computer) = (SharedResult.NewCode(online?.Ticket.MatchId), DateOnly.FromDateTime(DateTime.Now), computer);
         old?.Cancel();
         _pause?.TrySetCanceled();
         _replay = new Replay(game);
@@ -174,6 +196,8 @@ public partial class MainWindow : Window
         try
         {
             await game.PlayAsync();
+            ResultSharing.Keep(() => SharedResult.Of(game, side, ArmyWindow.Books, computer, me.WasAuto, _code, _day));
+            _ = ResultSharing.Send();
             AutoTile.IsEnabled = false;
             ShowPrompt(null);
             if (online is not null) await online.Finish(game.Winner);
@@ -371,6 +395,7 @@ public partial class MainWindow : Window
             {
                 Choice("Watch the battle in 3D", "AmberBrush", "The whole game as a film, which you can save as a video", () => ShowFilm(false));
                 Choice("Only the last turn", null, null, () => ShowFilm(true));
+                Choice("Save the match…", null, "A file with the whole game, for others to watch and analyze", SaveMatch);
             }
             RefreshAll();
             return;

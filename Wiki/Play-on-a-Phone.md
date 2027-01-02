@@ -22,6 +22,8 @@ Drag from a spot to choose which way a unit faces. Hold a button for a moment to
 1. On Windows, XML FILES opens the folder with your files. Send the army or battlefield file to the phone, for example by mail.
 2. On the phone, tap NEW GAME and *Upload*.
 
+[Match files](https://github.com/DavidJKelley/BoltActionSimulator/wiki/Save-and-Trade-a-Match) go both ways too: OPEN MATCH in the Menu takes one in, and *Save the match* at the end of a game hands one out.
+
 The other way round, *Send* under FILES hands a file to another app.
 
 ## Good to know

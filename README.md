@@ -68,8 +68,37 @@ A second link opens the Wikipedia article on the real vehicle, weapon or kind of
 
 **HELP**, or F1 in any window, opens the help at the page for what you are doing there. During a game it is the page for the question on the screen.
 
-**SETTINGS** has the sound effects (on or off, and how loud), how well the computer plays, and whether the game stops after every turn. The sounds are made by the
+**SETTINGS** has the sound effects (on or off, and how loud), how well the computer plays, whether the game stops after every turn, and whether the results of your games are shared (off unless you agree). The sounds are made by the
 program itself, play in the 3D film too, and go into the videos you save. The choices are kept in `%APPDATA%\BoltActionGame\settings.json`.
+
+## Trade a match
+
+When a game is over, **Save the match…** writes the whole game to one XML file: both armies, the table, the rule values, the scores, everything that happened and where
+every unit stood after it. **OPEN MATCH** opens such a file, on Windows and on a phone. It shows the result, what every unit did and the log, plays the match as a 3D film, and takes either army out as an army file.
+The format is in `Data\README.md`, for programs that analyze matches.
+
+Players' names and ids, and the names typed for armies, platoons, units, weapons and the battlefield, are left out. Names of places on the table stay, because the log speaks of them.
+
+## With and without a server
+
+Both versions work by themselves, without an account and without the internet. Only two things use a server, and only when you enter one: **PLAY A PERSON**, and sharing results.
+The links to Warlord's store and Wikipedia open your browser.
+
+## Share results
+
+A player can agree in SETTINGS to have the results of finished games pooled with those of others. It is off until the player types a server's address, reads what is shared and says yes.
+
+- **Shared**: the day, the game type, the turns, the scores, the level of the computer, and for each unit its entry in the army book, quality, points, losses and what it destroyed.
+- **Never shared**: names, player ids, anything a player typed, and the units of another person's army.
+- **Everybody** can see the totals, with *See the totals* or at `/api/results/totals`. **Single results** only go to whoever has the key that the server was set up with, as a file that other programs can read.
+
+The server is the same `BoltAction.Api` that connects players; see below. Set it up with `.\deploy.ps1 -Name a-name-of-your-own -ResultsKey a-long-secret`, and read the single results with
+
+```powershell
+Invoke-WebRequest https://a-name-of-your-own.azurewebsites.net/api/results -Headers @{ Authorization = 'Bearer a-long-secret' } -OutFile results.json
+```
+
+Put its address into `ResultSharing.UsualServer` to offer it to everybody in the next version. Players still have to agree.
 
 ## Design armies and scenarios
 
@@ -146,13 +175,13 @@ matches are kept in memory and in files. `az group delete --name bolt-action` re
 
 | Where | What |
 |---|---|
-| `Data\Armies`, `Data\Battlefields` | Your XML files; the format is in `Data\README.md` |
+| `Data\Armies`, `Data\Battlefields` | Your XML files; the format is in `Data\README.md`, with that of match files |
 | `Data\Books` | The army books: 18 lists with units, options and points |
 | `Data\Maps` | The ground pictures |
 | `Data\Shop.xml`, `Data\Wiki.xml` | Which page of Warlord's store sells which unit, and which Wikipedia article is about it |
 | `Data\RuleSettings.xml`, `RULES.md` | Rule values you can change, and what is simplified or left out |
 | `BoltAction.Core` | Rules engine, XML loading and the computer opponent, without any user interface |
-| `BoltAction.Api` | The web API that connects two players, and `deploy.ps1` to put it on Azure |
+| `BoltAction.Api` | The web API that connects two players and adds up shared results, and `deploy.ps1` to put it on Azure |
 | `BoltAction.App` | The WPF window. `Theming` holds ICOM's Helm theme, copied unchanged; `Film` makes the 3D film with Direct3D and Windows' own video encoder |
 | `Installer` | The installer and uninstaller, and the script that builds them |
 | `Mobile` | The game for Android phones and iPhones. It is not in the solution and is built by itself; see `Mobile\README.md` |

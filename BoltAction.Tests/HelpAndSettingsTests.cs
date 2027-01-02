@@ -6,6 +6,7 @@ using BoltAction.Core;
 namespace BoltAction.Tests;
 
 /// <summary>The help pages, the settings and where they are kept.</summary>
+[Collection("Settings file")]
 public class HelpAndSettingsTests
 {
     [Fact]
@@ -24,7 +25,7 @@ public class HelpAndSettingsTests
 
     /// <summary>The pages that the windows open at, see HelpWindow.TopicOf and MainWindow.HelpTopic.</summary>
     [Theory, InlineData("start"), InlineData("setup"), InlineData("online"), InlineData("army"), InlineData("scenario"), InlineData("simulation"), InlineData("tournament"), InlineData("film"), InlineData("symbols"),
-     InlineData("settings"), InlineData("orders"), InlineData("moving"), InlineData("firing"), InlineData("computer")]
+     InlineData("settings"), InlineData("sharing"), InlineData("match"), InlineData("orders"), InlineData("moving"), InlineData("firing"), InlineData("computer")]
     public void EveryWindowHasItsHelpPage(string id) => Assert.Contains(HelpBook.Pages, p => p.Id == id);
 
     [Fact]

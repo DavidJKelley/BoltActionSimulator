@@ -21,6 +21,7 @@ public static class App
         DataFolder = Path.Combine(folder, "Data");
         PassingFolder = Path.Combine(folder, "Passing");
         AppSettings.FilePath = Path.Combine(folder, "settings.json");
+        AppSettings.Current = AppSettings.Load(); // the first time was before the folder was known
         OnlineSettings.FilePath = Path.Combine(folder, "online.json");
         Directory.CreateDirectory(DataFolder);
         if (Directory.Exists(PassingFolder)) Directory.Delete(PassingFolder, true);

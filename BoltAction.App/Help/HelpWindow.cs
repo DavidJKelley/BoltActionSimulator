@@ -33,7 +33,7 @@ public sealed class HelpWindow : Window
     {
         MainWindow m => m.HelpTopic,
         NewGameWindow => "setup", OnlineWindow => "online", ArmyWindow => "army", FieldWindow => "scenario", SimulationWindow => "simulation", TournamentWindow => "tournament",
-        FilmWindow => "film", SymbolsWindow => "symbols", SettingsWindow => "settings", AboutWindow => "start",
+        FilmWindow => "film", SymbolsWindow => "symbols", SettingsWindow => "settings", MatchWindow => "match", TotalsWindow => "sharing", AboutWindow => "start",
         { Owner: { } o } => TopicOf(o),
         _ => "start"
     };

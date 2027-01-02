@@ -35,3 +35,15 @@ The game runs on the window's own thread. This works because it waits at every q
 ## Settings
 
 `AppSettings` is kept in `%APPDATA%\BoltActionGame\settings.json`, and the player's keys for servers in `online.json` beside it.
+
+## Match files
+
+`Replay` records every event with a snapshot of the units. `MatchFile` in `BoltAction.Core` writes it as XML and reads it back, and `MatchWindow` shows it. A file holds what happened, not the dice, so it can still be watched after the rules engine has changed. Raise `MatchFile.Format` when older versions could no longer read a file.
+
+## Shared results
+
+A player can agree to share results. `SharedResult` in `BoltAction.Core` is the record of one finished game, without any text that a player typed. `ResultSharing` keeps records in the folder `SharedResults` beside the settings, and only after the player agreed. It sends them in the background after a game, and deletes what was sent. What cannot be sent waits.
+
+- `UsualServer` is empty. Put the address of your server there to offer it to everybody.
+- Raise `ResultSharing.Terms` when more is shared, or when the people who can see the results change. Everyone is then asked again. Another server needs a new yes as well.
+- Both players of an online game send a record with the same `Game`, each with the units of their own army only. The server counts such a pair once.

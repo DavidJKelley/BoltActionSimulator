@@ -48,6 +48,9 @@ public sealed partial class Game
             }
     }
 
+    /// <summary>Puts a game that was read from a file where it ended. It can be looked at, but not played on.</summary>
+    internal void Restore(int turn, int lastTurn, bool over, int? winner) => (Turn, LastTurn, Over, Winner) = (turn, lastTurn, over, winner);
+
     /// <summary>A side's units; without those that are destroyed unless all are asked for.</summary>
     public IEnumerable<Unit> UnitsOf(int side, bool all = false) => Units.Where(u => u.Side == side && (all || !u.Destroyed));
     /// <summary>The name of a side's army.</summary>

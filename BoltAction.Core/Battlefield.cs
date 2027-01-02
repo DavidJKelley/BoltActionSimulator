@@ -164,6 +164,9 @@ public sealed class Battlefield
     /// <summary>The game type and its numbers.</summary>
     public required Scenario Scenario { get; init; }
 
+    /// <summary>The battlefield file it was made from.</summary>
+    public XElement? Source { get; init; }
+
     /// <summary>The middle of the table.</summary>
     public Vec2 Centre => new(Width / 2, Height / 2);
 
@@ -216,7 +219,7 @@ public sealed class Battlefield
         var field = new Battlefield
         {
             Name = root.Required("name"), Description = root.Element("Description")?.Value.Trim() ?? "", Map = root.Text("map") ?? "Grassland",
-            Width = w, Height = h, Zones = zones, NeutralCentre = centre, Scenario = ReadScenario(root),
+            Width = w, Height = h, Zones = zones, NeutralCentre = centre, Scenario = ReadScenario(root), Source = root,
             Terrain = root.Element("Terrain")?.Elements().Select(ReadTerrain).ToList() ?? []
         };
         foreach (var o in root.Element("Objectives")?.Elements("Objective") ?? [])

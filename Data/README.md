@@ -151,6 +151,47 @@ shapes that touch a table edge.
 `Books` holds one file per army list, with every unit, its price by quality, its men and weapons, and its options. The army builder reads
 them at every start. Correct a price or add a unit there; the existing entries show how.
 
+## Match
+
+The game writes a match file with *Save the match…* at the end of a game, and OPEN MATCH reads it. It is complete in itself: no other file is needed to show it or to count with it.
+
+```xml
+<Match format="1" engine="4" game="131f8c9696f583d0f083fc3860100967" day="2027-01-02" savedBy="1">
+  <Result finished="true" winner="1" turns="6" lastTurn="6">
+    <Side n="1" army="United States" played="person" victoryPoints="3" killPoints="8" pointsDestroyed="810"/>
+    <Side n="2" army="Germany" played="computer (Normal)" victoryPoints="2" killPoints="4" pointsDestroyed="264"/>
+    <Unit n="0" side="1" name="Platoon Commander 1" points="52" orders="5" shots="0" hits="0" lost="0" destroyed="0" .../>
+  </Result>
+  <Army .../>
+  <Army .../>
+  <Battlefield .../>
+  <RuleSettings .../>
+  <Objectives>
+    <Objective name="Crossroads" kind="Position" x="36" y="24" heldBy="1"/>
+  </Objectives>
+  <Turn n="1">
+    <Event kind="Move" unit="7" text="Platoon Commander 2 moves 2.2&quot;.">
+      <Unit n="7" place="OnTable" x="25" y="35" facing="-1.71" order="Run" men="0:25,35 1:24,33.27"/>
+    </Event>
+  </Turn>
+</Match>
+```
+
+| Part | Meaning |
+|---|---|
+| `Match` | `format` of the file, `engine`: the version of the rules, `game`: a code that stands for the game, `day`, and `savedBy`: the side whose player saved it. Side 1 is at the bottom of the table |
+| `Result` | `winner` is `1`, `2`, `draw` or `none` (broken off). `Side` has the scores and who made the decisions: a person, a person with AUTO-PLAY, or the computer with its level |
+| `Result/Unit` | What a unit did: orders, shots, hits, pins dealt, assaults, men killed, units destroyed, the points it `lost` and `destroyed`, and when and how it ended. `n` is its number in the whole file, from 0: first all units of side 1, then those of side 2, spotters included |
+| `Army`, `Battlefield`, `RuleSettings` | As in their own files |
+| `Objectives` | The objectives at the end, and the side that holds each one |
+| `Turn`, `Event` | What happened, in order. `kind` is `Info`, `Turn`, `Order`, `Move`, `Fire`, `Damage`, `Morale`, `Assault` or `Score`. `unit` acts and `target` suffers; `text` is the line in the log. Turn 0 is the set-up |
+| `scores` | For each side victory points, kill points and points destroyed: six numbers, written when one changes |
+| `Event/Unit` | A unit that changed, as it is after the event: its `place` (`OffTable`, `FirstWave`, `Reserve`, `OnTable`, `Aboard`), position in inches from the top left corner, `facing` in radians, `order`, `pins`, `mounted`, `destroyed`, `gone`, and the number of the `building` it is in |
+| `men` | The men who are left, as number:x,y. Written when one of them moved or fell; otherwise they are where they were |
+| `NewTerrain`, `Terrain` | A wreck, smoke or other new piece, and then all pieces that are on the table. Pieces are numbered from 0 in the order of the battlefield's file |
+
+What players typed is left out: units have their names from the army book, and armies, platoons, weapons and the battlefield have plain ones. The name of a ground picture of your own is left out too. Names of pieces of terrain and objectives stay.
+
 ## Shop.xml
 
 Links the units of the army books to their pages in Warlord Games' store. `entry` is the book and the unit's id, `product` is the last part of the page's

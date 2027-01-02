@@ -20,6 +20,7 @@ public static class Program
         builder.Services.AddSingleton(time ?? TimeProvider.System);
         builder.Services.AddSingleton(s => new Store(builder.Configuration["StoreFolder"] ?? Store.DefaultFolder, s.GetRequiredService<ILogger<Store>>()));
         builder.Services.AddSingleton<Lobby>();
+        builder.Services.AddSingleton(s => new ResultPool(s.GetRequiredService<Store>(), builder.Configuration["ResultsKey"]));
         builder.Services.AddRateLimiter(o =>
         {
             o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -28,7 +29,9 @@ public static class Program
                 var from = c.Connection.RemoteIpAddress?.ToString() ?? "";
                 // New ids and guesses at codes are rare in earnest
                 var rare = HttpMethods.IsPost(c.Request.Method) && c.Request.Path == "/api/players" || c.Request.Path.StartsWithSegments("/api/invites");
-                return RateLimitPartition.GetFixedWindowLimiter((rare ? "rare " : "") + from, _ => new() { PermitLimit = rare ? 30 : perMinute, Window = TimeSpan.FromMinutes(1) });
+                // Results that waited may come many at a time, and must not keep anybody from playing
+                var results = c.Request.Path == "/api/results";
+                return RateLimitPartition.GetFixedWindowLimiter((rare ? "rare " : results ? "results " : "") + from, _ => new() { PermitLimit = rare || results ? 30 : perMinute, Window = TimeSpan.FromMinutes(1) });
             });
         });
         // Azure's front end passes requests on; the player's own address is in a header that only it can set last
@@ -43,6 +46,7 @@ public static class Program
 
         var app = builder.Build();
         app.Services.GetRequiredService<Lobby>(); // reads its files now, not at the first call
+        app.Services.GetRequiredService<ResultPool>();
         if (azure) app.UseForwardedHeaders().UseHttpsRedirection();
         app.Use(async (c, next) =>
         {
@@ -70,6 +74,16 @@ public static class Program
         api.MapPost("/matches/{id}/leave", (string id, HttpRequest r, Lobby l) => { l.Leave(Who(r, l), id); return Results.Ok(new { }); });
         api.MapPost("/matches/{id}/claim", (string id, HttpRequest r, Lobby l) => { l.Claim(Who(r, l), id); return Results.Ok(new { }); });
         api.MapPost("/matches/{id}/finish", (string id, FinishPost f, HttpRequest r, Lobby l) => { l.Finish(Who(r, l), id, f.Winner); return Results.Ok(new { }); });
+        // Shared results come without a player's id, and nothing here notes who sent them
+        api.MapPost("/results", async (HttpRequest r, ResultPool s, CancellationToken cancel) =>
+        {
+            if (r.ContentLength is null or > ResultPool.MaxLength) throw new Refused(413, "The result is too large.");
+            using var text = new StreamReader(r.Body);
+            s.Add(await text.ReadToEndAsync(cancel));
+            return Results.Ok(new { });
+        });
+        api.MapGet("/results/totals", (ResultPool s) => s.Totals());
+        api.MapGet("/results", (HttpRequest r, ResultPool s) => s.All(r.Headers.Authorization));
         return app;
     }
 

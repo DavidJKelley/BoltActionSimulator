@@ -15,8 +15,8 @@
     <Compile Include="..\..\BoltAction.Core\**\*.cs" Exclude="..\..\BoltAction.Core\bin\**;..\..\BoltAction.Core\obj\**" LinkBase="Core" />
     <Compile Include="$(App)TableView.cs;$(App)DesignView.cs;$(App)MapPainter.cs;$(App)UnitSymbol.cs;$(App)BattleEffects.cs;$(App)HumanPlayer.cs" LinkBase="Windows" />
     <Compile Include="$(App)Form.cs;$(App)GameTypeChoice.cs;$(App)UnitRow.cs;$(App)UnitLinks.cs;$(App)EditorWindow.cs;$(App)SettingsWindow.cs;$(App)SymbolsWindow.cs" LinkBase="Windows" />
-    <Compile Include="$(App)MainWindow.xaml.cs;$(App)NewGameWindow.xaml.cs;$(App)ArmyWindow.xaml.cs;$(App)FieldWindow.xaml.cs;$(App)OnlineWindow.xaml.cs" LinkBase="Windows" />
-    <Compile Include="$(App)AppSettings.cs;$(App)OnlineSettings.cs;$(App)Help\HelpBook.cs;$(App)Sound\BattleSounds.cs;$(App)Sound\SoundBank.cs" LinkBase="Windows" />
+    <Compile Include="$(App)MainWindow.xaml.cs;$(App)NewGameWindow.xaml.cs;$(App)ArmyWindow.xaml.cs;$(App)FieldWindow.xaml.cs;$(App)OnlineWindow.xaml.cs;$(App)MatchWindow.cs;$(App)TotalsWindow.cs" LinkBase="Windows" />
+    <Compile Include="$(App)AppSettings.cs;$(App)ResultSharing.cs;$(App)OnlineSettings.cs;$(App)Help\HelpBook.cs;$(App)Sound\BattleSounds.cs;$(App)Sound\SoundBank.cs" LinkBase="Windows" />
     <Compile Include="$(App)Film\GameFilm.cs;$(App)Film\GameFilm.Draw.cs;$(App)Film\Models.cs" LinkBase="Windows" />
   </ItemGroup>
 
